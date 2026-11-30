@@ -365,7 +365,7 @@ const annualReportChapters = ['Overview', 'Environment', 'People', 'Prosperity',
 
 // The two versions of the unlisted page, in toggle order. Impact is shown first.
 export const reportTypeOrder = ['annual', 'impact'];
-export const defaultReportType = 'impact';
+export const defaultReportType = 'annual';
 
 export const reportTypes = {
   impact: {
