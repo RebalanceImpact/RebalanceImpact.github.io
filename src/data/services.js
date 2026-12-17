@@ -10,10 +10,10 @@ export const services = [
   },
   {
     id: 2,
-    title: "Annual Reporting",
-    description: "Expert guidance on integrated and sustainability reporting frameworks, compliance requirements, and best practices.",
+    title: "Annual & Impact Reporting",
+    description: "Expert guidance on integrated, annual, sustainability and impact reports, drafted faster with RebalanceReporting.",
     icon: FileText,
-    href: "/sustainable-reporting/",
+    href: "/rebalance-reporting/",
   },
   {
     id: 3,
@@ -55,7 +55,7 @@ export const coreServices = [
       "Framework alignment and GAP Assessments (ISSB, IFRS S1 & S2, GRI, SASB etc.)",
       "Double Materiality & Assurance Readiness Assessments",
       "Climate forecasting and financial quantification (ISSB and CSRD)",
-      "Sustainability Report Compilation & Review",
+      "Integrated, Annual & Sustainability Report Compilation & Review",
     ],
   },
   {

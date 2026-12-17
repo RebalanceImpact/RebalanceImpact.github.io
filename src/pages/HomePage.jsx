@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { ArrowRight, Mail, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, ChevronLeft, ChevronRight, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { PageWrapper, SEOHead } from '../components/layout';
 import { Container, Button, SectionHeading, Card } from '../components/ui';
-import { ContactForm, StatCounter, ServiceCard, CTABanner } from '../components/shared';
+import { ContactForm, StatCounter, ServiceCard, CTABanner, VideoPlayer } from '../components/shared';
 import SchemaMarkup, { organizationSchema, websiteSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
 import { variants, transitions } from '../config/motion';
@@ -13,6 +13,7 @@ import { heroSlides } from '../data/heroSlides';
 import { services } from '../data/services';
 import { stats } from '../data/kpis';
 import { articles } from '../data/articleContent';
+import { rebalanceReportingVideos } from '../data/rebalanceReporting';
 // Home page schemas
 const homePageBreadcrumb = generateBreadcrumbSchema([
   { name: 'Home', url: 'https://www.rebalanceimpact.com/' }
@@ -47,7 +48,7 @@ const HeroCarousel = () => {
 
   return (
     <section
-      className="relative min-h-[90vh] bg-forest-deep overflow-hidden"
+      className="relative min-h-[75vh] bg-forest-deep overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -211,6 +212,76 @@ const FeaturedInsightSection = ({ articles = [], featuredSlug = null }) => {
               Read Article
             </Button>
           </div>
+        </motion.div>
+      </Container>
+    </section>
+  );
+};
+
+// RebalanceReporting Feature Section
+const RebalanceReportingFeature = () => {
+  const highlights = [
+    'Drafted in your voice, from your data',
+    'Every figure traced to its source',
+    'Systematic, repeatable and audit-ready',
+    'Expert human review on every output',
+    'One portal for your whole team',
+  ];
+
+  return (
+    <section className="py-12 bg-cream border-b border-forest/10">
+      <Container>
+        <motion.div
+          variants={variants.fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-forest/10 relative overflow-hidden grid lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+        >
+          {/* Decorative left accent */}
+          <div className="absolute top-0 left-0 w-2 h-full bg-accent" />
+
+          <div>
+            <div className="flex items-center gap-4 mb-4">
+              <span className="px-3 py-1 bg-accent/15 text-accent-hover font-semibold text-xs rounded-full tracking-wider uppercase">
+                New from Rebalance Impact
+              </span>
+            </div>
+            <h2 className="text-2xl md:text-3xl font-display text-forest-deep leading-tight mb-3">
+              RebalanceReporting
+            </h2>
+            <p className="text-lg text-forest-deep font-medium mb-3">
+              AI-driven drafting and workspace for annual and impact reports.
+            </p>
+            <p className="text-charcoal-light leading-relaxed mb-6">
+              Spend less time drafting text and design, and more time on review and the impact behind
+              your numbers. Your data and past reports become a first draft, ready for your team to
+              edit, review and sign off in one shared portal.
+            </p>
+            <ul className="space-y-2 mb-8">
+              {highlights.map((item) => (
+                <li key={item} className="flex items-center gap-3 text-charcoal">
+                  <CheckCircle className="w-5 h-5 text-forest flex-shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <Button
+              href="/rebalance-reporting/"
+              variant="primary"
+              icon={ArrowRight}
+            >
+              Explore RebalanceReporting
+            </Button>
+          </div>
+
+          <VideoPlayer
+            src={rebalanceReportingVideos.overview.src}
+            poster={rebalanceReportingVideos.overview.poster}
+            title={rebalanceReportingVideos.overview.title}
+            duration={rebalanceReportingVideos.overview.duration}
+            className="order-first lg:order-last"
+          />
         </motion.div>
       </Container>
     </section>
@@ -400,6 +471,7 @@ const HomePage = () => {
       />
       <SchemaMarkup schemas={[organizationSchema, websiteSchema, homePageSchema]} />
       <HeroCarousel />
+      <RebalanceReportingFeature />
       <FeaturedInsightSection articles={articles} featuredSlug="private-non-listed-companies-and-ISSB" />
       <ValueProps />
       <ServicesPreview />

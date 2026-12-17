@@ -16,7 +16,7 @@ const servicesBreadcrumb = generateBreadcrumbSchema([
 
 const servicesPageSchema = generateWebPageSchema({
   name: 'Sustainability Consulting Services | Rebalance Impact',
-  description: 'Comprehensive consulting services including sustainability reporting, climate risk assessment, data analytics, and stakeholder engagement.',
+  description: 'Comprehensive consulting services including annual and sustainability reporting, climate risk assessment, data analytics, and stakeholder engagement.',
   url: 'https://www.rebalanceimpact.com/esg-services/',
   breadcrumb: servicesBreadcrumb
 });

@@ -32,8 +32,8 @@ export const pageMetadata = {
     title: 'Industry Insights | Rebalance Impact',
     description: 'Stay updated with the latest sustainability news, regulatory updates, and industry insights from global and South African leaders.',
   },
-  sustainableReporting: {
-    title: 'Sustainability Reporting | Rebalance Impact',
-    description: 'Expert guidance on sustainable reporting practices, frameworks, and compliance requirements for your organization.',
+  rebalanceReporting: {
+    title: 'RebalanceReporting | Annual & Impact Reporting | Rebalance Impact',
+    description: 'Integrated, annual, sustainability and impact reports, drafted in your voice with RebalanceReporting and guided by our experts on GRI, ISSB, CSRD and more.',
   },
 };

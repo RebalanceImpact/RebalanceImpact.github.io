@@ -1,7 +1,7 @@
 export const mainNavLinks = [
   { label: 'Core Services', href: '/esg-services/' },
   { label: 'Data Solutions', href: '/data-kpis/' },
-  { label: 'Sustainability Reporting', href: '/sustainable-reporting/' },
+  { label: 'RebalanceReporting', href: '/rebalance-reporting/' },
   { label: 'New to ESG?', href: '/new-to-esg-reporting/' },
   { label: 'Industry Insights', href: '/news-media/' },
   { label: 'About Us', href: '/about-us/' },
@@ -16,7 +16,7 @@ export const footerLinks = {
   services: [
     { label: 'Core Services', href: '/esg-services/' },
     { label: 'Data Solutions', href: '/data-kpis/' },
-    { label: 'Sustainable Reporting', href: '/sustainable-reporting/' },
+    { label: 'RebalanceReporting', href: '/rebalance-reporting/' },
   ],
   resources: [
     { label: 'New to ESG?', href: '/new-to-esg-reporting/' },

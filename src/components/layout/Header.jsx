@@ -109,7 +109,7 @@ const Header = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-8" ref={dropdownRef}>
+            <div className="hidden xl:flex items-center gap-6 2xl:gap-8" ref={dropdownRef}>
               {mainNavLinks.map((link) => (
                 <div key={link.href} className="relative">
                   {link.children ? (
@@ -118,7 +118,7 @@ const Header = () => {
                       <button
                         onClick={() => handleDropdownToggle(link.label)}
                         className={`
-                          relative font-sans font-medium text-base
+                          relative font-sans font-medium text-base whitespace-nowrap
                           transition-colors duration-300 flex items-center gap-1
                           ${isScrolled ? 'hover:text-sand-light' : 'hover:text-forest'}
                           ${
@@ -179,7 +179,7 @@ const Header = () => {
                     <Link
                       to={link.href}
                       className={`
-                        relative font-sans font-medium text-base
+                        relative font-sans font-medium text-base whitespace-nowrap
                         transition-colors duration-300
                         ${isScrolled ? 'hover:text-sand-light' : 'hover:text-forest'}
                         ${
@@ -213,7 +213,7 @@ const Header = () => {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`lg:hidden p-2 -mr-2 transition-colors ${isScrolled ? 'text-white hover:text-sand-light' : 'text-forest-deep hover:text-forest'}`}
+              className={`xl:hidden p-2 -mr-2 transition-colors ${isScrolled ? 'text-white hover:text-sand-light' : 'text-forest-deep hover:text-forest'}`}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
               {isMobileMenuOpen ? (

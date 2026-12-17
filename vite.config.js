@@ -10,11 +10,10 @@ const coreRoutes = [
   '/',
   '/about-us/',
   '/esg-services/',
-  '/sustainable-reporting/',
   '/data-kpis/',
   '/news-media/',
   '/new-to-esg-reporting/',
-  // '/rebalance-reporting/' is unlisted (shared by link only), so it stays out of the sitemap.
+  '/rebalance-reporting/',
 ];
 
 // Article routes come from the data file so new articles are picked up automatically.

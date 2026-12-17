@@ -55,7 +55,7 @@ const MobileNav = ({ onClose }) => {
         animate="visible"
         exit="exit"
         transition={{ duration: 0.3 }}
-        className="fixed inset-0 bg-charcoal/50 backdrop-blur-sm z-40 lg:hidden"
+        className="fixed inset-0 bg-charcoal/50 backdrop-blur-sm z-40 xl:hidden"
         onClick={onClose}
       />
 
@@ -66,7 +66,7 @@ const MobileNav = ({ onClose }) => {
         animate="visible"
         exit="exit"
         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-        className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-white z-50 lg:hidden shadow-2xl"
+        className="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-white z-50 xl:hidden shadow-2xl"
       >
         <div className="flex flex-col h-full pt-24 pb-8 px-6">
           {/* Navigation Links */}

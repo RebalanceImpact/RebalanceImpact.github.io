@@ -18,7 +18,7 @@ export const heroSlides = [
     title: "Navigate Annual Reporting with Confidence",
     subtitle: "From understanding the fundamentals to implementing comprehensive reporting frameworks, we guide you every step of the way.",
     ctaText: "Learn More",
-    ctaHref: "/new-to-reporting/",
+    ctaHref: "/new-to-esg-reporting/",
   },
 ];
 

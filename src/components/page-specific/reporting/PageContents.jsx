@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 /**
- * PageContents - "On this page" navigation for the Annual Reporting page.
+ * PageContents - "On this page" navigation for the RebalanceReporting page.
  * Renders a sticky sidebar on large screens and a sticky dropdown on small screens.
  * Each section is { id, label, children? }; a parent's link scrolls to its first child.
  */

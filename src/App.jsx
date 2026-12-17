@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { HelmetProvider } from 'react-helmet-async';
 
@@ -13,7 +13,6 @@ import ESGServicesPage from './pages/ESGServicesPage';
 import NewToESGPage from './pages/NewToESGPage';
 import DataKPIsPage from './pages/DataKPIsPage';
 import NewsMediaPage from './pages/NewsMediaPage';
-import SustainableReportingPage from './pages/SustainableReportingPage';
 import RebalanceReportingPage from './pages/RebalanceReportingPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ArticlePage from './pages/ArticlePage';
@@ -40,6 +39,13 @@ function ScrollToTop() {
   return null;
 }
 
+// A retired page forwards to its replacement, keeping any #section in the link.
+// (Hard loads of /sustainable-reporting/ are forwarded by public/sustainable-reporting/index.html.)
+function Forward({ to }) {
+  const { hash } = useLocation();
+  return <Navigate to={`${to}${hash}`} replace />;
+}
+
 function App() {
   const location = useLocation();
 
@@ -62,9 +68,9 @@ function App() {
             <Route path="/data-kpis/" element={<DataKPIsPage />} />
             <Route path="/news-media/" element={<NewsMediaPage />} />
             <Route path="/insights/:slug/" element={<ArticlePage />} />
-            <Route path="/sustainable-reporting/" element={<SustainableReportingPage />} />
-            {/* Unlisted: shared by link only. Not in the nav, footer or sitemap (see vite.config.js). */}
             <Route path="/rebalance-reporting/" element={<RebalanceReportingPage />} />
+            {/* The Annual Reporting page was folded into RebalanceReporting */}
+            <Route path="/sustainable-reporting/" element={<Forward to="/rebalance-reporting/" />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </AnimatePresence>

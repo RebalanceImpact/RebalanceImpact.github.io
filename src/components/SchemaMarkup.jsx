@@ -33,6 +33,7 @@ export const organizationSchema = {
   },
   "knowsAbout": [
     "ESG Consulting",
+    "Annual & Integrated Reporting",
     "Sustainability Reporting",
     "Climate Risk Assessment",
     "Environmental Data Analytics",
@@ -85,8 +86,8 @@ export const esgServicesSchema = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Sustainability Reporting",
-          "description": "Expert guidance on ESG reporting frameworks including GRI, SASB, and TCFD compliance."
+          "name": "Annual & Integrated Reporting",
+          "description": "Expert guidance on integrated, annual and sustainability reporting, including GRI, ISSB, SASB and TCFD compliance."
         }
       },
       {
