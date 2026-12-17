@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
 import { variants, transitions } from '../../config/motion';
+import { sections } from '../../config/sections';
+import { useSection } from '../../hooks/useSection';
 
 /**
  * CTABanner component - Call-to-action strip
@@ -10,9 +12,13 @@ const CTABanner = ({
   title = "Ready to start your ESG journey?",
   subtitle,
   ctaText = "Get a Quote",
-  ctaHref = "/#contact-and-quote",
+  ctaHref,
   variant = 'accent',
 }) => {
+  // Without a link of its own, the button goes to the contact form of the section on screen
+  const section = useSection() || sections.sustainability;
+  const href = ctaHref || section.contactHref;
+
   const backgrounds = {
     accent: 'bg-accent',
     forest: 'bg-forest-deep',
@@ -56,7 +62,7 @@ const CTABanner = ({
             className="mt-8"
           >
             <Button
-              href={ctaHref}
+              href={href}
               variant={variant === 'accent' ? 'secondary' : 'primary'}
               size="large"
             >

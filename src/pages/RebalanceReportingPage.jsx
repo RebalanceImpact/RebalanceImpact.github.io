@@ -287,7 +287,7 @@ const RebalanceReportingPage = () => {
         <div aria-hidden="true" className="absolute -right-8 -bottom-80 w-[34rem] h-[34rem] rounded-full border border-white/10" />
         <div aria-hidden="true" className="absolute -left-48 -top-40 w-[30rem] h-[30rem] rounded-full border border-white/5" />
 
-        <Container className="relative z-10 pt-32 md:pt-40 pb-44 md:pb-64 text-center">
+        <Container className="relative z-10 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)] pb-44 md:pb-64 text-center">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -393,13 +393,13 @@ const RebalanceReportingPage = () => {
       {/* Page contents: sticky dropdown on smaller screens, sidebar on large screens.
           Keyed by report type so they track the sections of the version on screen. */}
       <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)]">
-        <div className="xl:hidden sticky top-[72px] md:top-20 z-30 bg-white/95 backdrop-blur-sm border-y border-forest/10 shadow-sm">
+        <div className="xl:hidden sticky top-[var(--header-h)] z-30 bg-white/95 backdrop-blur-sm border-y border-forest/10 shadow-sm">
           <Container>
             <PageContents key={reportType} sections={pageSections} variant="dropdown" />
           </Container>
         </div>
         <aside className="hidden xl:block bg-cream border-r border-forest/10">
-          <div className="sticky top-28 px-6 py-10">
+          <div className="sticky top-[calc(var(--header-h)+2rem)] px-6 py-10">
             <PageContents key={reportType} sections={pageSections} />
           </div>
         </aside>
@@ -563,7 +563,7 @@ const RebalanceReportingPage = () => {
                 ))}
               </div>
               <div className="text-center mt-12">
-                <Button href="/#contact-and-quote" variant="primary" icon={ArrowRight}>
+                <Button href="/sustainability/#contact-and-quote" variant="primary" icon={ArrowRight}>
                   Request a Demo
                 </Button>
               </div>
@@ -713,7 +713,7 @@ const RebalanceReportingPage = () => {
         title="Ready for your next report?"
         subtitle={content.cta}
         ctaText="Get in Touch"
-        ctaHref="/#contact-and-quote"
+        ctaHref="/sustainability/#contact-and-quote"
         variant="accent"
       />
     </PageWrapper>

@@ -8,13 +8,19 @@ export const siteMetadata = {
 };
 
 export const pageMetadata = {
+  // The choice page at /
+  choice: {
+    title: 'Rebalance Impact | Sustainability, Tax & Accounting',
+    description: 'Chartered Accountants, licensed tax practitioners and Environmental Scientists in South Africa: sustainability reporting, data and strategy, and accounting and tax for small businesses, freelancers and individuals.',
+  },
+  // Sustainability home (/sustainability/)
   home: {
     title: 'Rebalance Impact | Sustainability Consulting & Integrated Solutions',
     description: 'Expert sustainability consulting services combining climate research, financial expertise, and environmental data to deliver practical integrated solutions for businesses.',
   },
   about: {
     title: 'About Us | Rebalance Impact',
-    description: 'Meet our team of Chartered Accountants and Environmental Scientists delivering practical sustainable solutions that connect technical insights with strategic business goals.',
+    description: 'Meet our team of Chartered Accountants, licensed tax practitioners and Environmental Scientists, delivering practical solutions in sustainability, accounting and tax.',
   },
   esgServices: {
     title: 'Core Services | Rebalance Impact',
@@ -31,6 +37,19 @@ export const pageMetadata = {
   newsMedia: {
     title: 'Industry Insights | Rebalance Impact',
     description: 'Stay updated with the latest sustainability news, regulatory updates, and industry insights from global and South African leaders.',
+  },
+  // Tax & Accounting section
+  taxHome: {
+    title: 'Tax & Accounting for SMEs, Freelancers & Individuals | Rebalance Impact',
+    description: 'Chartered Accountants and licensed tax practitioners in South Africa: bookkeeping, financial statements, business and personal tax, VAT, payroll and company secretarial services.',
+  },
+  businessServices: {
+    title: 'Accounting & Tax Services for Businesses | Rebalance Impact',
+    description: 'Bookkeeping, management accounts, annual financial statements, company tax, VAT, payroll and CIPC company secretarial services for South African small and medium businesses.',
+  },
+  freelancers: {
+    title: 'Tax for Freelancers & Individuals | Rebalance Impact',
+    description: 'Income tax returns (ITR12), provisional tax and SARS queries for freelancers, sole proprietors and individuals in South Africa, with key dates and answers to common questions.',
   },
   rebalanceReporting: {
     title: 'RebalanceReporting | Annual & Impact Reporting | Rebalance Impact',

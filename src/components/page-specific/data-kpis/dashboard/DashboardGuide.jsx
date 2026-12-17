@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Check, ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { sections } from '../../../../config/sections';
+import { useSection } from '../../../../hooks/useSection';
 
 /**
  * "Try it yourself" checklist shown beside the dashboard. Steps tick off as
@@ -9,6 +11,7 @@ import { Link } from 'react-router-dom';
  */
 const DashboardGuide = ({ steps, done }) => {
   const [expanded, setExpanded] = useState(false);
+  const contactHref = (useSection() || sections.sustainability).contactHref;
   const count = steps.filter((s) => done.includes(s.id)).length;
   const next = steps.find((s) => !done.includes(s.id));
 
@@ -61,7 +64,7 @@ const DashboardGuide = ({ steps, done }) => {
       {!next && (
         <div className="mt-4 rounded-xl bg-forest-deep p-4 text-sm text-sand-light xl:mt-3 xl:p-3 xl:text-xs">
           <p className="font-semibold text-white">Now picture it with your own data.</p>
-          <Link to="/#contact-and-quote" className="mt-2 inline-flex items-center gap-1.5 font-semibold text-sandstone hover:text-white">
+          <Link to={contactHref} className="mt-2 inline-flex items-center gap-1.5 font-semibold text-sandstone hover:text-white">
             Request a demo <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -41,7 +41,7 @@ const ArticlePage = () => {
       />
       <SchemaMarkup schemas={[articleSchema]} />
 
-      <header className="bg-forest-deep text-white pt-32 pb-20 px-6">
+      <header className="bg-forest-deep text-white pt-[calc(var(--header-h)+3rem)] pb-20 px-6">
         <Container size="narrow">
           <p className="text-accent font-semibold tracking-wider uppercase text-sm mb-4">
             {article.category}

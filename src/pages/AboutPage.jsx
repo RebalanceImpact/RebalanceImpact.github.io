@@ -16,7 +16,7 @@ const aboutBreadcrumb = generateBreadcrumbSchema([
 
 const aboutPageSchema = generateWebPageSchema({
   name: 'About Rebalance Impact | Sustainability Consulting Experts',
-  description: 'Learn about Rebalance Impact - where financial expertise meets environmental science. Our team of Chartered Accountants and Environmental Scientists deliver practical integrated solutions.',
+  description: 'Learn about Rebalance Impact - where financial expertise meets environmental science. Our team of Chartered Accountants, licensed tax practitioners and Environmental Scientists delivers practical solutions in sustainability, accounting and tax.',
   url: 'https://www.rebalanceimpact.com/about-us/',
   breadcrumb: aboutBreadcrumb
 });
@@ -51,7 +51,7 @@ const AboutPage = () => {
             className="text-center"
           >
             <p className="font-display text-3xl md:text-4xl lg:text-5xl text-forest-deep leading-tight">
-              &ldquo;Delivering practical sustainable solutions that connect technical insights with strategic business goals.&rdquo;
+              &ldquo;Delivering practical solutions, from sustainability reporting to accounting and tax, that connect technical insights with strategic business goals.&rdquo;
             </p>
           </motion.blockquote>
         </Container>
@@ -110,11 +110,15 @@ const AboutPage = () => {
             className="mb-16"
           />
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="flex flex-wrap justify-center gap-8">
             {[
               {
                 title: 'Chartered Accountants',
-                description: 'Bringing financial rigor, reporting expertise, and investor communication skills to sustainability initiatives.',
+                description: 'Bringing financial rigor, reporting expertise, and investor communication skills to sustainability initiatives and to the accounts of growing businesses.',
+              },
+              {
+                title: 'Licensed Tax Practitioners',
+                description: 'Preparing business and personal tax returns, and representing clients with SARS on queries, audits and objections.',
               },
               {
                 title: 'Environmental Scientists',
@@ -143,6 +147,7 @@ const AboutPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: index * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]"
               >
                 <Card
                   variant="default"
@@ -169,7 +174,6 @@ const AboutPage = () => {
         title="Let's work together"
         subtitle="Partner with our expert team to achieve your sustainability and financial goals."
         ctaText="Get in Touch"
-        ctaHref="/#contact-and-quote"
         variant="forest"
       />
     </PageWrapper>

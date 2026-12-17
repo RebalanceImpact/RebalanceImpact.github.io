@@ -3,17 +3,23 @@ import { motion } from 'framer-motion';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 import Button from '../ui/Button';
 import { variants, transitions } from '../../config/motion';
+import { sections, contactTopics } from '../../config/sections';
+import { useSection } from '../../hooks/useSection';
 
 /**
- * ContactForm component - Form with validation
+ * ContactForm component - Form with validation.
+ * "What can we help with?" starts on the section on screen and goes in the email subject.
  */
 const ContactForm = ({ className = '' }) => {
-  const [formData, setFormData] = useState({
+  const section = useSection() || sections.sustainability;
+  const emptyForm = {
     name: '',
     email: '',
     company: '',
+    topic: section.contactTopic,
     message: '',
-  });
+  };
+  const [formData, setFormData] = useState(emptyForm);
 
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle, loading, success, error
@@ -77,14 +83,15 @@ const ContactForm = ({ className = '' }) => {
           name: formData.name,
           email: formData.email,
           company: formData.company || 'Not provided',
+          topic: formData.topic,
           message: formData.message,
-          _subject: `New Contact from ${formData.name} - Rebalance Impact Website`,
+          _subject: `New enquiry (${formData.topic}) from ${formData.name} - Rebalance Impact Website`,
         }),
       });
 
       if (response.ok) {
         setStatus('success');
-        setFormData({ name: '', email: '', company: '', message: '' });
+        setFormData(emptyForm);
         setTouched({});
       } else {
         throw new Error('Form submission failed');
@@ -179,6 +186,26 @@ const ContactForm = ({ className = '' }) => {
         />
       </motion.div>
 
+      {/* Topic Field */}
+      <motion.div variants={variants.fadeUp} transition={transitions.default}>
+        <label htmlFor="topic" className="block text-sm font-semibold text-charcoal mb-2">
+          What can we help with?
+        </label>
+        <select
+          id="topic"
+          name="topic"
+          value={formData.topic}
+          onChange={handleChange}
+          className={`${inputClasses('topic')} cursor-pointer`}
+        >
+          {contactTopics.map((topic) => (
+            <option key={topic} value={topic}>
+              {topic}
+            </option>
+          ))}
+        </select>
+      </motion.div>
+
       {/* Message Field */}
       <motion.div variants={variants.fadeUp} transition={transitions.default}>
         <label htmlFor="message" className="block text-sm font-semibold text-charcoal mb-2">
@@ -191,7 +218,7 @@ const ContactForm = ({ className = '' }) => {
           value={formData.message}
           onChange={handleChange}
           onBlur={handleBlur}
-          placeholder="How can we help you with your ESG journey?"
+          placeholder={section.messagePlaceholder}
           className={`${inputClasses('message')} resize-none`}
         />
         {errors.message && touched.message && (

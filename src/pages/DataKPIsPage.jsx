@@ -9,6 +9,7 @@ import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema } from '.
 import DemoDashboard from '../components/page-specific/data-kpis/DemoDashboard';
 import SectionNav from '../components/page-specific/data-kpis/SectionNav';
 import { pageMetadata } from '../config/siteMetadata';
+import { useSection } from '../hooks/useSection';
 import { variants, transitions } from '../config/motion';
 import { dataProcess, dataServices, automationTasks, capabilities } from '../data/kpis';
 import { motion } from 'framer-motion';
@@ -65,7 +66,11 @@ const dashboardSchema = {
   }
 };
 
+// Also shown at /tax-accounting/data-solutions/, where the demo opens on the Business dashboard
+// and the canonical link points here (/data-kpis/)
 const DataKPIsPage = () => {
+  const section = useSection();
+  const initialView = section?.id === 'taxAccounting' ? 'business' : 'sustainability';
   const processIcons = [Database, Target, LineChart, Users];
   const serviceIcons = [LineChart, Workflow];
   const taskIcons = [Zap, Truck, Landmark, ScanText, Receipt, PackageCheck, BellRing];
@@ -149,7 +154,7 @@ const DataKPIsPage = () => {
             subtitle="Click on elements within the dashboard to explore interactions."
             className="mb-10"
           />
-          <DemoDashboard />
+          <DemoDashboard initialView={initialView} />
           <p className="mt-8 max-w-3xl mx-auto text-center text-charcoal-light leading-relaxed">
             These dashboards are examples. Every solution we build is tailored to what you want to see and the
             measures that matter most to your business.
@@ -283,7 +288,6 @@ const DataKPIsPage = () => {
         title="See what your data can tell you"
         subtitle="Let us show you how our data solutions can transform your reporting."
         ctaText="Request a Demo"
-        ctaHref="/#contact-and-quote"
       />
     </PageWrapper>
   );

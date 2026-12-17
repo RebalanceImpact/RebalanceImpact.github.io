@@ -5,7 +5,7 @@ import React, { useEffect } from 'react';
  *
  * External  = an absolute http(s) URL on a domain that is not Rebalance Impact
  *             (and not the domain the site is currently running on).
- * Internal  = relative links (/#contact-and-quote), #anchors, mailto:, tel:,
+ * Internal  = relative links (/sustainability/#contact-and-quote), #anchors, mailto:, tel:,
  *             and any rebalanceimpact.com URL.
  */
 const INTERNAL_HOSTS = ['rebalanceimpact.com', 'www.rebalanceimpact.com'];

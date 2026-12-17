@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- The contact form moved from / (now the choice between the two sections) to the
+         Sustainability home: forward old links to it before anything loads -->
+    <script>
+      (function (l) {
+        if (l.pathname === '/' && l.hash === '#contact-and-quote' && l.search.charAt(1) !== '/') {
+          l.replace('/sustainability/' + l.search + l.hash);
+        }
+      }(window.location));
+    </script>
+
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GX5HWTHME0"></script>
     <script>
@@ -41,7 +51,7 @@
       "alternateName": "Rebalance Impact Consulting",
       "url": "https://www.rebalanceimpact.com",
       "logo": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
-      "description": "Expert ESG consulting services combining climate research, financial expertise, and environmental data to deliver practical sustainable solutions for businesses.",
+      "description": "Chartered Accountants, licensed tax practitioners and Environmental Scientists: sustainability reporting, data and strategy, and accounting and tax for small businesses, freelancers and individuals in South Africa.",
       "sameAs": ["https://www.linkedin.com/company/rebalance-impact"],
       "contactPoint": {
         "@type": "ContactPoint",
@@ -53,7 +63,7 @@
         "@type": "PostalAddress",
         "addressCountry": "ZA"
       },
-      "knowsAbout": ["ESG Consulting", "Annual & Integrated Reporting", "Sustainability Reporting", "Climate Risk Assessment", "Environmental Data Analytics", "Carbon Footprint Analysis", "Sustainable Finance"]
+      "knowsAbout": ["ESG Consulting", "Annual & Integrated Reporting", "Sustainability Reporting", "Climate Risk Assessment", "Environmental Data Analytics", "Carbon Footprint Analysis", "Sustainable Finance", "Accounting", "Bookkeeping", "Annual Financial Statements", "South African Tax", "Payroll", "Company Secretarial Services"]
     }
     </script>
 
@@ -64,7 +74,7 @@
       "@type": "WebSite",
       "name": "Rebalance Impact",
       "url": "https://www.rebalanceimpact.com",
-      "description": "ESG Consulting & Sustainable Solutions",
+      "description": "Sustainability, Tax & Accounting",
       "publisher": {
         "@type": "Organization",
         "name": "Rebalance Impact"
@@ -80,7 +90,7 @@
       "name": "Rebalance Impact",
       "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
       "url": "https://www.rebalanceimpact.com",
-      "description": "Expert ESG consulting services for businesses seeking sustainable solutions.",
+      "description": "Sustainability reporting, data and strategy, and accounting and tax services for small businesses, freelancers and individuals.",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
@@ -88,7 +98,7 @@
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "ESG Services",
+        "name": "Sustainability, Tax & Accounting Services",
         "itemListElement": [
           {
             "@type": "Offer",
@@ -112,6 +122,30 @@
               "@type": "Service",
               "name": "ESG Data Analytics",
               "description": "Advanced data analytics and KPI tracking for environmental and social metrics."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Accounting & Financial Statements",
+              "description": "Monthly bookkeeping, management accounts, annual financial statements (IFRS for SMEs) and independent reviews."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business & Personal Tax",
+              "description": "Company and personal income tax, provisional tax, VAT and SARS queries, audits and objections, by licensed tax practitioners."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Payroll & Company Secretarial",
+              "description": "Monthly payroll and PAYE, UIF and SDL submissions, and CIPC company secretarial work."
             }
           }
         ]

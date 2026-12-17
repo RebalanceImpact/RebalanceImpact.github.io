@@ -200,7 +200,7 @@ const NewsMediaPage = () => {
               discuss how we can keep you informed.
             </p>
             <motion.a
-              href="/#contact-and-quote"
+              href="/sustainability/#contact-and-quote"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex items-center justify-center px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent-hover transition-colors"

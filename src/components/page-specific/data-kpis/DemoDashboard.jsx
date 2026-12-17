@@ -47,8 +47,8 @@ const VIEWS = {
  * reporting, and day-to-day business performance) and a guide beside it that
  * ticks off each interaction as the visitor tries it.
  */
-const DemoDashboard = () => {
-  const [viewId, setViewId] = useState('sustainability');
+const DemoDashboard = ({ initialView = 'sustainability' }) => {
+  const [viewId, setViewId] = useState(initialView);
   const [tabs, setTabs] = useState({ sustainability: 'ghg', business: 'overview' });
   const [done, setDone] = useState({ sustainability: [], business: [] });
 
@@ -99,7 +99,7 @@ const DemoDashboard = () => {
         </div>
       </div>
 
-      <div className="order-1 xl:sticky xl:top-28 xl:order-2">
+      <div className="order-1 xl:sticky xl:top-[calc(var(--header-h)+2rem)] xl:order-2">
         <DashboardGuide steps={view.steps} done={done[viewId]} />
       </div>
     </div>

@@ -8,7 +8,7 @@ export const organizationSchema = {
   "alternateName": "Rebalance Impact Consulting",
   "url": "https://www.rebalanceimpact.com",
   "logo": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
-  "description": "Expert ESG consulting services combining climate research, financial expertise, and environmental data to deliver practical sustainable solutions for businesses.",
+  "description": "Chartered Accountants, licensed tax practitioners and Environmental Scientists: sustainability reporting, data and strategy, and accounting and tax for small businesses, freelancers and individuals in South Africa.",
   "sameAs": [
     "https://www.linkedin.com/company/rebalance-impact"
   ],
@@ -38,7 +38,13 @@ export const organizationSchema = {
     "Climate Risk Assessment",
     "Environmental Data Analytics",
     "Carbon Footprint Analysis",
-    "Sustainable Finance"
+    "Sustainable Finance",
+    "Accounting",
+    "Bookkeeping",
+    "Annual Financial Statements",
+    "South African Tax",
+    "Payroll",
+    "Company Secretarial Services"
   ]
 };
 
@@ -48,7 +54,7 @@ export const websiteSchema = {
   "@type": "WebSite",
   "name": "Rebalance Impact",
   "url": "https://www.rebalanceimpact.com",
-  "description": "ESG Consulting & Sustainable Solutions",
+  "description": "Sustainability, Tax & Accounting",
   "publisher": {
     "@type": "Organization",
     "name": "Rebalance Impact"
@@ -125,13 +131,46 @@ export const professionalServiceSchema = {
   "name": "Rebalance Impact",
   "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
   "url": "https://www.rebalanceimpact.com",
-  "description": "Expert ESG consulting services for businesses seeking sustainable solutions.",
-  "priceRange": "$$",
+  "description": "Sustainability reporting, data and strategy, and accounting and tax services for small businesses, freelancers and individuals.",
+  "priceRange": "$",
   "address": {
     "@type": "PostalAddress",
     "addressCountry": "ZA"
   }
 };
+
+// Accounting and tax services (Tax & Accounting section)
+export const accountingServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": "Rebalance Impact",
+  "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
+  "url": "https://www.rebalanceimpact.com/tax-accounting/",
+  "description": "Chartered Accountants and licensed tax practitioners offering bookkeeping, financial statements, business and personal tax, VAT, payroll and company secretarial services for small businesses, freelancers and individuals in South Africa.",
+  "email": "info@rebalanceimpact.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "ZA"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "South Africa"
+  }
+};
+
+// Generate FAQ schema from [{ question, answer }]
+export const generateFaqSchema = (faqs) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+});
 
 // Generate breadcrumb schema
 export const generateBreadcrumbSchema = (items) => ({

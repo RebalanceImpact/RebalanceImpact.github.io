@@ -71,7 +71,7 @@ const SectionNav = ({ sections }) => {
 
   return (
     <>
-      <div className="xl:hidden sticky top-[72px] md:top-20 z-30 bg-white/95 backdrop-blur-sm border-b border-forest/10 shadow-sm">
+      <div className="xl:hidden sticky top-[var(--header-h)] z-30 bg-white/95 backdrop-blur-sm border-b border-forest/10 shadow-sm">
         <Container>
           <div className="relative">
             <button
@@ -96,7 +96,7 @@ const SectionNav = ({ sections }) => {
       </div>
 
       <aside className="hidden xl:block bg-cream border-r border-forest/10">
-        <nav aria-label="On this page" className="sticky top-28 px-6 py-10">
+        <nav aria-label="On this page" className="sticky top-[calc(var(--header-h)+2rem)] px-6 py-10">
           <p className="text-xs font-semibold text-accent-hover uppercase tracking-wider mb-4">On this page</p>
           {list}
         </nav>

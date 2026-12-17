@@ -1,11 +1,20 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Linkedin } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { footerLinks, contactInfo, socialLinks } from '../../config/navigation';
+import { contactInfo, socialLinks } from '../../config/navigation';
+import { sections, sectionOrder } from '../../config/sections';
+import { useSection } from '../../hooks/useSection';
 import Container from '../ui/Container';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  // About Us and Contact stay in the section on screen (Sustainability on the choice page)
+  const section = useSection();
+  const current = section || sections.sustainability;
+  const companyLinks = [
+    { label: 'About Us', href: current.id === 'taxAccounting' ? '/tax-accounting/about-us/' : '/about-us/' },
+    { label: 'Contact', href: current.contactHref },
+  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -36,7 +45,7 @@ const Footer = () => {
         >
           {/* Brand Column */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3 mb-6">
+            <Link to={section ? section.home : '/'} className="flex items-center gap-3 mb-6">
               <img
                 src="/assets/images/small_white.png"
                 alt="Rebalance Impact"
@@ -49,16 +58,40 @@ const Footer = () => {
               <span className="text-xl font-display">Rebalance Impact</span>
             </Link>
             <p className="text-sand-light/80 text-sm leading-relaxed">
-              Expert integrated consulting combining climate research, financial expertise,
-              and environmental data to deliver practical sustainable solutions.
+              Chartered Accountants, licensed tax practitioners and Environmental Scientists.
+              We help organisations report on sustainability, and businesses, freelancers and
+              individuals keep their accounting and tax in order.
             </p>
           </motion.div>
 
-          {/* Services Column */}
+          {/* One column per section */}
+          {sectionOrder.map((id) => (
+            <motion.div key={id} variants={itemVariants}>
+              <h4 className="font-sans font-semibold text-lg mb-4">
+                <Link to={sections[id].home} className="hover:text-sand-light transition-colors">
+                  {sections[id].label}
+                </Link>
+              </h4>
+              <ul className="space-y-3">
+                {sections[id].footerLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="text-sand-light/80 hover:text-white transition-colors text-sm"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+
+          {/* Company & Contact Column */}
           <motion.div variants={itemVariants}>
-            <h4 className="font-sans font-semibold text-lg mb-4">Services</h4>
+            <h4 className="font-sans font-semibold text-lg mb-4">Company</h4>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     to={link.href}
@@ -69,42 +102,8 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
 
-          {/* Resources Column */}
-          <motion.div variants={itemVariants}>
-            <h4 className="font-sans font-semibold text-lg mb-4">Resources</h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-sand-light/80 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <h4 className="font-sans font-semibold text-lg mb-4 mt-8">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-sand-light/80 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Contact Column */}
-          <motion.div variants={itemVariants}>
-            <h4 className="font-sans font-semibold text-lg mb-4">Contact</h4>
+            <h4 className="font-sans font-semibold text-lg mb-4 mt-8">Contact</h4>
             <ul className="space-y-4">
               <li>
                 <a

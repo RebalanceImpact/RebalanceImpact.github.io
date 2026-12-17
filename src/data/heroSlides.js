@@ -4,7 +4,7 @@ export const heroSlides = [
     title: "Sustainable Solutions for Business Growth",
     subtitle: "Expert integrated consulting combining climate research, financial expertise, and non-financial data to deliver practical, sustainable solutions.",
     ctaText: "Get Started",
-    ctaHref: "/#contact-and-quote",
+    ctaHref: "/sustainability/#contact-and-quote",
   },
   {
     id: 2,

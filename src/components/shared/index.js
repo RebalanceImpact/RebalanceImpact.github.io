@@ -5,3 +5,4 @@ export { default as StatCounter } from './StatCounter';
 export { default as ArticleCard } from './ArticleCard';
 export { default as ServiceCard } from './ServiceCard';
 export { default as VideoPlayer } from './VideoPlayer';
+export { default as Accordion } from './Accordion';

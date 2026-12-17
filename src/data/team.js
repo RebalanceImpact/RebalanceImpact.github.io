@@ -1,6 +1,6 @@
 export const teamExperience = {
   headline: "Our Experience",
-  description: "Our team led by Chartered Accountants and Environmental Scientists blends climate research, financial expertise and environmental data to deliver practical sustainable solutions that connect technical insights with strategic business goals across industries.",
+  description: "Our team of Chartered Accountants, licensed tax practitioners and Environmental Scientists blends climate research, financial and tax expertise and environmental data to deliver practical solutions that connect technical insights with strategic business goals across industries.",
   pillars: [
     {
       id: 1,
@@ -43,6 +43,7 @@ export const vennDiagramData = {
       "Investor Relations",
       "Risk Quantification",
       "Audit & Assurance",
+      "Tax & Accounting",
     ],
   },
   bottomRightCircle: {
@@ -56,7 +57,7 @@ export const vennDiagramData = {
     ],
   },
   intersection: {
-    title: "Practical Sustainable Solutions",
+    title: "Practical Solutions",
     description: "Where financial rigor meets environmental expertise, grounded in real-world industry knowledge.",
   },
 };

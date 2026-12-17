@@ -1,9 +1,8 @@
-import { Globe, TrendingUp, Shield, Users, ChevronDown } from 'lucide-react';
+import { Globe, TrendingUp, Shield, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
 import { PageWrapper, SEOHead } from '../components/layout';
 import { Container, SectionHeading, Card, Button } from '../components/ui';
-import { HeroSection, CTABanner } from '../components/shared';
+import { HeroSection, CTABanner, Accordion } from '../components/shared';
 import SchemaMarkup, { newToESGFaqSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
 import { variants, transitions } from '../config/motion';
@@ -20,54 +19,6 @@ const newToESGPageSchema = generateWebPageSchema({
   url: 'https://www.rebalanceimpact.com/new-to-esg-reporting/',
   breadcrumb: newToESGBreadcrumb
 });
-
-// Accordion component for FAQ
-const Accordion = ({ items }) => {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  return (
-    <div className="space-y-4">
-      {items.map((item, index) => (
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.1, duration: 0.4 }}
-        >
-          <Card variant="default" padding="none" className="overflow-hidden">
-            <button
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-sand-light/50 transition-colors"
-            >
-              <span className="font-sans font-semibold text-forest-deep">
-                {item.question}
-              </span>
-              <ChevronDown
-                className={`w-5 h-5 text-charcoal-light transition-transform ${
-                  openIndex === index ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            <motion.div
-              initial={false}
-              animate={{
-                height: openIndex === index ? 'auto' : 0,
-                opacity: openIndex === index ? 1 : 0,
-              }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <div className="px-6 pb-4 text-charcoal-light leading-relaxed">
-                {item.answer}
-              </div>
-            </motion.div>
-          </Card>
-        </motion.div>
-      ))}
-    </div>
-  );
-};
 
 const NewToESGPage = () => {
   const esgPillars = [
@@ -281,7 +232,7 @@ const NewToESGPage = () => {
         title="Ready to take the first step?"
         subtitle="Let us help you understand what ESG means for your specific business."
         ctaText="Talk to an Expert"
-        ctaHref="/#contact-and-quote"
+        ctaHref="/sustainability/#contact-and-quote"
         variant="gradient"
       />
     </PageWrapper>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
 import { variants, transitions } from '../../config/motion';
+import { useSection } from '../../hooks/useSection';
 
 /**
  * HeroSection component - Reusable hero with variants
@@ -20,6 +21,9 @@ const HeroSection = ({
   children,
 }) => {
   const isHome = variant === 'home';
+  // Breadcrumbs start at the home of the section on screen ("Sustainability › Core Services")
+  const section = useSection();
+  const root = section ? { label: section.label, href: section.home } : { label: 'Home', href: '/' };
 
   return (
     <section
@@ -38,7 +42,7 @@ const HeroSection = ({
         className={`
           relative z-10
           flex flex-col justify-center
-          ${isHome ? 'min-h-[90vh] pt-24' : 'min-h-[40vh] md:min-h-[45vh] pt-32 pb-12'}
+          ${isHome ? 'min-h-[90vh] pt-[var(--header-h)]' : 'min-h-[40vh] md:min-h-[45vh] pt-[calc(var(--header-h)+3rem)] pb-12'}
         `}
       >
         {/* Breadcrumb for inner pages */}
@@ -52,11 +56,11 @@ const HeroSection = ({
             <ol className="flex items-center gap-2 text-sand-light/80 text-sm">
               <li>
                 <Link
-                  to="/"
+                  to={root.href}
                   className="flex items-center gap-1 hover:text-white transition-colors"
                 >
                   <Home className="w-4 h-4" />
-                  <span>Home</span>
+                  <span>{root.label}</span>
                 </Link>
               </li>
               {breadcrumb.map((item, index) => (
