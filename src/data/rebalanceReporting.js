@@ -434,7 +434,7 @@ export const reportingStandards = [
   {
     name: 'CSRD',
     fullName: 'Corporate Sustainability Reporting Directive',
-    description: 'EU directive requiring comprehensive sustainability reporting from companies.',
+    description: 'EU directive requiring detailed sustainability reporting from companies.',
   },
   {
     name: 'CSDDD',

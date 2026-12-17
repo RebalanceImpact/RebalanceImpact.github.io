@@ -67,7 +67,7 @@ const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to Create an Integrated Annual Report",
-  "description": "A structured approach to developing comprehensive integrated reports that meet stakeholder expectations and regulatory requirements.",
+  "description": "How we develop integrated reports that meet stakeholder expectations and regulatory requirements.",
   "step": [
     { "@type": "HowToStep", "name": "Framework Selection", "text": "Choose the appropriate reporting frameworks (GRI, SASB, ISSB, etc.) based on your industry, stakeholders, and regulatory requirements." },
     { "@type": "HowToStep", "name": "Materiality Assessment", "text": "Identify the topics most relevant to your organization and stakeholders through a structured materiality assessment." },
@@ -424,7 +424,6 @@ const RebalanceReportingPage = () => {
           <section id="how-it-works" className="py-20 md:py-28 bg-cream scroll-mt-32 xl:scroll-mt-20">
             <Container>
               <SectionHeading
-                label="How it works"
                 title="From your files to a finished report"
                 subtitle={content.howItWorks.subtitle}
                 className="mb-16"
@@ -437,7 +436,6 @@ const RebalanceReportingPage = () => {
           <section id="finished-report" className="py-20 md:py-28 bg-sand-light scroll-mt-32 xl:scroll-mt-20">
             <Container>
               <SectionHeading
-                label="The finished report"
                 title="Every page designed in your brand"
                 subtitle={content.finished.subtitle}
                 className="mb-16"
@@ -491,7 +489,6 @@ const RebalanceReportingPage = () => {
             <div className="absolute inset-0 noise-overlay" />
             <Container className="relative z-10">
               <SectionHeading
-                label="Why RebalanceReporting"
                 title="More time for review and impact"
                 subtitle="With the drafting taken care of, your team can focus on accuracy, insight and impact."
                 theme="dark"
@@ -525,7 +522,6 @@ const RebalanceReportingPage = () => {
           <section id="what-you-get" className="py-20 md:py-28 bg-cream scroll-mt-32 xl:scroll-mt-20">
             <Container>
               <SectionHeading
-                label="What you get"
                 title="Smart drafting, one shared portal"
                 className="mb-16"
               />
@@ -577,9 +573,8 @@ const RebalanceReportingPage = () => {
         <section id="why-reporting-matters" className="py-20 md:py-28 bg-sand-light scroll-mt-32 xl:scroll-mt-20">
           <Container>
             <SectionHeading
-              label="The value"
               title="Why reporting matters"
-              subtitle="Reporting is not just about compliance. It's how you communicate your values, impact and vision for the future."
+              subtitle="A good report shows investors, regulators and your own people where the business stands and where it is going."
               className="mb-16"
             />
             <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -593,7 +588,7 @@ const RebalanceReportingPage = () => {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.5 }}
                   >
-                    <Card variant="default" padding="large" hover className="h-full flex items-start gap-5">
+                    <Card variant="default" padding="large" className="h-full flex items-start gap-5">
                       <div className="w-14 h-14 rounded-full bg-forest/10 flex items-center justify-center flex-shrink-0">
                         <Icon className="w-7 h-7 text-forest" aria-hidden="true" />
                       </div>
@@ -617,9 +612,8 @@ const RebalanceReportingPage = () => {
         <section id="standards" className="py-20 md:py-28 bg-cream scroll-mt-32 xl:scroll-mt-20">
           <Container>
             <SectionHeading
-              label="Key frameworks"
               title="Reporting standards we work with"
-              subtitle="We help you navigate a complex reporting landscape, and every RebalanceReporting draft is checked against the standards you report to."
+              subtitle="There are many frameworks, and they overlap. We help you work out which apply to you, and every RebalanceReporting draft is checked against the standards you report to."
               className="mb-16"
             />
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -631,7 +625,7 @@ const RebalanceReportingPage = () => {
                   viewport={{ once: true }}
                   transition={{ delay: (index % 3) * 0.1, duration: 0.4 }}
                 >
-                  <Card variant="outlined" padding="default" hover className="h-full">
+                  <Card variant="outlined" padding="default" className="h-full">
                     <div className="flex items-center gap-3 mb-3">
                       <BookOpen className="w-5 h-5 text-accent" aria-hidden="true" />
                       <span className="font-sans font-bold text-lg text-forest">
@@ -656,7 +650,6 @@ const RebalanceReportingPage = () => {
           <div className="absolute inset-0 noise-overlay" />
           <Container className="relative z-10">
             <SectionHeading
-              label="Our approach"
               title="How we help"
               subtitle="From first assessment to assurance, our Chartered Accountants and Environmental Scientists guide every report."
               theme="dark"
@@ -695,12 +688,12 @@ const RebalanceReportingPage = () => {
                 transition={{ duration: 0.6 }}
                 className="bg-white/10 rounded-xl p-8 backdrop-blur-sm"
               >
-                <p className="font-display text-2xl leading-relaxed mb-6">
-                  &ldquo;Reports that inform, engage, and inspire action.&rdquo;
+                <p className="font-display text-2xl leading-relaxed mb-6 text-balance">
+                  Every figure traced to its source, every claim checked against the standards.
                 </p>
                 <p className="text-sand-light/80">
-                  Beyond compliance, we help you tell your story in a way
-                  that resonates with stakeholders and drives real change.
+                  Our reporting experts review each report before it reaches you, so your assurer
+                  can follow how every number was reached.
                 </p>
               </motion.div>
             </div>

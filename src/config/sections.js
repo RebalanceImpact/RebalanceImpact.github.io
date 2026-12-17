@@ -26,7 +26,7 @@ export const sections = {
     ],
     // Contact form: the topic it starts on, and its message prompt
     contactTopic: 'Sustainability',
-    messagePlaceholder: 'How can we help you with your ESG journey?',
+    messagePlaceholder: 'Tell us a little about your organisation and what you need help with.',
   },
   taxAccounting: {
     id: 'taxAccounting',
@@ -42,7 +42,7 @@ export const sections = {
       // One Services page with a toggle (?for=individuals); #choose-your-path is the toggle
       { label: 'For Businesses', href: '/tax-accounting/services/?for=business#choose-your-path' },
       { label: 'Freelancers & Individuals', href: '/tax-accounting/services/?for=individuals#choose-your-path' },
-      { label: 'Getting Your Tax Right', href: '/tax-accounting/services/#getting-your-tax-right' },
+      { label: 'Accounting & Tax Basics', href: '/tax-accounting/services/#accounting-and-tax' },
       { label: 'Data Solutions', href: '/tax-accounting/data-solutions/' },
     ],
     contactTopic: 'Tax & Accounting',

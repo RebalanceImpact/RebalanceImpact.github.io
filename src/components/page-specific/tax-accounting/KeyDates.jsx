@@ -9,7 +9,6 @@ const KeyDates = ({ dates }) => (
   <section id="key-dates" className="py-20 md:py-28 bg-cream">
     <Container>
       <SectionHeading
-        label="Key dates"
         title="Your tax year at a glance"
         subtitle="The South African tax year runs from 1 March to the end of February. SARS confirms the exact filing-season dates each year, and we confirm yours with you."
         className="mb-16"

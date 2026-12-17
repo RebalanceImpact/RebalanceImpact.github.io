@@ -115,7 +115,7 @@ const ChoicePage = () => {
                     <p className={`text-sm font-semibold uppercase tracking-wider ${theme.label}`}>
                       {panel.label}
                     </p>
-                    <h2 className="mt-3 font-display text-3xl md:text-4xl leading-tight">
+                    <h2 className="mt-3 font-display text-3xl md:text-4xl leading-tight text-balance">
                       {panel.heading}
                     </h2>
                     <ul className="mt-6 space-y-3">

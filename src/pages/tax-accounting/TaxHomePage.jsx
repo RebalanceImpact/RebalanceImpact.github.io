@@ -68,27 +68,21 @@ const TaxHomePage = () => {
       />
       <ValueProps items={taxValueProps} />
       <ServicesPreview
-        label="Who We Help"
-        title="Accounting and Tax, Your Way"
-        subtitle="Whether you run a growing company, work for yourself or simply want your personal tax done right, we have you covered."
+        title="Who We Help"
+        subtitle="Growing companies, people who work for themselves, and individuals who want their personal tax done properly."
         items={whoWeHelp}
         ctaText="View Our Services"
         ctaHref="/tax-accounting/services/"
       />
       <StatsSection stats={taxStats} />
       <CTABanner
-        title={
-          <>
-            Ready to get your <span className="text-forest">books in order?</span>
-          </>
-        }
+        title="Talk to us about your books and tax"
         subtitle="Tell us about your business or your tax situation, and we'll suggest the right support."
         ctaText="Get a Quote"
         ctaHref={sections.taxAccounting.contactHref}
       />
       <ContactSection
-        title="Let's Talk Numbers"
-        subtitle="Whether you run a growing business, work for yourself or need help with your personal tax, tell us what you need and we'll come back to you with a quote."
+        subtitle="Tell us whether it's for your business, your freelance work or your personal tax, and we'll come back to you with a quote."
       />
     </PageWrapper>
   );

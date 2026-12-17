@@ -55,7 +55,7 @@ const HeroCarousel = ({ slides }) => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white leading-tight max-w-4xl"
+              className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white leading-tight max-w-4xl text-balance"
             >
               {slide.title}
             </motion.h1>

@@ -9,7 +9,7 @@ import { useSection } from '../../hooks/useSection';
  * CTABanner component - Call-to-action strip
  */
 const CTABanner = ({
-  title = "Ready to start your ESG journey?",
+  title = 'Talk to us',
   subtitle,
   ctaText = "Get a Quote",
   ctaHref,
@@ -41,7 +41,7 @@ const CTABanner = ({
           <motion.h2
             variants={variants.fadeUp}
             transition={transitions.default}
-            className="font-display text-3xl md:text-4xl lg:text-5xl text-white"
+            className="font-display text-3xl md:text-4xl lg:text-5xl text-white text-balance"
           >
             {title}
           </motion.h2>

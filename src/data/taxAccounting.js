@@ -15,22 +15,22 @@ export const AUDIENCE_PARAM = 'for';
 
 export const taxHeroSlides = [
   {
-    title: 'Accounting and Tax, Handled',
-    subtitle: 'Chartered Accountants and licensed tax practitioners keeping your books, financial statements and SARS returns accurate and on time, so you can focus on running your business.',
+    title: 'Accounting and Tax, Done Properly',
+    subtitle: 'Chartered Accountants and licensed tax practitioners who keep your books, financial statements and SARS returns accurate and on time.',
     ctaText: 'Get a Quote',
     ctaHref: '/tax-accounting/#contact-and-quote',
   },
   {
-    title: 'Know Your Numbers',
-    subtitle: 'Monthly management accounts and live dashboards show how your business is really doing, from margins to cash flow.',
+    title: 'See How Your Business Is Doing',
+    subtitle: 'Monthly management accounts and live dashboards built from your own books, from margins to cash flow.',
     ctaText: 'See Business Insights',
     ctaHref: '/tax-accounting/data-solutions/',
   },
   {
-    title: 'Tax Season Without the Stress',
-    subtitle: 'From provisional tax to your annual return, we help freelancers and individuals file correctly, claim what they are entitled to and meet every SARS deadline.',
-    ctaText: 'Getting Your Tax Right',
-    ctaHref: `${SERVICES_PATH}?${AUDIENCE_PARAM}=individuals#getting-your-tax-right`,
+    title: 'Personal Tax, Filed on Time',
+    subtitle: 'For freelancers and individuals: provisional tax, your annual return and every SARS deadline, with everything you are entitled to claim.',
+    ctaText: 'Freelancers & Individuals',
+    ctaHref: `${SERVICES_PATH}?${AUDIENCE_PARAM}=individuals#choose-your-path`,
   },
 ];
 
@@ -38,7 +38,7 @@ export const businessInsightsFeature = {
   badge: 'Business Insights',
   title: 'See your business at a glance',
   lead: 'Live dashboards built from your own accounting data.',
-  text: 'Revenue, expenses, profit and cash in one place, updated as your books are. Spot trends early, see which clients and costs drive your results, and make decisions with confidence.',
+  text: 'Revenue, expenses, profit and cash in one place, updated as your books are. Spot trends early and see which clients and costs drive your results.',
   highlights: [
     'Revenue, expenses and profit at a glance',
     'Click a month, client or expense to drill in',
@@ -61,13 +61,13 @@ export const taxValueProps = [
   },
   {
     number: '02',
-    title: 'On Time, Every Time',
-    description: 'We track every SARS and CIPC deadline for you, from monthly payroll submissions to annual returns, so nothing slips through the cracks.',
+    title: 'Every Deadline Tracked',
+    description: 'We keep track of every SARS and CIPC date for you, from monthly payroll submissions to annual returns, and ask for what we need well before it is due.',
   },
   {
     number: '03',
     title: 'A Partner to Build With',
-    description: 'Plain-language numbers and honest advice that help you decide what comes next, not just what you owe.',
+    description: 'Plain-language numbers and honest advice on what to do next, as well as what you owe.',
   },
 ];
 
@@ -95,88 +95,63 @@ export const whoWeHelp = [
 // ---------------------------------------------------------------------------
 // Services (/tax-accounting/services/): shared sections first
 
-// "Getting your tax right": the essentials for everyone. Icons are lucide names (TaxEssentials.jsx).
-export const taxEssentials = {
-  label: 'Getting your tax right',
-  title: 'The essentials, whether you run a business or work for yourself',
-  intro: 'However you earn, the same foundations keep you in control of your money and on good terms with SARS.',
-  items: [
+// The page opens with what everyone needs: accounting and tax side by side. Each row pairs an
+// accounting habit with the tax result it makes possible (AccountingAndTax.jsx).
+export const accountingAndTax = {
+  title: 'Getting your accounting and tax right',
+  intro: 'Accounting keeps a true record of the money coming in and going out. Tax is what you owe SARS on the result. They are separate jobs, but a tax return can only be as accurate as the records behind it, so we look after both.',
+  accounting: { name: 'Accounting', tagline: 'A true record of your money' },
+  tax: { name: 'Tax', tagline: 'What SARS needs from you, on time' },
+  rows: [
     {
-      title: 'Keep your money separate',
-      icon: 'ArrowLeftRight',
-      description: 'Business income and personal money in separate accounts, so you always know what belongs to the business, what is yours and what SARS will need.',
-      examples: [
-        'A dedicated account for business income and costs',
-        'A regular amount paid to yourself',
-        'Tax set aside as you earn',
-      ],
+      accounting: { title: 'Keep business money separate', text: 'A business account for income and costs, and a set amount paid to yourself.' },
+      tax: { title: 'Know what is taxable', text: 'Income and deductible costs are clear, so nothing is missed or claimed twice.' },
     },
     {
-      title: 'Register for the right taxes',
-      icon: 'ClipboardCheck',
-      description: 'Make sure SARS, and CIPC for companies, knows about everything that applies to you.',
-      examples: [
-        'Income tax, and provisional tax if tax is not deducted from all your income',
-        'VAT once your sales pass the compulsory threshold',
-        'PAYE, UIF and SDL when you employ people',
-        'CIPC registration and annual returns for companies',
-      ],
+      accounting: { title: 'Record everything as you go', text: 'Invoices, receipts, contracts and bank statements, kept for five years.' },
+      tax: { title: 'Claims that stand up', text: 'Every deduction is backed up, and SARS queries are quick to answer.' },
     },
     {
-      title: 'Keep proper records',
-      icon: 'FolderOpen',
-      description: 'Good records back up every return and deduction, and make SARS queries quick to answer.',
-      examples: [
-        'Invoices, receipts and bank statements',
-        'Contracts, tax certificates and payroll records',
-        'A logbook if you claim business travel',
-        'Kept for at least five years',
-      ],
+      accounting: { title: 'Reconcile every month', text: 'Your books matched to the bank, with sales and payroll up to date.' },
+      tax: { title: 'Register and file on time', text: 'VAT once sales pass the compulsory threshold, PAYE, UIF and SDL when you employ people, and every return filed from the same records.' },
     },
     {
-      title: 'File and pay on time',
-      icon: 'CalendarCheck',
-      description: 'Each tax has its own return and timing, and late ones bring penalties and interest.',
-      examples: [
-        'Income tax returns once a year',
-        'Provisional tax twice a year',
-        'VAT, payroll and CIPC returns on their own cycles',
-        'Every deadline tracked for you',
-      ],
+      accounting: { title: 'Plan your cash', text: 'A forecast that puts tax aside as money comes in.' },
+      tax: { title: 'Pay without surprises', text: 'Provisional tax and VAT paid on time, so you avoid penalties and interest.' },
+    },
+    {
+      accounting: { title: 'Close off the year', text: 'Annual financial statements for companies, with an independent review or audit where one is required.' },
+      tax: { title: 'Your annual return', text: 'The company return (ITR14), or your own (ITR12), starts from these figures.' },
     },
   ],
-  whyItMatters: [
-    { title: 'No penalties or interest', description: 'Late returns and payments attract penalties and interest that quickly add up.' },
-    { title: 'Access to finance', description: 'Banks and investors ask for up-to-date financial statements and proof of tax compliance.' },
-    { title: 'Contracts and tenders', description: 'Many clients and government tenders require a valid tax compliance status.' },
-    { title: 'Better decisions', description: 'Accurate numbers show you what is really working, and what to change.' },
-  ],
+  reverse: {
+    lead: 'It works the other way too.',
+    text: "Tax planning shapes decisions, such as how you pay yourself or when you buy equipment, and those decisions show up in next year's accounts.",
+  },
 };
 
-// Strategy and decision-making: a partner, not just a service
+// Strategy and decision-making, for both audiences ("a partner to build with" is the user's phrase)
 export const partnerApproach = {
-  label: 'More than compliance',
   title: 'A partner to build with',
-  intro: 'Compliance is where we start, not where we stop. We stay close to your numbers through the year, so decisions about pricing, hiring, cash and growth are made with the facts in front of you.',
+  intro: 'Because we keep your books and do your tax, we know your numbers as well as you do. We use that to help you plan, so decisions about pricing, hiring, cash and growth are made with the facts in front of you.',
   points: [
-    { title: 'Know where you stand', icon: 'TrendingUp', description: 'Regular numbers in plain language, and dashboards that show what is driving your results.' },
-    { title: 'Plan before you decide', icon: 'Compass', description: 'Budgets, cash-flow forecasts and what-if scenarios for big moves: a new hire, a price change, a major purchase.' },
-    { title: 'Tax planned, not just filed', icon: 'Lightbulb', description: 'We look ahead before year-end, so you structure, time and claim things the right way.' },
-    { title: 'One team as you grow', icon: 'Handshake', description: 'From your first invoice to your first employees and beyond, with people who know your story.' },
+    { title: 'Your numbers, explained', description: 'Regular reports in plain language, and dashboards that show what is driving your results.' },
+    { title: 'A plan before big decisions', description: 'Budgets, cash-flow forecasts and what-if scenarios before you hire, change your prices or make a large purchase.' },
+    { title: 'Tax planned ahead', description: 'We look at your year before it ends, so you structure, time and claim things the right way.' },
+    { title: 'The same people as you grow', description: 'From your first invoice to your first employees, you work with people who know your business.' },
   ],
-  quote: "We don't just file your returns. We help you understand your numbers and decide what's next.",
 };
 
 // The toggle
 export const audiences = {
   business: {
     label: 'For Businesses',
-    description: 'Companies and growing teams that want their books, tax, payroll and CIPC handled, and a partner for the bigger decisions.',
+    description: 'Companies and growing teams: books, tax, payroll and CIPC, and help with the bigger decisions.',
     icon: Building2,
   },
   individuals: {
     label: 'For Freelancers & Individuals',
-    description: 'People who work for themselves, trade in their own name or earn more than a salary, and want their tax simple and on time.',
+    description: 'People who work for themselves, trade in their own name or earn more than a salary.',
     icon: Briefcase,
   },
 };
@@ -190,7 +165,7 @@ export const businessServices = [
   {
     title: 'Accounting & Financial Statements',
     icon: 'BookOpen',
-    description: 'Accurate, up-to-date books are the foundation for everything else. We keep your records in order every month and turn them into statements you, your bank and SARS can rely on.',
+    description: 'We keep your books up to date every month and turn them into financial statements that you, your bank and SARS can rely on.',
     features: [
       'Monthly bookkeeping and bank reconciliations',
       'Management accounts with plain-language commentary',
@@ -201,7 +176,7 @@ export const businessServices = [
   {
     title: 'Tax Compliance & Planning',
     icon: 'Receipt',
-    description: 'We prepare and submit your business tax returns, keep you registered for the right taxes and plan ahead, so tax is never a surprise.',
+    description: 'We register you for the right taxes, prepare and submit every return, and plan ahead so you know what is coming.',
     features: [
       'Company income tax (ITR14) and provisional tax (IRP6)',
       'VAT registration and VAT201 returns',
@@ -236,7 +211,7 @@ export const businessServices = [
 export const businessProcess = [
   { step: 1, title: 'Get to Know You', description: 'Your business, your goals, and where things stand with SARS and CIPC.' },
   { step: 2, title: 'Set Up', description: 'Your records, cloud accounting, and SARS and CIPC profiles, organised and up to date.' },
-  { step: 3, title: 'Monthly Partnership', description: 'Books, payroll and returns done on schedule, and regular time with you on your numbers and decisions.' },
+  { step: 3, title: 'Month by Month', description: 'Books, payroll and returns done on schedule, and regular time with you on your numbers and decisions.' },
   { step: 4, title: 'Year-End & Planning', description: 'Financial statements and tax returns, and a plan for the year ahead.' },
 ];
 
@@ -272,14 +247,13 @@ export const businessFaqs = [
 
 // Owning your money: keeping work income and personal money apart
 export const ownYourMoney = {
-  label: 'Your work, your money',
   title: 'Own your work, and the money it earns',
-  intro: 'When you work for yourself, every payment is yours to manage. We help you keep business and personal money apart, put aside what SARS will need and pay yourself with confidence.',
+  intro: 'When you work for yourself, every payment is yours to manage. We help you keep work money and personal money apart, put aside what SARS will need, and pay yourself a regular amount you can plan around.',
   points: [
-    { title: 'A home for your business income', description: 'One account for client payments and work costs, separate from your personal spending.' },
+    { title: 'A separate account for your work', description: 'Client payments and work costs in one account, apart from your personal spending.' },
     { title: 'Tax put aside as you go', description: 'A share of every payment set aside, so provisional tax is never a shock.' },
-    { title: 'Pay yourself on purpose', description: 'A regular amount you can plan your life around, with the rest kept for your work.' },
-    { title: 'Know what you have really earned', description: 'Simple monthly numbers that show your income, your costs and what is truly yours.' },
+    { title: 'A regular amount for you', description: 'Paid from your work account into your own, so you can plan your life around it.' },
+    { title: 'What you actually earned', description: 'Simple monthly numbers that show your income, your costs and what is truly yours.' },
   ],
   // The diagram beside the points (MoneyFlow.jsx). Icons are lucide names.
   flow: {
@@ -321,6 +295,19 @@ export const individualServices = [
   'SARS queries, verifications and objections',
   'Planning ahead: your rates, a cash buffer and big decisions',
 ];
+
+// Beside the list of services: what people usually send for their return
+export const whatToSend = {
+  title: 'What to send us',
+  intro: 'We send you a checklist each year. It usually includes:',
+  items: [
+    'Your IRP5, if you also earn a salary',
+    'Invoices and bank statements for your work income',
+    'Receipts for the work costs you claim',
+    'A travel logbook, if you claim business travel',
+    'Tax certificates for medical aid, retirement annuities and investments',
+  ],
+};
 
 export const individualProcess = [
   { step: 1, title: 'Send Your Documents', description: 'Upload your IRP5s, invoices, statements and receipts, using the checklist we send you.' },

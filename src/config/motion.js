@@ -1,7 +1,7 @@
 // Framer Motion configuration - Global motion tokens
 
 export const transitions = {
-  default: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+  default: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
   fast: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
   slow: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
   spring: { type: 'spring', stiffness: 100, damping: 15 },
@@ -9,7 +9,7 @@ export const transitions = {
 
 export const variants = {
   fadeUp: {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 16 },
     visible: { opacity: 1, y: 0 },
   },
   fadeIn: {
@@ -17,15 +17,15 @@ export const variants = {
     visible: { opacity: 1 },
   },
   fadeDown: {
-    hidden: { opacity: 0, y: -30 },
+    hidden: { opacity: 0, y: -16 },
     visible: { opacity: 1, y: 0 },
   },
   slideLeft: {
-    hidden: { opacity: 0, x: -40 },
+    hidden: { opacity: 0, x: -24 },
     visible: { opacity: 1, x: 0 },
   },
   slideRight: {
-    hidden: { opacity: 0, x: 40 },
+    hidden: { opacity: 0, x: 24 },
     visible: { opacity: 1, x: 0 },
   },
   scaleIn: {

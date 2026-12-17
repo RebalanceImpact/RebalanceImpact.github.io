@@ -16,7 +16,7 @@ const servicesBreadcrumb = generateBreadcrumbSchema([
 
 const servicesPageSchema = generateWebPageSchema({
   name: 'Sustainability Consulting Services | Rebalance Impact',
-  description: 'Comprehensive consulting services including annual and sustainability reporting, climate risk assessment, data analytics, and stakeholder engagement.',
+  description: 'Consulting services including annual and sustainability reporting, climate risk assessment, data analytics and stakeholder engagement.',
   url: 'https://www.rebalanceimpact.com/esg-services/',
   breadcrumb: servicesBreadcrumb
 });
@@ -34,18 +34,17 @@ const ESGServicesPage = () => {
       {/* Hero Section */}
       <HeroSection
         variant="inner"
-        title="Enhance Your Business Journey"
-        subtitle="Comprehensive consulting services that transform compliance and data challenges into business opportunities."
+        title="Core Services"
+        subtitle="Sustainability reporting, data and strategy, from a team that understands both the finance and the science."
         breadcrumb={[{ label: 'Core Services' }]}
       />
 
       {/* Core Services Section */}
-      <section className="py-20 md:py-28 bg-cream">
+      <section className="py-20 md:py-28 bg-cream overflow-x-clip">
         <Container>
           <SectionHeading
-            label="Our Services"
             title="What We Offer"
-            subtitle="Expert guidance across all aspects of strategy, data, reporting, and implementation."
+            subtitle="Reporting and disclosure, data management and strategic advice."
             className="mb-16"
           />
 
@@ -53,7 +52,7 @@ const ESGServicesPage = () => {
             {coreServices.map((service, index) => (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -24 : 24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -107,9 +106,8 @@ const ESGServicesPage = () => {
       <section className="py-20 md:py-28 bg-sand-light">
         <Container>
           <SectionHeading
-            label="Our Process"
             title="How We Work"
-            subtitle="A structured approach to delivering measurable outcomes."
+            subtitle="Four stages, from understanding where you are to putting the plan into practice."
             className="mb-16"
           />
 
@@ -119,10 +117,10 @@ const ESGServicesPage = () => {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
-                { step: 1, title: 'Discovery', description: 'Understanding your business, challenges, and goals.' },
-                { step: 2, title: 'Assessment', description: 'Analyzing current state and identifying opportunities.' },
-                { step: 3, title: 'Strategy', description: 'Developing tailored roadmaps aligned with your objectives.' },
-                { step: 4, title: 'Implementation', description: 'Executing plans with ongoing support and monitoring.' },
+                { step: 1, title: 'Discovery', description: 'Your business, the challenges you face and what you want to achieve.' },
+                { step: 2, title: 'Assessment', description: 'Where you stand today, and where the gaps and opportunities are.' },
+                { step: 3, title: 'Strategy', description: 'A roadmap that fits your objectives and your resources.' },
+                { step: 4, title: 'Implementation', description: 'Putting the plan into practice, with support and progress checks along the way.' },
               ].map((item, index) => (
                 <motion.div
                   key={item.step}
@@ -163,19 +161,18 @@ const ESGServicesPage = () => {
               transition={transitions.default}
             >
               <SectionHeading
-                label="Why Rebalance Impact"
-                title="The Difference We Make"
+                title="Why Work With Us"
                 align="left"
                 animate={false}
               />
               <div className="mt-8 space-y-4">
                 {[
-                  'Deep expertise across multiple industry sectors',
-                  'Chartered Accountants ensuring financial rigor',
-                  'Environmental Scientists providing technical depth',
-                  'Practical solutions aligned with business goals',
-                  'Data-driven approach with measurable outcomes',
-                  'Long-term partnership beyond initial engagement',
+                  'Experience across many industry sectors',
+                  'Chartered Accountants for the financial side',
+                  'Environmental Scientists for the technical side',
+                  'Advice that fits how your business actually runs',
+                  'Work grounded in your own data, with results you can measure',
+                  'Support that continues after the first report',
                 ].map((item, index) => (
                   <motion.div
                     key={index}
@@ -191,9 +188,10 @@ const ESGServicesPage = () => {
                 ))}
               </div>
             </motion.div>
-            <Card variant="filled" padding="large" className="text-center">
-              <p className="font-display text-2xl md:text-3xl text-forest-deep leading-relaxed">
-                &ldquo;We don&apos;t just advise — we partner with you to achieve lasting impact.&rdquo;
+            <Card variant="filled" padding="large">
+              <p className="font-display text-2xl md:text-3xl text-forest-deep leading-relaxed text-balance">
+                Our Chartered Accountants and Environmental Scientists work on the same projects, so your
+                reporting holds up on the numbers and on the science.
               </p>
             </Card>
           </div>
@@ -202,8 +200,8 @@ const ESGServicesPage = () => {
 
       {/* CTA Banner */}
       <CTABanner
-        title="Ready to elevate your ESG strategy?"
-        subtitle="Let's discuss how our services can help your organization."
+        title="Let's talk about your reporting"
+        subtitle="Tell us where you are with sustainability reporting, data or strategy, and we'll suggest a sensible first step."
         ctaText="Get a Quote"
         ctaHref="/sustainability/#contact-and-quote"
       />

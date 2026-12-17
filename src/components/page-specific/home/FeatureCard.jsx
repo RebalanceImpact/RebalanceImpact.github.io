@@ -37,7 +37,7 @@ const FeatureCard = ({
               {badge}
             </span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-display text-forest-deep leading-tight mb-3">
+          <h2 className="text-2xl md:text-3xl font-display text-forest-deep leading-tight mb-3 text-balance">
             {title}
           </h2>
           <p className="text-lg text-forest-deep font-medium mb-3">

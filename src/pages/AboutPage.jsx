@@ -42,7 +42,7 @@ const AboutPage = () => {
       {/* Mission Statement */}
       <section className="py-20 md:py-28 bg-cream">
         <Container size="narrow">
-          <motion.blockquote
+          <motion.div
             variants={variants.fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -50,10 +50,12 @@ const AboutPage = () => {
             transition={transitions.default}
             className="text-center"
           >
-            <p className="font-display text-3xl md:text-4xl lg:text-5xl text-forest-deep leading-tight">
-              &ldquo;Delivering practical solutions, from sustainability reporting to accounting and tax, that connect technical insights with strategic business goals.&rdquo;
+            <span aria-hidden="true" className="block w-12 h-1 bg-accent rounded-full mx-auto mb-8" />
+            <p className="font-display text-3xl md:text-4xl lg:text-5xl text-forest-deep leading-tight text-balance">
+              Practical help, from sustainability reporting to accounting and tax, that turns technical detail
+              into sound business decisions.
             </p>
-          </motion.blockquote>
+          </motion.div>
         </Container>
       </section>
 
@@ -61,7 +63,6 @@ const AboutPage = () => {
       <section className="py-20 md:py-28 bg-sand-light">
         <Container>
           <SectionHeading
-            label="Our Expertise"
             title={teamExperience.headline}
             subtitle={teamExperience.description}
             className="mb-16"
@@ -104,9 +105,8 @@ const AboutPage = () => {
       <section className="py-20 md:py-28 bg-cream">
         <Container>
           <SectionHeading
-            label="Our Approach"
-            title="Built on Strong Foundations"
-            subtitle="Our unique combination of skills ensures comprehensive, practical, sustainable and financially sound solutions."
+            title="What We Bring"
+            subtitle="The skills in our team, and what each one brings to your work."
             className="mb-16"
           />
 
@@ -114,7 +114,7 @@ const AboutPage = () => {
             {[
               {
                 title: 'Chartered Accountants',
-                description: 'Bringing financial rigor, reporting expertise, and investor communication skills to sustainability initiatives and to the accounts of growing businesses.',
+                description: 'Financial reporting and investor communication, for sustainability work and for the accounts of growing businesses.',
               },
               {
                 title: 'Licensed Tax Practitioners',
@@ -122,23 +122,23 @@ const AboutPage = () => {
               },
               {
                 title: 'Environmental Scientists',
-                description: 'Providing technical depth in climate research, climate modeling, emissions accounting, and sustainability impact analysis.',
+                description: 'Climate research and modelling, emissions accounting and sustainability impact analysis.',
               },
               {
                 title: 'Industry Specialists',
-                description: 'Deep sector knowledge across mining, financial services, manufacturing, retail, and technology.',
+                description: 'Sector knowledge across mining, financial services, manufacturing, retail and technology.',
               },
               {
                 title: 'Data Analysts',
-                description: 'Transforming complex data into clear, actionable insights through advanced analytics.',
+                description: 'Complex data analysed and presented clearly, so you can act on it.',
               },
               {
                 title: 'Strategy Consultants',
-                description: 'Aligning sustainability initiatives with business strategy for sustainable competitive advantage.',
+                description: 'Sustainability plans that support your business strategy rather than sit beside it.',
               },
               {
                 title: 'Compliance Experts',
-                description: 'Navigating regulatory requirements and ensuring adherence to reporting standards.',
+                description: 'Regulatory requirements and reporting standards, and how they apply to you.',
               },
             ].map((member, index) => (
               <motion.div
@@ -152,10 +152,9 @@ const AboutPage = () => {
                 <Card
                   variant="default"
                   padding="default"
-                  hover
                   className="h-full"
                 >
-                  <div className="w-full h-1 bg-gradient-to-r from-forest to-accent mb-4 rounded-full" />
+                  <div className="w-10 h-1 bg-accent mb-4 rounded-full" />
                   <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
                     {member.title}
                   </h3>
@@ -171,8 +170,8 @@ const AboutPage = () => {
 
       {/* CTA Banner */}
       <CTABanner
-        title="Let's work together"
-        subtitle="Partner with our expert team to achieve your sustainability and financial goals."
+        title="Work with us"
+        subtitle="Tell us what you're working on, in sustainability, accounting or tax, and we'll take it from there."
         ctaText="Get in Touch"
         variant="forest"
       />

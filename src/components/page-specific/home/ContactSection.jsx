@@ -6,7 +6,7 @@ import { contactInfo } from '../../../config/navigation';
 import { variants, transitions } from '../../../config/motion';
 
 /** Contact details and the quote form, at the end of each section home (#contact-and-quote). */
-const ContactSection = ({ title = 'Start Your Journey', subtitle }) => (
+const ContactSection = ({ title = 'Get in Touch', subtitle }) => (
   <section id="contact-and-quote" className="py-20 md:py-28 bg-cream scroll-mt-20">
     <Container>
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
@@ -19,7 +19,6 @@ const ContactSection = ({ title = 'Start Your Journey', subtitle }) => (
           transition={transitions.default}
         >
           <SectionHeading
-            label="Get in Touch"
             title={title}
             subtitle={subtitle}
             align="left"

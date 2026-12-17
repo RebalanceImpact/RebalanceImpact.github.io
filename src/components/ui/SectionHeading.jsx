@@ -26,6 +26,11 @@ const SectionHeading = ({
       subtitle: 'text-base md:text-lg',
       label: 'text-xs',
     },
+    medium: {
+      title: 'text-3xl md:text-4xl',
+      subtitle: 'text-base md:text-lg',
+      label: 'text-sm',
+    },
     default: {
       title: 'text-3xl md:text-4xl lg:text-5xl',
       subtitle: 'text-lg md:text-xl',
@@ -81,7 +86,7 @@ const SectionHeading = ({
       )}
       <h2
         className={`
-          font-display font-normal leading-tight
+          font-display font-normal leading-tight text-balance
           ${sizes[size].title}
           ${themes[theme].title}
         `}

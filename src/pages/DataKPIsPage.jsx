@@ -22,7 +22,7 @@ const dataKPIsBreadcrumb = generateBreadcrumbSchema([
 
 const dataKPIsPageSchema = generateWebPageSchema({
   name: 'Data Solutions | Rebalance Impact',
-  description: 'Transform your data into actionable insights with comprehensive data management, analytics, interactive dashboards and automation.',
+  description: 'Data management, analytics, interactive dashboards and automation for financial and non-financial data.',
   url: 'https://www.rebalanceimpact.com/data-kpis/',
   breadcrumb: dataKPIsBreadcrumb
 });
@@ -88,7 +88,7 @@ const DataKPIsPage = () => {
       <HeroSection
         variant="inner"
         title="Data Solutions"
-        subtitle="Transform your data into actionable insights, and free up your team's time, with our data management, analytics and automation capabilities."
+        subtitle="We collect, check and organise your data, build dashboards on it and automate the routine work, so your team spends less time on spreadsheets."
         breadcrumb={[{ label: 'Data Solutions' }]}
       />
 
@@ -110,10 +110,7 @@ const DataKPIsPage = () => {
           >
             <p className="text-lg md:text-xl text-charcoal leading-relaxed">
               We bring your financial and non-financial data together in one place, monitor it through
-              interactive dashboards, and automate the routine work around it.{' '}
-              <span className="font-bold text-accent">
-                Dynamic insights can empower decisions.
-              </span>
+              interactive dashboards, and automate the routine work around it.
             </p>
           </motion.div>
 
@@ -149,15 +146,14 @@ const DataKPIsPage = () => {
       <section id="dashboard" className="scroll-mt-32 xl:scroll-mt-20 py-20 md:py-28 bg-sand-light">
         <Container size="wide">
           <SectionHeading
-            label="Data & Insights"
-            title="Interactive Dashboard Demo"
-            subtitle="Click on elements within the dashboard to explore interactions."
+            title="Try the Dashboard"
+            subtitle="Click a chart, a month or a category to see how the demo responds."
             className="mb-10"
           />
           <DemoDashboard initialView={initialView} />
           <p className="mt-8 max-w-3xl mx-auto text-center text-charcoal-light leading-relaxed">
-            These dashboards are examples. Every solution we build is tailored to what you want to see and the
-            measures that matter most to your business.
+            These dashboards are examples. Every dashboard we build is set up around what you want to see and
+            the measures that matter most to your business.
           </p>
         </Container>
       </section>
@@ -166,9 +162,8 @@ const DataKPIsPage = () => {
       <section id="methodology" className="scroll-mt-32 xl:scroll-mt-20 py-20 md:py-28 bg-cream">
         <Container>
           <SectionHeading
-            label="Our Methodology"
             title="How We Handle Your Data"
-            subtitle="A structured approach to data management and analysis that ensures accuracy, transparency, and actionable outcomes from our insights."
+            subtitle="How data moves from your systems into reports you can trust."
             className="mb-16"
           />
 
@@ -183,7 +178,7 @@ const DataKPIsPage = () => {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: index * 0.15, duration: 0.5 }}
                 >
-                  <Card variant="default" padding="large" hover className="h-full">
+                  <Card variant="default" padding="large" className="h-full">
                     <div className="flex items-start gap-5">
                       <div className="w-14 h-14 rounded-xl bg-forest/10 flex items-center justify-center flex-shrink-0">
                         <Icon className="w-7 h-7 text-forest" />
@@ -192,13 +187,7 @@ const DataKPIsPage = () => {
                         <h3 className="font-sans font-bold text-xl text-forest-deep mb-3">
                           {step.title}
                         </h3>
-                        <p className="text-charcoal-light leading-relaxed">
-                          {step.description.split(step.highlight)[0]}
-                          <span className="font-semibold text-accent">
-                            {step.highlight}
-                          </span>
-                          {step.description.split(step.highlight)[1]}
-                        </p>
+                        <p className="text-charcoal-light leading-relaxed">{step.description}</p>
                       </div>
                     </div>
                   </Card>
@@ -213,7 +202,6 @@ const DataKPIsPage = () => {
       <section id="automation" className="scroll-mt-32 xl:scroll-mt-20 py-20 md:py-28 bg-sand-light">
         <Container>
           <SectionHeading
-            label="Automation"
             title="Less Time on Routine Work"
             subtitle="Data capture, reconciliations and reporting can take days every month. We automate these repetitive tasks so your team can focus on what matters."
             className="mb-16"
@@ -232,7 +220,7 @@ const DataKPIsPage = () => {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: (index % 3) * 0.1, duration: 0.5 }}
                 >
-                  <Card variant="default" padding="default" hover className="h-full">
+                  <Card variant="default" padding="default" className="h-full">
                     <div className="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-4">
                       <Icon className="w-6 h-6 text-forest" />
                     </div>
@@ -254,7 +242,6 @@ const DataKPIsPage = () => {
       <section id="capabilities" className="scroll-mt-32 xl:scroll-mt-20 py-20 md:py-28 bg-cream">
         <Container>
           <SectionHeading
-            label="Capabilities"
             title="What Our Platform Offers"
             className="mb-16"
           />
@@ -286,7 +273,7 @@ const DataKPIsPage = () => {
       {/* CTA Banner */}
       <CTABanner
         title="See what your data can tell you"
-        subtitle="Let us show you how our data solutions can transform your reporting."
+        subtitle="We'll walk you through the dashboards with your own reporting in mind."
         ctaText="Request a Demo"
       />
     </PageWrapper>

@@ -1,57 +1,42 @@
 import { motion } from 'framer-motion';
 import { Container, SectionHeading } from '../../ui';
-import { taxIcons } from './icons';
 
 /**
  * "A partner to build with": strategy and decision-making, for businesses and freelancers alike.
+ * The heading on the left, the four points as a list on the right.
  * content: partnerApproach in src/data/taxAccounting.js.
  */
 const PartnerSection = ({ content }) => (
   <section id="a-partner-to-build-with" className="relative overflow-hidden py-20 md:py-28 bg-forest-deep">
-    {/* Arcs, as on the RebalanceReporting hero */}
+    {/* An arc, as on the RebalanceReporting banner */}
     <div aria-hidden="true" className="absolute -right-40 -top-48 w-[34rem] h-[34rem] rounded-full border border-white/10" />
-    <div aria-hidden="true" className="absolute -left-40 -bottom-56 w-[30rem] h-[30rem] rounded-full border border-white/5" />
 
     <Container className="relative">
-      <SectionHeading
-        label={content.label}
-        title={content.title}
-        subtitle={content.intro}
-        theme="dark"
-        className="mb-16"
-      />
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <SectionHeading
+          title={content.title}
+          subtitle={content.intro}
+          align="left"
+          theme="dark"
+          className="lg:col-span-5"
+        />
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {content.points.map((point, index) => {
-          const Icon = taxIcons[point.icon];
-          return (
-            <motion.div
+        <ul className="lg:col-span-7 border-y border-white/15 divide-y divide-white/15">
+          {content.points.map((point, index) => (
+            <motion.li
               key={point.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.12, duration: 0.5 }}
-              className="rounded-2xl bg-white/5 border border-white/10 p-6"
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.4, delay: index * 0.06 }}
+              className="py-6 grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-8"
             >
-              <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-5">
-                <Icon className="w-6 h-6 text-sandstone" aria-hidden="true" />
-              </div>
-              <h3 className="font-sans font-bold text-lg text-white mb-2">{point.title}</h3>
-              <p className="text-sm text-sand-light/80 leading-relaxed">{point.description}</p>
-            </motion.div>
-          );
-        })}
+              <h3 className="font-sans font-semibold text-lg text-white">{point.title}</h3>
+              <p className="text-sand-light/80 leading-relaxed">{point.description}</p>
+            </motion.li>
+          ))}
+        </ul>
       </div>
-
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mt-16 max-w-3xl mx-auto text-center font-display text-2xl md:text-3xl text-sand-light leading-relaxed"
-      >
-        &ldquo;{content.quote}&rdquo;
-      </motion.p>
     </Container>
   </section>
 );

@@ -17,7 +17,7 @@ const newsMediaBreadcrumb = generateBreadcrumbSchema([
 
 const newsMediaPageSchema = generateWebPageSchema({
   name: 'News & Industry Insights | Rebalance Impact',
-  description: 'Stay informed with the latest sustainability news, regulatory updates, and success stories from global and South African leaders.',
+  description: 'Articles by Rebalance Impact on sustainability reporting and regulation, and selected news from South Africa and around the world.',
   url: 'https://www.rebalanceimpact.com/news-media/',
   breadcrumb: newsMediaBreadcrumb
 });
@@ -27,7 +27,7 @@ const articlesCollectionSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Industry Insights",
-  "description": "Curated collection of sustainability news, regulatory updates, and industry analysis.",
+  "description": "Sustainability news, regulatory updates and analysis, selected by Rebalance Impact.",
   "url": "https://www.rebalanceimpact.com/news-media/",
   "isPartOf": {
     "@type": "WebSite",
@@ -110,7 +110,7 @@ const NewsMediaPage = () => {
       <HeroSection
         variant="inner"
         title="Industry Insights"
-        subtitle="Stay informed with the latest news, regulatory updates, and success stories from global and South African leaders."
+        subtitle="Our own articles on reporting and regulation, and a selection of news from South Africa and around the world."
         breadcrumb={[{ label: 'Industry Insights' }]}
       />
 
@@ -119,9 +119,8 @@ const NewsMediaPage = () => {
         <section className="py-16 bg-white border-b border-sage/20">
           <Container>
             <SectionHeading
-              label="Our Perspective"
-              title="Insights by Rebalance Impact"
-              subtitle="Proprietary research, thought leadership, and strategic analysis from our team of experts."
+              title="From Our Team"
+              subtitle="Articles by our team on reporting standards, regulation and what they mean in practice."
               className="mb-10"
             />
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -145,9 +144,8 @@ const NewsMediaPage = () => {
       <section className="py-20 md:py-28 bg-cream">
         <Container>
           <SectionHeading
-            label="Latest Updates"
-            title="Sustainability News & Articles"
-            subtitle="Curated insights from industry leaders and regulatory bodies."
+            title="Sustainability News"
+            subtitle="Selected news from companies and regulators, with links to the original sources."
             className="mb-12"
           />
 
@@ -196,8 +194,7 @@ const NewsMediaPage = () => {
               Stay Updated
             </h3>
             <p className="text-charcoal-light mb-8">
-              Want to receive the latest insights directly? Get in touch to
-              discuss how we can keep you informed.
+              Want our new articles when they come out? Get in touch and let us know.
             </p>
             <motion.a
               href="/sustainability/#contact-and-quote"

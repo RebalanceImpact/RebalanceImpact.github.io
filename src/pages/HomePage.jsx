@@ -49,12 +49,12 @@ const valueProps = [
   {
     number: '02',
     title: 'Practical Solutions',
-    description: 'We bridge technical insights with strategic business goals to deliver actionable, sustainable strategies.',
+    description: 'Technical findings turned into steps that fit your business goals, so the advice gets used.',
   },
   {
     number: '03',
     title: 'Data-Driven',
-    description: 'Transform your financial and non-financial data into compelling insights with our analytics and visualization capabilities.',
+    description: 'Your financial and non-financial data, checked and shown clearly, so decisions rest on facts.',
   },
 ];
 
@@ -158,26 +158,21 @@ const HomePage = () => {
       <FeaturedInsightSection articles={articles} featuredSlug="private-non-listed-companies-and-ISSB" />
       <ValueProps items={valueProps} />
       <ServicesPreview
-        label="What We Do"
-        title="Our Services"
-        subtitle="Comprehensive integrated consulting services tailored to your business needs."
+        title="What We Do"
+        subtitle="Sustainability reporting, data and strategy, backed by financial and scientific expertise."
         items={services.slice(0, 3)}
         ctaText="View All Services"
         ctaHref="/esg-services/"
       />
       <StatsSection stats={stats} />
       <CTABanner
-        title={
-          <>
-            Ready to make an <span className="text-forest">Impact?</span>
-          </>
-        }
-        subtitle="Partner with us to build business practices that drive real results."
-        ctaText="Get Started"
+        title="Talk to us about your sustainability work"
+        subtitle="Reporting, data or strategy: tell us where you are, and we'll suggest where to start."
+        ctaText="Get a Quote"
         ctaHref={sections.sustainability.contactHref}
       />
       <ContactSection
-        subtitle="Ready to transform your business approach? Let's discuss how we can help your organization leverage its financial and non-financial data for a robust long-term strategy."
+        subtitle="Tell us about your reporting, data or strategy needs, and we'll come back to you with how we can help."
       />
     </PageWrapper>
   );

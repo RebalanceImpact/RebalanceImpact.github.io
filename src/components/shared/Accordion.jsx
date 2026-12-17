@@ -1,55 +1,51 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import Card from '../ui/Card';
 
 /**
  * FAQ list: one answer open at a time. items: [{ question, answer }].
- * Used by New to ESG? and the "Getting your tax right" sections.
+ * Plain rows between thin rules. Used by New to ESG? and the Tax & Accounting Services page.
+ * id: a prefix for the question and answer ids, different for each list on a page.
  */
-const Accordion = ({ items }) => {
+const Accordion = ({ items, id = 'faq' }) => {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <div className="space-y-4">
-      {items.map((item, index) => (
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.1, duration: 0.4 }}
-        >
-          <Card variant="default" padding="none" className="overflow-hidden">
+    <div className="border-t border-forest/15">
+      {items.map((item, index) => {
+        const isOpen = openIndex === index;
+        return (
+          <div key={item.question} className="border-b border-forest/15">
             <button
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-sand-light/50 transition-colors"
+              type="button"
+              id={`${id}-q${index}`}
+              aria-expanded={isOpen}
+              aria-controls={`${id}-a${index}`}
+              onClick={() => setOpenIndex(isOpen ? null : index)}
+              className="group w-full py-5 flex items-start justify-between gap-6 text-left"
             >
-              <span className="font-sans font-semibold text-forest-deep">
+              <span className="font-sans font-semibold text-lg text-forest-deep group-hover:text-accent transition-colors">
                 {item.question}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-charcoal-light transition-transform ${
-                  openIndex === index ? 'rotate-180' : ''
-                }`}
+                aria-hidden="true"
+                className={`w-5 h-5 mt-1 flex-shrink-0 text-accent transition-transform ${isOpen ? 'rotate-180' : ''}`}
               />
             </button>
             <motion.div
+              id={`${id}-a${index}`}
+              role="region"
+              aria-labelledby={`${id}-q${index}`}
               initial={false}
-              animate={{
-                height: openIndex === index ? 'auto' : 0,
-                opacity: openIndex === index ? 1 : 0,
-              }}
-              transition={{ duration: 0.3 }}
+              animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+              transition={{ duration: 0.25 }}
               className="overflow-hidden"
             >
-              <div className="px-6 pb-4 text-charcoal-light leading-relaxed">
-                {item.answer}
-              </div>
+              <p className="pb-6 pr-10 text-charcoal-light leading-relaxed">{item.answer}</p>
             </motion.div>
-          </Card>
-        </motion.div>
-      ))}
+          </div>
+        );
+      })}
     </div>
   );
 };

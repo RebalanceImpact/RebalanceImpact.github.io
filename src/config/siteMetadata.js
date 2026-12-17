@@ -16,15 +16,15 @@ export const pageMetadata = {
   // Sustainability home (/sustainability/)
   home: {
     title: 'Rebalance Impact | Sustainability Consulting & Integrated Solutions',
-    description: 'Expert sustainability consulting services combining climate research, financial expertise, and environmental data to deliver practical integrated solutions for businesses.',
+    description: 'Sustainability reporting, data and strategy from Chartered Accountants and Environmental Scientists, combining climate research, financial expertise and environmental data.',
   },
   about: {
     title: 'About Us | Rebalance Impact',
-    description: 'Meet our team of Chartered Accountants, licensed tax practitioners and Environmental Scientists, delivering practical solutions in sustainability, accounting and tax.',
+    description: 'Meet our team of Chartered Accountants, licensed tax practitioners and Environmental Scientists, working on sustainability reporting, accounting and tax.',
   },
   esgServices: {
     title: 'Core Services | Rebalance Impact',
-    description: 'Comprehensive sustainability consulting services including integrated solutions, data analytics, and strategic advisory for businesses across industries.',
+    description: 'Sustainability reporting, data management and strategic advice from Chartered Accountants and Environmental Scientists, for businesses across industries.',
   },
   newToEsg: {
     title: 'New to Reporting | Rebalance Impact',
@@ -32,11 +32,11 @@ export const pageMetadata = {
   },
   dataKpis: {
     title: 'Data Solutions | Rebalance Impact',
-    description: 'Transform your data into actionable insights with our data collection, analytics, visualization and automation solutions.',
+    description: 'Data collection, analytics, dashboards and automation for financial and non-financial data, from Rebalance Impact.',
   },
   newsMedia: {
     title: 'Industry Insights | Rebalance Impact',
-    description: 'Stay updated with the latest sustainability news, regulatory updates, and industry insights from global and South African leaders.',
+    description: 'Articles on sustainability reporting and regulation, and selected news from South Africa and around the world.',
   },
   // Tax & Accounting section
   taxHome: {

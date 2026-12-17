@@ -89,7 +89,7 @@ const HeroSection = ({
           animate="visible"
           transition={transitions.default}
           className={`
-            font-display text-white leading-tight
+            font-display text-white leading-tight text-balance
             ${isHome ? 'text-4xl md:text-5xl lg:text-6xl xl:text-7xl' : 'text-3xl md:text-4xl lg:text-5xl'}
             ${isHome ? 'max-w-4xl' : 'max-w-3xl'}
           `}

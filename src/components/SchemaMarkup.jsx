@@ -79,7 +79,7 @@ export const esgServicesSchema = {
     "name": "Rebalance Impact"
   },
   "name": "ESG Consulting Services",
-  "description": "Comprehensive Environmental, Social, and Governance consulting services including sustainability reporting, climate risk assessment, and ESG data analytics.",
+  "description": "Environmental, Social and Governance consulting services, including sustainability reporting, climate risk assessment and ESG data analytics.",
   "areaServed": {
     "@type": "Country",
     "name": "South Africa"
@@ -101,7 +101,7 @@ export const esgServicesSchema = {
         "itemOffered": {
           "@type": "Service",
           "name": "Climate Risk Assessment",
-          "description": "Comprehensive analysis of climate-related risks and opportunities for your business."
+          "description": "Analysis of the climate-related risks and opportunities for your business."
         }
       },
       {

@@ -1,4 +1,3 @@
-import { Globe, TrendingUp, Shield, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PageWrapper, SEOHead } from '../components/layout';
 import { Container, SectionHeading, Card, Button } from '../components/ui';
@@ -24,19 +23,16 @@ const NewToESGPage = () => {
   const esgPillars = [
     {
       title: 'Environmental',
-      icon: Globe,
       description: 'Climate impact, resource use, pollution, waste management, and biodiversity.',
       examples: ['Carbon emissions', 'Energy efficiency', 'Water usage', 'Waste reduction'],
     },
     {
       title: 'Social',
-      icon: Users,
       description: 'Employee relations, diversity, community impact, and human rights.',
       examples: ['Workplace safety', 'Employee wellbeing', 'Community investment', 'Supply chain labor'],
     },
     {
       title: 'Governance',
-      icon: Shield,
       description: 'Board structure, ethics, transparency, and risk management.',
       examples: ['Board diversity', 'Executive compensation', 'Anti-corruption', 'Data privacy'],
     },
@@ -101,7 +97,7 @@ const NewToESGPage = () => {
       <HeroSection
         variant="inner"
         title="New to ESG Reporting?"
-        subtitle="Understanding ESG doesn't have to be complicated. We'll guide you through the fundamentals."
+        subtitle="A plain-language introduction: what ESG covers, why it matters to your business and where to start."
         breadcrumb={[{ label: 'New to ESG?' }]}
         backgroundClass="bg-gradient-to-br from-forest-deep via-forest to-sage"
       />
@@ -121,21 +117,22 @@ const NewToESGPage = () => {
               title="What is ESG?"
               subtitle={ 
               <>
-              Environmental, Social, and Governance
+              Environmental, Social and Governance
               <br />
-              A strategic framework for tracking non-financial metrics to evaluate an organization's ethical and sustainability impact, while ensuring long-term resilience against systemic and environmental shocks."
+              A way of measuring and reporting how an organisation affects people and the planet, and how exposed it is to environmental and social risks.
               </>
               }
               className="mb-12"
             />
             <p className="text-charcoal-light text-lg leading-relaxed text-center">
-              Regulatory nets are widening globally and alignment with financial reporting is becoming the baseline through frameworks like the ISSB standards.
-              Identifying sustainability risks and opportunities is now a core part of strategic planning and is an essential financial shield for your balance sheet.
+              More organisations are now required to report on sustainability, and standards such as the ISSB's
+              tie it directly to financial reporting. Knowing your sustainability risks and opportunities has become
+              part of ordinary strategic planning.
               <br />
               <br />
-              By quantifying physical and transition risks, you proactively harden your assets, unlocking alternative financing, attractive insurance premiums as well as lower interest rates
-              and avoiding emergency capital outlays or stranded assets down the line. 
-              ESG is no longer just about doing good — it’s about doing well by doing good. 
+              When you put numbers on physical and transition risks, you can protect your assets in good time. That
+              can open up green financing, better insurance terms and lower interest rates, and help you avoid
+              emergency spending or stranded assets later. Good ESG performance is increasingly good business.
             </p>
           </motion.div>
         </Container>
@@ -145,8 +142,7 @@ const NewToESGPage = () => {
       <section className="py-20 md:py-28 bg-sand-light">
         <Container>
           <SectionHeading
-            label="The Pillars"
-            title="Understanding E, S, and G"
+            title="Understanding E, S and G"
             className="mb-16"
           />
           <div className="grid md:grid-cols-3 gap-8">
@@ -158,10 +154,10 @@ const NewToESGPage = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.15, duration: 0.5 }}
               >
-                <Card variant="default" padding="large" hover className="h-full">
-                  <div className="w-14 h-14 rounded-xl bg-forest/10 flex items-center justify-center mb-6">
-                    <pillar.icon className="w-7 h-7 text-forest" />
-                  </div>
+                <Card variant="default" padding="large" className="h-full">
+                  <span aria-hidden="true" className="block font-display text-6xl leading-none text-accent mb-5">
+                    {pillar.title.charAt(0)}
+                  </span>
                   <h3 className="font-display text-2xl text-forest-deep mb-3">
                     {pillar.title}
                   </h3>
@@ -185,9 +181,8 @@ const NewToESGPage = () => {
       <section className="py-20 md:py-28 bg-cream">
         <Container>
           <SectionHeading
-            label="The Value"
             title="Why ESG Matters for Your Business"
-            subtitle="ESG isn't just about compliance — it's about creating long-term value."
+            subtitle="Compliance is only part of it. Done well, ESG work pays off for the business too."
             className="mb-16"
           />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -200,7 +195,6 @@ const NewToESGPage = () => {
                 transition={{ delay: index * 0.1, duration: 0.4 }}
               >
                 <Card variant="outlined" padding="default" className="h-full">
-                  <TrendingUp className="w-6 h-6 text-accent mb-4" />
                   <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
                     {benefit.title}
                   </h3>
@@ -218,9 +212,8 @@ const NewToESGPage = () => {
       <section className="py-20 md:py-28 bg-sand-light">
         <Container size="narrow">
           <SectionHeading
-            label="Common Questions"
-            title="ESG FAQ"
-            subtitle="Answers to questions we hear most often from organizations starting their ESG journey."
+            title="Common Questions"
+            subtitle="What organisations starting out with ESG ask us most."
             className="mb-12"
           />
           <Accordion items={faqItems} />
@@ -229,8 +222,8 @@ const NewToESGPage = () => {
 
       {/* Next Steps CTA */}
       <CTABanner
-        title="Ready to take the first step?"
-        subtitle="Let us help you understand what ESG means for your specific business."
+        title="Not sure where to start?"
+        subtitle="We'll help you work out what ESG means for your business and which frameworks apply."
         ctaText="Talk to an Expert"
         ctaHref="/sustainability/#contact-and-quote"
         variant="gradient"
