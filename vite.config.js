@@ -19,8 +19,7 @@ const coreRoutes = [
   // Tax & Accounting (its Data Solutions and About Us pages are copies of the ones above,
   // with canonical links to them, so they stay out of the sitemap)
   '/tax-accounting/',
-  '/tax-accounting/business-services/',
-  '/tax-accounting/freelancers-individuals/',
+  '/tax-accounting/services/',
 ];
 
 // Article routes come from the data file so new articles are picked up automatically.

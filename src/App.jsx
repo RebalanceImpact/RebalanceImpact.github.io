@@ -18,8 +18,7 @@ import RebalanceReportingPage from './pages/RebalanceReportingPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ArticlePage from './pages/ArticlePage';
 import TaxHomePage from './pages/tax-accounting/TaxHomePage';
-import BusinessServicesPage from './pages/tax-accounting/BusinessServicesPage';
-import FreelancersPage from './pages/tax-accounting/FreelancersPage';
+import TaxServicesPage from './pages/tax-accounting/TaxServicesPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -43,7 +42,9 @@ function ScrollToTop() {
     const timer = setInterval(() => {
       tries += 1;
       const main = document.querySelector('main');
-      const element = main && main !== oldMain ? document.getElementById(hash.slice(1)) : null;
+      const target = main && main !== oldMain ? document.getElementById(hash.slice(1)) : null;
+      // Not until it shows: a section in a panel that opens after load has no box yet
+      const element = target && target.getClientRects().length ? target : null;
       if (element || tries >= 30) {
         clearInterval(timer);
         element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -94,8 +95,7 @@ function App() {
 
             {/* Tax & Accounting. Data Solutions and About Us are the same pages as in Sustainability. */}
             <Route path="/tax-accounting/" element={<TaxHomePage />} />
-            <Route path="/tax-accounting/business-services/" element={<BusinessServicesPage />} />
-            <Route path="/tax-accounting/freelancers-individuals/" element={<FreelancersPage />} />
+            <Route path="/tax-accounting/services/" element={<TaxServicesPage />} />
             <Route path="/tax-accounting/data-solutions/" element={<DataKPIsPage />} />
             <Route path="/tax-accounting/about-us/" element={<AboutPage />} />
 

@@ -34,15 +34,15 @@ export const sections = {
     home: '/tax-accounting/',
     contactHref: '/tax-accounting/#contact-and-quote',
     navLinks: [
-      { label: 'Business Services', href: '/tax-accounting/business-services/' },
-      { label: 'Freelancers & Individuals', href: '/tax-accounting/freelancers-individuals/' },
+      { label: 'Services', href: '/tax-accounting/services/' },
       { label: 'Data Solutions', href: '/tax-accounting/data-solutions/' },
       { label: 'About Us', href: '/tax-accounting/about-us/' },
     ],
     footerLinks: [
-      { label: 'Business Services', href: '/tax-accounting/business-services/' },
-      { label: 'Freelancers & Individuals', href: '/tax-accounting/freelancers-individuals/' },
-      { label: 'Getting Your Tax Right', href: '/tax-accounting/freelancers-individuals/#getting-your-tax-right' },
+      // One Services page with a toggle (?for=individuals); #choose-your-path is the toggle
+      { label: 'For Businesses', href: '/tax-accounting/services/?for=business#choose-your-path' },
+      { label: 'Freelancers & Individuals', href: '/tax-accounting/services/?for=individuals#choose-your-path' },
+      { label: 'Getting Your Tax Right', href: '/tax-accounting/services/#getting-your-tax-right' },
       { label: 'Data Solutions', href: '/tax-accounting/data-solutions/' },
     ],
     contactTopic: 'Tax & Accounting',

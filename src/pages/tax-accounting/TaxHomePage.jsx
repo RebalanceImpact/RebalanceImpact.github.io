@@ -62,8 +62,8 @@ const TaxHomePage = () => {
       <HeroCarousel slides={taxHeroSlides} />
       <FeatureCard
         {...feature}
-        secondaryCtaText="Business Services"
-        secondaryCtaHref="/tax-accounting/business-services/"
+        secondaryCtaText="Our Services"
+        secondaryCtaHref="/tax-accounting/services/"
         media={<DashboardPreview image={image} href={feature.ctaHref} />}
       />
       <ValueProps items={taxValueProps} />
@@ -72,8 +72,8 @@ const TaxHomePage = () => {
         title="Accounting and Tax, Your Way"
         subtitle="Whether you run a growing company, work for yourself or simply want your personal tax done right, we have you covered."
         items={whoWeHelp}
-        ctaText="View Business Services"
-        ctaHref="/tax-accounting/business-services/"
+        ctaText="View Our Services"
+        ctaHref="/tax-accounting/services/"
       />
       <StatsSection stats={taxStats} />
       <CTABanner

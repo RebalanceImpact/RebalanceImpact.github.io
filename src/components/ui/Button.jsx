@@ -182,10 +182,12 @@ const Button = forwardRef(({
     );
   }
 
-  // Regular button
+  // Regular button (type="button" unless given, so it never submits a form by accident)
   return (
     <MotionComponent
       ref={ref}
+      type="button"
+      onClick={onClick}
       disabled={disabled || loading}
       className={combinedClassName}
       whileHover={{ scale: disabled ? 1 : 1.02 }}

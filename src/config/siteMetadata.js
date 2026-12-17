@@ -43,13 +43,10 @@ export const pageMetadata = {
     title: 'Tax & Accounting for SMEs, Freelancers & Individuals | Rebalance Impact',
     description: 'Chartered Accountants and licensed tax practitioners in South Africa: bookkeeping, financial statements, business and personal tax, VAT, payroll and company secretarial services.',
   },
-  businessServices: {
-    title: 'Accounting & Tax Services for Businesses | Rebalance Impact',
-    description: 'Bookkeeping, management accounts, annual financial statements, company tax, VAT, payroll and CIPC company secretarial services for South African small and medium businesses.',
-  },
-  freelancers: {
-    title: 'Tax for Freelancers & Individuals | Rebalance Impact',
-    description: 'Income tax returns (ITR12), provisional tax and SARS queries for freelancers, sole proprietors and individuals in South Africa, with key dates and answers to common questions.',
+  // Tax & Accounting Services (/tax-accounting/services/), for businesses and for freelancers and individuals
+  taxServices: {
+    title: 'Accounting & Tax Services | Rebalance Impact',
+    description: 'Accounting, tax, payroll and CIPC support for South African businesses, and personal tax for freelancers and individuals, from Chartered Accountants and licensed tax practitioners.',
   },
   rebalanceReporting: {
     title: 'RebalanceReporting | Annual & Impact Reporting | Rebalance Impact',
