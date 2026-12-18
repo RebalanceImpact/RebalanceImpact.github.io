@@ -725,8 +725,10 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
                     <span className={`text-[11px] font-semibold ${on ? 'text-forest' : 'text-charcoal-light'}`}>{on ? 'Included' : 'Not included'}</span>
                   </span>
                   <span className="mt-0.5 block text-xs text-charcoal-light tabular-nums">
-                    {i.tCO2e > 0 && `−${fmt.count(i.tCO2e)} tCO₂e`}
-                    {i.saving > 0 && `${i.tCO2e > 0 ? ' · ' : ''}saves ${fmt.rand(i.saving)} a year`}
+                    {/* Where it applies first: solar and water recycling extend what already runs at other sites */}
+                    {i.where}
+                    {i.tCO2e > 0 && ` · −${fmt.count(i.tCO2e)} tCO₂e`}
+                    {i.saving > 0 && ` · saves ${fmt.rand(i.saving)} a year`}
                     {i.payback && ` · ${i.payback.toFixed(1)}-year payback`}
                   </span>
                 </button>
