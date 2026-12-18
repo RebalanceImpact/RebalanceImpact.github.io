@@ -2,15 +2,14 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, LogoLine } from '../components/ui';
-import { contactInfo } from '../config/navigation';
+import { LogoLine } from '../components/ui';
 import SchemaMarkup, { organizationSchema, websiteSchema, generateWebPageSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
 import { sections } from '../config/sections';
 
 /**
- * The front door (/): a choice between the two sections, shown on every visit.
- * The header shows only the logo here. Old links to /#contact-and-quote, where the contact
+ * The front door (/): a choice between the two sections, shown on every visit. Only the two
+ * panels: the header shows just the logo, and there is no footer. Old links to /#contact-and-quote, where the contact
  * form used to be, are forwarded to the Sustainability contact form by a script in index.html.
  */
 const pageSchema = generateWebPageSchema({
@@ -30,7 +29,7 @@ const panels = [
     theme: {
       panel: 'bg-forest-deep text-white noise-overlay',
       overlay: 'bg-[radial-gradient(110%_90%_at_0%_100%,rgb(64_122_82/0.5),transparent_60%)]',
-      // The logo's leaf for Sustainability and its R for Tax & Accounting, drawn in at the corner
+      // The logo's leaf for Sustainability, drawn in at the corner, and its book opening for Tax & Accounting
       mark: { shape: 'leaf', className: 'text-white/20 w-[30rem] right-2 -bottom-12 lg:w-[34rem] lg:right-0 lg:-bottom-16' },
       lead: 'text-sand-light/90',
       text: 'text-sand-light/90',
@@ -50,7 +49,7 @@ const panels = [
     theme: {
       panel: 'bg-sandstone text-forest-deep',
       overlay: 'bg-[radial-gradient(110%_90%_at_100%_0%,rgb(244_235_223/0.7),transparent_60%)]',
-      mark: { shape: 'r', className: 'text-forest-deep/20 w-[24rem] -right-16 -bottom-24 lg:w-[28rem]' },
+      mark: { shape: 'book', className: 'text-forest-deep/20 w-[22rem] right-3 bottom-4 sm:w-[28rem] sm:right-6 lg:w-[30rem] lg:right-4 xl:w-[40rem] xl:right-2' },
       lead: 'text-forest-deep',
       text: 'text-charcoal',
       rule: 'border-forest-deep/15',
@@ -73,25 +72,8 @@ const ChoicePage = () => {
       <SchemaMarkup schemas={[organizationSchema, websiteSchema, pageSchema]} />
 
       <section className="min-h-screen flex flex-col bg-cream pt-[72px] md:pt-[80px]">
-        <Container className="py-10 md:py-14 flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-10">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="font-display text-4xl md:text-5xl lg:text-6xl text-forest-deep leading-none md:whitespace-nowrap"
-          >
-            How can we help you?
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.5 }}
-            className="flex items-start gap-3 max-w-xs text-charcoal-light"
-          >
-            <span aria-hidden="true" className="w-2 h-2 mt-2 bg-accent flex-shrink-0" />
-            Chartered Accountants and Environmental Scientists in {contactInfo.location}
-          </motion.p>
-        </Container>
+        {/* For search engines and screen readers; on screen the two panels say it */}
+        <h1 className="sr-only">Rebalance Impact: Sustainability, Tax &amp; Accounting</h1>
 
         <div className="flex-1 flex flex-col lg:flex-row">
           {panels.map((panel, index) => {
@@ -102,7 +84,7 @@ const ChoicePage = () => {
                 key={panel.id}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + index * 0.15, duration: 0.6 }}
+                transition={{ delay: 0.1 + index * 0.15, duration: 0.6 }}
                 className={`
                   group relative overflow-hidden flex
                   lg:flex-1 lg:hover:grow-[1.25] transition-[flex-grow] duration-500 ease-out
@@ -117,7 +99,7 @@ const ChoicePage = () => {
                 {/* The whole panel opens the section; the visible button is the same link for keyboards and screen readers */}
                 <Link to={home} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-10" />
 
-                <div className="relative z-20 pointer-events-none w-full flex items-center px-6 sm:px-10 lg:px-14 xl:px-20 py-14">
+                <div className="relative z-20 pointer-events-none w-full flex items-center px-6 sm:px-10 lg:px-14 xl:px-20 pt-14 pb-36">
                   <div className="max-w-lg">
                     <h2 className="font-display text-5xl md:text-6xl leading-none">
                       {panel.label}

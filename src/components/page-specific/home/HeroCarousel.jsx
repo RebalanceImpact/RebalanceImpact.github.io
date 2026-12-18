@@ -70,10 +70,10 @@ const HeroCarousel = ({ slides }) => {
       onFocus={() => setIsPaused(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setIsPaused(false); }}
     >
-      {/* Light pooling from the lower left, and the logo's leaf (the R on Tax & Accounting) drawn in */}
+      {/* Light pooling from the lower left, and the logo's leaf drawn in (on Tax & Accounting, its book opening) */}
       <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_0%_100%,rgb(64_122_82/0.5),transparent_62%)]" />
       <LogoLine className={section?.id === 'taxAccounting'
-        ? 'text-white/15 w-[24rem] -right-36 bottom-28 md:w-[46rem] md:-right-20 md:bottom-auto md:top-[14%]'
+        ? 'text-white/15 w-[28rem] -right-28 bottom-28 md:w-[32rem] md:-right-16 md:bottom-auto md:top-[44%] xl:w-[48rem] xl:right-8 xl:top-[34%]'
         : 'text-white/15 w-[28rem] -right-44 bottom-24 md:w-[60rem] md:-right-40 md:bottom-auto md:top-[18%]'} />
 
       <div className="relative z-10 min-h-[80vh] md:min-h-[86vh] flex flex-col">

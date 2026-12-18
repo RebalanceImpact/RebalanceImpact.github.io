@@ -11,7 +11,8 @@ import { sections } from '../../../config/sections';
  */
 const PartnerSection = ({ content }) => (
   <section id="a-partner-to-build-with" className="relative overflow-hidden py-24 md:py-32 bg-forest-deep noise-overlay">
-    <LogoLine shape="r" inView className="text-white/10 w-[30rem] -right-40 -top-24 lg:w-[34rem] lg:-right-24 lg:-top-16" />
+    {/* The book opening, under the button on wide screens */}
+    <LogoLine shape="book" inView className="text-white/10 w-[22rem] -right-20 top-2 lg:w-[34rem] lg:top-auto lg:right-auto lg:left-4 lg:bottom-8" />
 
     <Container className="relative">
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">

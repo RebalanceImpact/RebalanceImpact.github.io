@@ -106,7 +106,8 @@ function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </AnimatePresence>
-        <Footer />
+        {/* The choice page is only its two panels */}
+        {location.pathname !== '/' && <Footer />}
       </div>
     </HelmetProvider>
   );

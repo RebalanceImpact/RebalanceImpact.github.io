@@ -37,9 +37,9 @@ const HeroSection = ({
     >
       {/* A low wash of light from the lower left, like dye pooling on paper */}
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_100%,rgb(64_122_82/0.45),transparent_60%)]" />
-      {/* The leaf from the logo (the R on Tax & Accounting pages), drawn in at the right */}
+      {/* The leaf from the logo drawn in at the right (on Tax & Accounting pages, its book opening) */}
       <LogoLine className={section?.id === 'taxAccounting'
-        ? 'text-white/15 w-[22rem] -right-24 -bottom-24 md:w-[28rem] md:right-10 md:-bottom-16'
+        ? 'text-white/15 w-[24rem] -right-20 bottom-3 md:w-[30rem] md:-right-8 xl:w-[42rem] xl:right-8'
         : 'text-white/15 w-[28rem] -right-40 -bottom-24 md:w-[44rem] md:-right-24 md:-bottom-32'} />
 
       {/* Content */}

@@ -88,4 +88,9 @@ export default defineConfig({
     port: 3000,
     open: true,
   },
+  // Previews of the built site (vite preview), including any shared through a tunnel, ask search
+  // engines not to index them. The live site on GitHub Pages is not served by this.
+  preview: {
+    headers: { 'X-Robots-Tag': 'noindex, nofollow' },
+  },
 })
