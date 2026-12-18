@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { practiceAreas } from '../data/taxAccounting';
 
 // Organization schema - used site-wide
 export const organizationSchema = {
@@ -8,7 +9,7 @@ export const organizationSchema = {
   "alternateName": "Rebalance Impact Consulting",
   "url": "https://www.rebalanceimpact.com",
   "logo": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
-  "description": "Chartered Accountants, licensed tax practitioners and Environmental Scientists: sustainability reporting, data and strategy, and accounting and tax for small businesses, freelancers and individuals in South Africa.",
+  "description": "Chartered Accountants, registered tax practitioners and Environmental Scientists: sustainability reporting, data and strategy, and accounting, tax and CFO services for growing businesses, freelancers and individuals in South Africa.",
   "sameAs": [
     "https://www.linkedin.com/company/rebalance-impact"
   ],
@@ -38,6 +39,9 @@ export const organizationSchema = {
     "Bookkeeping",
     "Annual Financial Statements",
     "South African Tax",
+    "Tax Advisory",
+    "Company Valuations",
+    "Fractional CFO",
     "Payroll",
     "Company Secretarial Services"
   ]
@@ -126,7 +130,7 @@ export const professionalServiceSchema = {
   "name": "Rebalance Impact",
   "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
   "url": "https://www.rebalanceimpact.com",
-  "description": "Sustainability reporting, data and strategy, and accounting and tax services for small businesses, freelancers and individuals.",
+  "description": "Sustainability reporting, data and strategy, and accounting, tax and CFO services for growing businesses, freelancers and individuals.",
   "priceRange": "$",
   "address": [
     { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
@@ -141,7 +145,7 @@ export const accountingServiceSchema = {
   "name": "Rebalance Impact",
   "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
   "url": "https://www.rebalanceimpact.com/tax-accounting/",
-  "description": "Chartered Accountants and licensed tax practitioners offering bookkeeping, financial statements, business and personal tax, VAT, payroll and company secretarial services for small businesses, freelancers and individuals in South Africa.",
+  "description": "Tax, structuring, valuations and finance support for growing businesses, led by a Chartered Accountant and registered tax practitioner: tax advice and SARS submissions, group structures and company valuations, bookkeeping, management accounts and fractional CFO support, with personal tax for freelancers and individuals in South Africa.",
   "email": "info@rebalanceimpact.com",
   "address": [
     { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
@@ -150,6 +154,19 @@ export const accountingServiceSchema = {
   "areaServed": {
     "@type": "Country",
     "name": "South Africa"
+  },
+  // The twelve services, grouped by practice area as on the Services page
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Accounting, tax and CFO services",
+    "itemListElement": practiceAreas.map((area) => ({
+      "@type": "OfferCatalog",
+      "name": area.title,
+      "itemListElement": area.services.map((service) => ({
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": service.title, "description": service.description }
+      }))
+    }))
   }
 };
 

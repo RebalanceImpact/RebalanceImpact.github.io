@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 /**
  * Numbered steps on a line that inks itself in as you scroll past, each square marker filling
  * as the line reaches it. Across the page on wide screens, down the left edge on narrow ones.
- * steps: [{ title, description }]. theme: 'light' (paper) or 'dark' (pine green).
+ * steps: [{ title, description }] or [{ title, points: [...] }]. theme: 'light' (paper) or 'dark' (pine green).
  */
 const Marker = ({ progress, at, dark }) => {
   const fill = useTransform(progress, [Math.max(0, at - 0.02), at], [0, 1]);
@@ -61,9 +61,21 @@ const StepsTimeline = ({ steps, theme = 'light', className = '' }) => {
             <h3 className={`font-sans font-bold text-lg mb-2 ${dark ? 'text-white' : 'text-forest-deep'}`}>
               {item.title}
             </h3>
-            <p className={`leading-relaxed ${dark ? 'text-sand-light/80' : 'text-charcoal-light'}`}>
-              {item.description}
-            </p>
+            {item.description && (
+              <p className={`leading-relaxed ${dark ? 'text-sand-light/80' : 'text-charcoal-light'}`}>
+                {item.description}
+              </p>
+            )}
+            {item.points && (
+              <ul className="mt-3 space-y-2.5">
+                {item.points.map((point) => (
+                  <li key={point} className={`flex items-baseline gap-3 leading-relaxed ${dark ? 'text-sand-light/80' : 'text-charcoal-light'}`}>
+                    <span aria-hidden="true" className={`w-3 h-px flex-shrink-0 translate-y-[-0.3em] ${dark ? 'bg-accent-soft' : 'bg-accent'}`} />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            )}
           </motion.li>
         ))}
       </ol>

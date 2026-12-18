@@ -1,12 +1,10 @@
 import { useParams, Navigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container } from '../components/ui';
+import { Container, LogoLine } from '../components/ui';
 import SchemaMarkup from '../components/SchemaMarkup';
 import { getArticleBySlug } from '../data/articleContent';
 import MarkdownLink from '../components/MarkdownLink';
-import { HeroRing } from '../components/shared/HeroSection';
-import { motion } from 'framer-motion';
 
 const ArticlePage = () => {
   const { slug } = useParams();
@@ -43,7 +41,7 @@ const ArticlePage = () => {
       <SchemaMarkup schemas={[articleSchema]} />
 
       <header className="relative overflow-hidden bg-forest-deep noise-overlay text-white pt-[calc(var(--header-h)+3rem)] pb-20 px-6">
-        <HeroRing className="text-white/10 w-[36rem] h-[36rem] -right-48 -top-24" />
+        <LogoLine shape="leaf" className="text-white/10 w-[28rem] -right-40 -bottom-20 md:w-[38rem] md:-right-24 md:-bottom-28" />
         <Container size="narrow" className="relative">
           <p className="flex items-center gap-2.5 text-accent-soft font-semibold text-sm mb-4">
             <span aria-hidden="true" className="w-2 h-2 bg-accent-soft" />

@@ -1,37 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronRight, Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Container from '../ui/Container';
+import LogoLine from '../ui/LogoLine';
 import Button from '../ui/Button';
 import { variants, transitions } from '../../config/motion';
 import { useSection } from '../../hooks/useSection';
-
-/**
- * A thin circle that draws itself once, half off the right edge of a pine-green hero:
- * the arc from the RebalanceReporting banner, used as the site's hero mark.
- */
-export const HeroRing = ({ className = '' }) => {
-  const reduceMotion = useReducedMotion();
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 200 200"
-      className={`pointer-events-none absolute -rotate-90 ${className}`}
-    >
-      <motion.circle
-        cx="100"
-        cy="100"
-        r="99"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.3"
-        initial={reduceMotion ? false : { pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 2.4, ease: [0.65, 0, 0.35, 1], delay: 0.3 }}
-      />
-    </svg>
-  );
-};
 
 /**
  * HeroSection component - Reusable hero with variants
@@ -63,7 +37,10 @@ const HeroSection = ({
     >
       {/* A low wash of light from the lower left, like dye pooling on paper */}
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_0%_100%,rgb(64_122_82/0.45),transparent_60%)]" />
-      <HeroRing className="text-white/15 w-[34rem] h-[34rem] -right-48 -top-40 md:w-[44rem] md:h-[44rem] md:-right-56 md:-top-56" />
+      {/* The leaf from the logo (the R on Tax & Accounting pages), drawn in at the right */}
+      <LogoLine className={section?.id === 'taxAccounting'
+        ? 'text-white/15 w-[22rem] -right-24 -bottom-24 md:w-[28rem] md:right-10 md:-bottom-16'
+        : 'text-white/15 w-[28rem] -right-40 -bottom-24 md:w-[44rem] md:-right-24 md:-bottom-32'} />
 
       {/* Content */}
       <Container

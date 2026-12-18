@@ -40,7 +40,8 @@ export const sections = {
     ],
     footerLinks: [
       // One Services page with a toggle (?for=individuals); #choose-your-path is the toggle
-      { label: 'For Businesses', href: '/tax-accounting/services/?for=business#choose-your-path' },
+      { label: 'Business Services', href: '/tax-accounting/services/?for=business#business-services' },
+      { label: 'Fractional CFO', href: '/tax-accounting/services/?for=business#fractional-cfo' },
       { label: 'Freelancers & Individuals', href: '/tax-accounting/services/?for=individuals#choose-your-path' },
       { label: 'Accounting & Tax Basics', href: '/tax-accounting/services/#accounting-and-tax' },
       { label: 'Data Solutions', href: '/tax-accounting/data-solutions/' },

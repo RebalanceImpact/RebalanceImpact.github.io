@@ -1,12 +1,10 @@
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading } from '../components/ui';
+import { Container, SectionHeading, AccentStatement } from '../components/ui';
 import { HeroSection, CTABanner, IndexList } from '../components/shared';
 import SchemaMarkup, { organizationSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import VennDiagram from '../components/page-specific/about/VennDiagram';
 import { pageMetadata } from '../config/siteMetadata';
-import { variants, transitions } from '../config/motion';
 import { teamExperience } from '../data/team';
-import { motion } from 'framer-motion';
 
 // About page schemas
 const aboutBreadcrumb = generateBreadcrumbSchema([
@@ -16,7 +14,7 @@ const aboutBreadcrumb = generateBreadcrumbSchema([
 
 const aboutPageSchema = generateWebPageSchema({
   name: 'About Rebalance Impact | Sustainability Consulting Experts',
-  description: 'Learn about Rebalance Impact - where financial expertise meets environmental science. Our team of Chartered Accountants, licensed tax practitioners and Environmental Scientists delivers practical solutions in sustainability, accounting and tax.',
+  description: 'Learn about Rebalance Impact - where financial expertise meets environmental science. Our team of Chartered Accountants, registered tax practitioners and Environmental Scientists delivers practical solutions in sustainability, accounting and tax.',
   url: 'https://www.rebalanceimpact.com/about-us/',
   breadcrumb: aboutBreadcrumb
 });
@@ -42,20 +40,10 @@ const AboutPage = () => {
       {/* Mission Statement */}
       <section className="py-20 md:py-28 bg-cream">
         <Container>
-          <motion.div
-            variants={variants.fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={transitions.default}
-            className="grid lg:grid-cols-12"
-          >
-            <span aria-hidden="true" className="block w-2 h-2 bg-accent mb-8 lg:col-span-12" />
-            <p className="lg:col-span-10 font-display text-3xl md:text-5xl lg:text-6xl text-forest-deep leading-[1.1] text-balance">
-              Practical help, from sustainability reporting to accounting and tax, that turns technical detail
-              into sound business decisions.
-            </p>
-          </motion.div>
+          <AccentStatement size="large" className="max-w-4xl">
+            Practical help, from sustainability reporting to accounting and tax, that turns technical detail
+            into sound business decisions.
+          </AccentStatement>
         </Container>
       </section>
 
@@ -97,7 +85,7 @@ const AboutPage = () => {
                 description: 'Financial reporting and investor communication, for sustainability work and for the accounts of growing businesses.',
               },
               {
-                title: 'Licensed Tax Practitioners',
+                title: 'Registered Tax Practitioners',
                 description: 'Preparing business and personal tax returns, and representing clients with SARS on queries, audits and objections.',
               },
               {

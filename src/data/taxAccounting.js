@@ -1,7 +1,9 @@
 // Tax & Accounting section content (South Africa: SARS and CIPC), for the pages in
-// src/pages/tax-accounting/. Figures that change yearly (thresholds, rates) are left out on purpose.
+// src/pages/tax-accounting/. Framed on our information pack "Accounting, tax & CFO services" (2026):
+// three practice areas, twelve services, and the four phases of a fractional CFO engagement.
+// Figures that change yearly (thresholds, rates) are left out on purpose.
 // CHECK EACH YEAR: the months in individualKeyDates. SARS sets the exact filing-season dates every year.
-import { Building2, Briefcase, User } from 'lucide-react';
+import { Building2, Briefcase } from 'lucide-react';
 
 const IMAGES = '/assets/images/tax-accounting';
 
@@ -15,16 +17,16 @@ export const AUDIENCE_PARAM = 'for';
 
 export const taxHeroSlides = [
   {
-    title: 'Accounting and Tax, Done Properly',
-    subtitle: 'Chartered Accountants and licensed tax practitioners who keep your books, financial statements and SARS returns accurate and on time.',
+    title: 'Accounting, Tax and CFO Services',
+    subtitle: 'Tax, structuring, valuations and finance support for growing businesses, led by a Chartered Accountant.',
     ctaText: 'Get a Quote',
     ctaHref: '/tax-accounting/#contact-and-quote',
   },
   {
-    title: 'See How Your Business Is Doing',
-    subtitle: 'Monthly management accounts and live dashboards built from your own books, from margins to cash flow.',
-    ctaText: 'See Business Insights',
-    ctaHref: '/tax-accounting/data-solutions/',
+    title: 'A CFO Without the Full-Time Cost',
+    subtitle: 'A part-time CFO who builds your finance function, reports to your board and leads funding and banking conversations.',
+    ctaText: 'How It Works',
+    ctaHref: `${SERVICES_PATH}#fractional-cfo`,
   },
   {
     title: 'Personal Tax, Filed on Time',
@@ -53,44 +55,92 @@ export const businessInsightsFeature = {
   },
 };
 
+// Who we are: the statement above the four points
+export const taxIntro = 'A director-led finance practice that brings audit-trained rigour to the tax, accounts and decisions of growing businesses.';
+
 export const taxValueProps = [
   {
     number: '01',
-    title: 'Chartered Accountants & Licensed Tax Practitioners',
-    description: 'Qualified professionals prepare and review your accounts and returns, and stand behind the work when SARS has questions.',
+    title: 'CA(SA) Rigour',
+    description: 'Trained in audit, so your numbers are prepared the way a reviewer will test them.',
   },
   {
     number: '02',
-    title: 'Every Deadline Tracked',
-    description: 'We keep track of every SARS and CIPC date for you, from monthly payroll submissions to annual returns, and ask for what we need well before it is due.',
+    title: 'Registered with SARS',
+    description: 'Returns, submissions and SARS correspondence handled by a registered tax practitioner.',
   },
   {
     number: '03',
-    title: 'A Partner to Build With',
-    description: 'Plain-language numbers and honest advice on what to do next, as well as what you owe.',
+    title: 'Digital-First Finance',
+    description: 'Xero and Sage accounting, with Power BI dashboards and automations that cut manual work.',
+  },
+  {
+    number: '04',
+    title: 'Director-Led Advice',
+    description: 'You work directly with the director doing the work, in plain language you can act on.',
   },
 ];
 
-export const whoWeHelp = [
+// The three practice areas and their twelve services, numbered through 01 to 12.
+// Payroll and CIPC filings sit under Accounting & Fractional CFO, as part of the monthly work.
+export const practiceAreas = [
   {
-    title: 'Small & Medium Businesses',
-    description: 'Bookkeeping, financial statements, company tax, VAT, payroll and company secretarial work, handled by one team that helps you plan ahead.',
-    icon: Building2,
-    href: SERVICES_PATH,
+    id: 'tax-and-compliance',
+    title: 'Tax & Compliance',
+    intro: 'Tax handled by a Chartered Accountant and registered tax practitioner, from the first question to the final submission.',
+    summary: 'Tax advice and planning, provisional tax and every SARS submission, from the first question to the final return.',
+    services: [
+      { title: 'Tax Advice & Opinions', description: 'Clear written answers on income tax, VAT, employees’ tax and dividends tax, with the reasoning behind your position.' },
+      { title: 'Tax Structuring & Planning', description: 'Transactions, remuneration and profit extraction structured efficiently, within the law and ready for SARS scrutiny.' },
+      { title: 'Tax Calculations & Provisional Tax', description: 'Income tax computations, provisional tax estimates and deferred tax workings, reconciled to your accounts.' },
+      { title: 'SARS Submissions & Correspondence', description: 'ITR14, IRP6, VAT201 and EMP201 filed on time, with verifications, audits, objections and SARS queries handled for you.' },
+    ],
   },
   {
-    title: 'Freelancers & Sole Proprietors',
-    description: 'Provisional tax, expenses and your annual return, sorted, with simple habits that keep your business and personal money apart.',
-    icon: Briefcase,
-    href: `${SERVICES_PATH}?${AUDIENCE_PARAM}=individuals`,
+    id: 'structuring-and-advisory',
+    title: 'Structuring & Advisory',
+    intro: 'Group structures, valuations and advice that connect tax, risk and your commercial goals.',
+    summary: 'Group structures, company valuations, budgets and forecasts, connecting tax, risk and your commercial goals.',
+    services: [
+      { title: 'Group Structure Design', description: 'Holding, operating and trust structures that separate risk, prepare for investment or sale and limit tax leakage.' },
+      { title: 'Company Valuations', description: 'Documented valuations for share sales, shareholder exits, restructures, estate planning and funding rounds.' },
+      { title: 'Business Advice', description: 'Practical advice on pricing, cash flow, growth and major decisions, grounded in your own numbers.' },
+      { title: 'Budgets, Forecasts & Financial Models', description: 'Budgets, rolling cash-flow forecasts and scenario models that show the effect of a decision before you make it.' },
+    ],
   },
   {
-    title: 'Individuals',
-    description: 'Personal tax returns, rental and investment income, and help when SARS sends a query or verification request.',
-    icon: User,
-    href: `${SERVICES_PATH}?${AUDIENCE_PARAM}=individuals`,
+    id: 'accounting-and-cfo',
+    title: 'Accounting & Fractional CFO',
+    intro: 'Accurate monthly books and a senior finance lead, without the cost of a full-time CFO.',
+    summary: 'Monthly books, management accounts and financial statements, and a senior finance lead without the cost of a full-time CFO.',
+    services: [
+      { title: 'Bookkeeping & Accounting', description: 'Monthly bookkeeping and bank, creditor and payroll reconciliations in Xero or Sage, kept current and ready for review.' },
+      { title: 'Management Accounts & Financial Statements', description: 'Monthly management accounts with commentary, and annual financial statements under IFRS for SMEs, with independent reviews where they apply.' },
+      { title: 'Fractional CFO Set-Up & Support', description: 'A part-time CFO who builds your finance function, reports to the board and leads funding and banking conversations.' },
+      { title: 'Finance Controls, Systems & Dashboards', description: 'Approval workflows, inventory and creditor controls, and Power BI dashboards that give management one source of truth.' },
+    ],
+    also: 'Also part of the monthly work: payroll, payslips, EMP501 reconciliations and IRP5s, and company secretarial filings with CIPC, from annual returns to beneficial ownership.',
   },
 ];
+
+// The home page's index of services: the practice areas, then the path for freelancers and individuals
+export const taxServiceIndex = [
+  ...practiceAreas.map((area) => ({
+    title: area.title,
+    description: area.summary,
+    href: `${SERVICES_PATH}#${area.id}`,
+  })),
+  {
+    title: 'Freelancers & Individuals',
+    description: 'Personal tax returns, provisional tax and SARS queries for people who work for themselves or earn more than a salary.',
+    href: `${SERVICES_PATH}?${AUDIENCE_PARAM}=individuals#choose-your-path`,
+  },
+];
+
+export const industries = {
+  title: 'Industries we work with',
+  names: ['Sport and leisure', 'Digital marketing', 'Media', 'Legal', 'Agriculture', 'Investment', 'Tourism'],
+};
 
 // ---------------------------------------------------------------------------
 // Services (/tax-accounting/services/): shared sections first
@@ -138,7 +188,7 @@ export const partnerApproach = {
     { title: 'Your numbers, explained', description: 'Regular reports in plain language, and dashboards that show what is driving your results.' },
     { title: 'A plan before big decisions', description: 'Budgets, cash-flow forecasts and what-if scenarios before you hire, change your prices or make a large purchase.' },
     { title: 'Tax planned ahead', description: 'We look at your year before it ends, so you structure, time and claim things the right way.' },
-    { title: 'The same people as you grow', description: 'From your first invoice to your first employees, you work with people who know your business.' },
+    { title: 'Direct access to the director', description: 'You work directly with the director doing the work, from your first invoice to your first employees.' },
   ],
 };
 
@@ -146,7 +196,7 @@ export const partnerApproach = {
 export const audiences = {
   business: {
     label: 'For Businesses',
-    description: 'Companies and growing teams: books, tax, payroll and CIPC, and help with the bigger decisions.',
+    description: 'Growing companies: tax and compliance, structuring and valuations, monthly books and fractional CFO support.',
     icon: Building2,
   },
   individuals: {
@@ -159,66 +209,29 @@ export const audienceOrder = ['business', 'individuals'];
 export const defaultAudience = 'business';
 
 // ---------------------------------------------------------------------------
-// Services: for businesses
+// Services: for businesses (the practice areas are above, with the home page's)
 
-export const businessServices = [
-  {
-    title: 'Accounting & Financial Statements',
-    icon: 'BookOpen',
-    description: 'We keep your books up to date every month and turn them into financial statements that you, your bank and SARS can rely on.',
-    features: [
-      'Monthly bookkeeping and bank reconciliations',
-      'Management accounts with plain-language commentary',
-      'Annual financial statements (IFRS for SMEs)',
-      'Independent reviews',
-    ],
-  },
-  {
-    title: 'Tax Compliance & Planning',
-    icon: 'Receipt',
-    description: 'We register you for the right taxes, prepare and submit every return, and plan ahead so you know what is coming.',
-    features: [
-      'Company income tax (ITR14) and provisional tax (IRP6)',
-      'VAT registration and VAT201 returns',
-      'Tax planning and tax compliance status (TCS) PINs',
-      'SARS verifications, audits, objections and appeals',
-    ],
-  },
-  {
-    title: 'Payroll & Company Secretarial',
-    icon: 'Users',
-    description: 'Pay your people correctly and on time, and keep your company in good standing with SARS and CIPC.',
-    features: [
-      'Monthly payroll, payslips and EMP201 submissions (PAYE, UIF and SDL)',
-      'EMP501 reconciliations and IRP5 certificates',
-      'Company registrations and CIPC annual returns',
-      'Beneficial ownership filings, and director and share changes',
-    ],
-  },
-  {
-    title: 'Strategy & Decision Support',
-    icon: 'Compass',
-    description: "Numbers are only useful if they help you decide. We work through the big questions with you, test the options and track whether they're paying off.",
-    features: [
-      'Budgets, cash-flow forecasts and scenario planning',
-      'Pricing, hiring and investment decisions, worked through with you',
-      'Dashboards and KPI tracking with Business Insights',
-      'Cloud accounting set-up, controls and procedures',
-    ],
-  },
-];
-
-export const businessProcess = [
-  { step: 1, title: 'Get to Know You', description: 'Your business, your goals, and where things stand with SARS and CIPC.' },
-  { step: 2, title: 'Set Up', description: 'Your records, cloud accounting, and SARS and CIPC profiles, organised and up to date.' },
-  { step: 3, title: 'Month by Month', description: 'Books, payroll and returns done on schedule, and regular time with you on your numbers and decisions.' },
-  { step: 4, title: 'Year-End & Planning', description: 'Financial statements and tax returns, and a plan for the year ahead.' },
-];
+// How a fractional CFO engagement runs (/tax-accounting/services/#fractional-cfo)
+export const cfoEngagement = {
+  title: 'How a fractional CFO engagement runs',
+  subtitle: 'Four phases, from a first review to a finance function that runs every month.',
+  note: 'Scope and time commitment are agreed upfront and adjust as the business grows.',
+  phases: [
+    { step: 1, title: 'Diagnose', points: ['Review your books, tax status and structure', 'Test controls and deadlines', 'Agree priorities and scope'] },
+    { step: 2, title: 'Set Up', points: ['Clean up the ledger', 'Set up Xero or Sage and the reporting pack', 'Close tax compliance gaps'] },
+    { step: 3, title: 'Run', points: ['Monthly close and management accounts', 'Tax returns filed on time', 'A rolling cash-flow forecast'] },
+    { step: 4, title: 'Advise', points: ['Board and investor reporting', 'Decision support and modelling', 'Funding, structure and growth plans'] },
+  ],
+};
 
 export const businessFaqs = [
   {
     question: 'Do you only handle compliance, or can you help us plan?',
     answer: 'Both. Compliance keeps you on the right side of SARS and CIPC, but the real value is in what your numbers tell you. We meet with you regularly to look at results, cash and upcoming decisions, and help you plan with budgets, forecasts and scenarios.',
+  },
+  {
+    question: 'What is a fractional CFO, and when does a business need one?',
+    answer: 'A fractional CFO is a part-time CFO: a senior finance lead who builds your finance function, reports to your board and leads funding and banking conversations, without the cost of a full-time hire. It often suits a business that has outgrown bookkeeping alone but does not yet need a full-time finance executive. Scope and time commitment are agreed upfront and adjust as the business grows.',
   },
   {
     question: 'When does my business need to register for VAT?',

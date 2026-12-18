@@ -1,8 +1,8 @@
 import { Fragment, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { Container, Button } from '../../ui';
-import { HeroRing } from '../../shared/HeroSection';
+import { Container, Button, LogoLine } from '../../ui';
+import { useSection } from '../../../hooks/useSection';
 
 const SLIDE_MS = 6500;
 const EASE = [0.16, 1, 0.3, 1];
@@ -38,6 +38,7 @@ const RisingTitle = ({ text, reduceMotion }) => (
  */
 const HeroCarousel = ({ slides }) => {
   const reduceMotion = useReducedMotion();
+  const section = useSection();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const playing = !isPaused && !reduceMotion;
@@ -69,9 +70,11 @@ const HeroCarousel = ({ slides }) => {
       onFocus={() => setIsPaused(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setIsPaused(false); }}
     >
-      {/* Light pooling from the lower left, and the drawn ring */}
+      {/* Light pooling from the lower left, and the logo's leaf (the R on Tax & Accounting) drawn in */}
       <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_0%_100%,rgb(64_122_82/0.5),transparent_62%)]" />
-      <HeroRing className="text-white/15 w-[30rem] h-[30rem] -right-56 top-24 md:w-[52rem] md:h-[52rem] md:-right-64 md:-top-24" />
+      <LogoLine className={section?.id === 'taxAccounting'
+        ? 'text-white/15 w-[24rem] -right-36 bottom-28 md:w-[46rem] md:-right-20 md:bottom-auto md:top-[14%]'
+        : 'text-white/15 w-[28rem] -right-44 bottom-24 md:w-[60rem] md:-right-40 md:bottom-auto md:top-[18%]'} />
 
       <div className="relative z-10 min-h-[80vh] md:min-h-[86vh] flex flex-col">
         <div className="flex-1 flex items-center pt-[var(--header-h)]">

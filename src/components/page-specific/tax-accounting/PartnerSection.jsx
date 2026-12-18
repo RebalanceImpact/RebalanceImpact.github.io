@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { Container, SectionHeading, Button } from '../../ui';
+import { Container, SectionHeading, Button, LogoLine } from '../../ui';
 import { IndexList } from '../../shared';
-import { HeroRing } from '../../shared/HeroSection';
 import { sections } from '../../../config/sections';
 
 /**
@@ -12,7 +11,7 @@ import { sections } from '../../../config/sections';
  */
 const PartnerSection = ({ content }) => (
   <section id="a-partner-to-build-with" className="relative overflow-hidden py-24 md:py-32 bg-forest-deep noise-overlay">
-    <HeroRing className="text-white/10 w-[40rem] h-[40rem] -right-64 -top-64" />
+    <LogoLine shape="r" inView className="text-white/10 w-[30rem] -right-40 -top-24 lg:w-[34rem] lg:-right-24 lg:-top-16" />
 
     <Container className="relative">
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">

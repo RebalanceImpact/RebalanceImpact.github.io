@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Button } from '../components/ui';
+import { Container, SectionHeading, Button, AccentStatement } from '../components/ui';
 import { HeroSection, StepsTimeline, IndexList, ParallaxImage, ScreenshotFrame } from '../components/shared';
 import SchemaMarkup, { esgServicesSchema, professionalServiceSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
@@ -185,19 +185,11 @@ const ESGServicesPage = () => {
               </div>
             </motion.div>
 
-            <motion.figure
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}
-              className="lg:col-span-5 lg:col-start-8 lg:pt-28"
-            >
-              <span aria-hidden="true" className="block w-2 h-2 bg-accent mb-8" />
-              <p className="font-display text-3xl md:text-4xl text-forest-deep leading-snug text-balance">
-                Our Chartered Accountants and Environmental Scientists work on the same projects, so your
-                reporting holds up on the numbers and on the science.
-              </p>
-            </motion.figure>
+            {/* Kept in view beside the reasons on wide screens */}
+            <AccentStatement className="lg:col-span-5 lg:col-start-8 self-start lg:mt-28 lg:sticky lg:top-[calc(var(--header-h)+4rem)]">
+              Our Chartered Accountants and Environmental Scientists work on the same projects, so your
+              reporting holds up on the numbers and on the science.
+            </AccentStatement>
           </div>
         </Container>
       </section>

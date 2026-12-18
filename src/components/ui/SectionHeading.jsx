@@ -1,12 +1,14 @@
 import { motion } from 'framer-motion';
 import { variants, transitions } from '../../config/motion';
 import InkRule from './InkRule';
+import { Sprout } from './LogoLine';
 
 /**
  * SectionHeading component: consistent section title treatment.
  *
- * Every heading carries the site's mark: a small kaba-red square, on a hairline that draws in
- * for left-aligned and split headings, on its own above centred ones (mark={false} to drop it).
+ * Every heading carries the site's mark: a small kaba-red square on a hairline that draws in,
+ * for left-aligned and split headings, or the leaf from the logo above centred ones
+ * (mark={false} to drop it).
  * layout="split": the title on the left and the subtitle on the right, under a full-width rule,
  * for an asymmetric, editorial start to a section.
  */
@@ -56,13 +58,13 @@ const SectionHeading = ({
       title: 'text-forest-deep',
       subtitle: 'text-charcoal-light',
       label: 'text-accent',
-      square: 'bg-accent',
+      leaf: 'text-forest-light',
     },
     dark: {
       title: 'text-white',
       subtitle: 'text-sand-light/85',
       label: 'text-sandstone',
-      square: 'bg-accent-soft',
+      leaf: 'text-byakuroku',
     },
   };
 
@@ -124,9 +126,7 @@ const SectionHeading = ({
       className={`max-w-3xl ${alignments[align]} ${className}`}
       {...wrapperProps}
     >
-      {mark && align === 'center' && (
-        <span aria-hidden="true" className={`block mx-auto mb-5 w-2 h-2 ${themes[theme].square}`} />
-      )}
+      {mark && align === 'center' && <Sprout className={`block mx-auto mb-5 w-8 ${themes[theme].leaf}`} />}
       {mark && align !== 'center' && <InkRule theme={theme} className="mb-6" />}
       {labelEl}
       <h2 className={titleClass}>{title}</h2>

@@ -7,7 +7,7 @@ import {
   Shield, Globe, FileCheck,
 } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card, Button, InkRule } from '../components/ui';
+import { Container, SectionHeading, Card, Button, InkRule, LogoLine, AccentStatement } from '../components/ui';
 import CTABanner from '../components/shared/CTABanner';
 import IndexList from '../components/shared/IndexList';
 import VideoPlayer from '../components/shared/VideoPlayer';
@@ -282,10 +282,9 @@ const RebalanceReportingPage = () => {
       {/* Hero */}
       <section className="relative overflow-hidden bg-forest-deep noise-overlay">
         <div className="absolute inset-0 bg-gradient-to-br from-forest-deep/90 via-forest/80 to-forest-light/70" />
-        {/* Arcs, as in the video */}
-        <div aria-hidden="true" className="absolute -right-40 -bottom-56 w-[40rem] h-[40rem] rounded-full border border-white/10" />
-        <div aria-hidden="true" className="absolute -right-8 -bottom-80 w-[34rem] h-[34rem] rounded-full border border-white/10" />
-        <div aria-hidden="true" className="absolute -left-48 -top-40 w-[30rem] h-[30rem] rounded-full border border-white/5" />
+        {/* The logo's leaf, drawn in on the right, and its R, fainter, on the left */}
+        <LogoLine shape="leaf" className="text-white/15 w-[26rem] -right-48 top-40 md:w-[36rem] md:-right-36 md:top-44" />
+        <LogoLine shape="r" delay={0.8} className="hidden lg:block text-white/[0.08] w-[24rem] -left-12 top-36" />
 
         <Container className="relative z-10 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)] pb-44 md:pb-64 text-center">
           <motion.div
@@ -649,21 +648,12 @@ const RebalanceReportingPage = () => {
                 theme="dark"
                 className="border-b border-white/15"
               />
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="relative border-t-2 border-accent-soft bg-white/5 rounded-md p-8 lg:p-10"
+              <AccentStatement
+                theme="dark"
+                note="Our reporting experts review each report before it reaches you, so your assurer can follow how every number was reached."
               >
-                <p className="font-display text-2xl leading-relaxed mb-6 text-balance">
-                  Every figure traced to its source, every claim checked against the standards.
-                </p>
-                <p className="text-sand-light/80">
-                  Our reporting experts review each report before it reaches you, so your assurer
-                  can follow how every number was reached.
-                </p>
-              </motion.div>
+                Every figure traced to its source, every claim checked against the standards.
+              </AccentStatement>
             </div>
           </Container>
         </section>

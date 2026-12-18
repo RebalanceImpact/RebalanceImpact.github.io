@@ -1,6 +1,6 @@
 export const teamExperience = {
   headline: "Our Experience",
-  description: "Our team of Chartered Accountants, licensed tax practitioners and Environmental Scientists brings together climate research, financial and tax expertise and environmental data, across many industries.",
+  description: "Our team of Chartered Accountants, registered tax practitioners and Environmental Scientists brings together climate research, financial and tax expertise and environmental data, across many industries.",
   pillars: [
     {
       id: 1,

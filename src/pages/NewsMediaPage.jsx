@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading } from '../components/ui';
+import { Container, SectionHeading, LogoLine } from '../components/ui';
 import { HeroSection, ArticleCard, CTABanner } from '../components/shared';
-import { HeroRing } from '../components/shared/HeroSection';
 import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
 import { articleCategories, getArticlesByCategory, getAllArticles } from '../data/esgArticles';
@@ -90,7 +89,7 @@ const TeamArticles = ({ articles }) => {
           to={first.url}
           className="group relative overflow-hidden flex flex-col justify-end h-full min-h-[24rem] rounded-md bg-forest-deep text-white p-8 lg:p-12 noise-overlay focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
         >
-          <HeroRing className="text-white/15 w-[28rem] h-[28rem] -right-40 -top-40 transition-transform duration-[1.5s] group-hover:scale-110" />
+          <LogoLine shape="leaf" inView className="text-white/15 w-[26rem] -right-28 -top-16 origin-top-right transition-transform duration-[1.5s] group-hover:scale-110" />
           <span className="relative inline-flex items-center gap-2.5 text-sm font-semibold text-accent-soft mb-5">
             <span aria-hidden="true" className="w-2 h-2 bg-accent-soft" />
             Latest from our team

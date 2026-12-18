@@ -43,8 +43,12 @@ function ScrollToTop() {
       tries += 1;
       const main = document.querySelector('main');
       const target = main && main !== oldMain ? document.getElementById(hash.slice(1)) : null;
-      // Not until it shows: a section in a panel that opens after load has no box yet
-      const element = target && target.getClientRects().length ? target : null;
+      // Not until it shows: a section in a panel that opens after load has no box yet. Nor while
+      // the new page is still sliding up into place (PageWrapper), or the scroll goes too far by
+      // what is left of the slide and the section ends up under the header.
+      const transform = main ? getComputedStyle(main).transform : 'none';
+      const settled = transform === 'none' || Math.abs(new DOMMatrixReadOnly(transform).m42) < 0.5;
+      const element = target && target.getClientRects().length && settled ? target : null;
       if (element || tries >= 30) {
         clearInterval(timer);
         element?.scrollIntoView({ behavior: 'smooth', block: 'start' });

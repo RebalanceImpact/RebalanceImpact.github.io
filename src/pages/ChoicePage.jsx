@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container } from '../components/ui';
-import { HeroRing } from '../components/shared/HeroSection';
+import { Container, LogoLine } from '../components/ui';
 import { contactInfo } from '../config/navigation';
 import SchemaMarkup, { organizationSchema, websiteSchema, generateWebPageSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
@@ -31,7 +30,8 @@ const panels = [
     theme: {
       panel: 'bg-forest-deep text-white noise-overlay',
       overlay: 'bg-[radial-gradient(110%_90%_at_0%_100%,rgb(64_122_82/0.5),transparent_60%)]',
-      ring: 'text-white/15',
+      // The logo's leaf for Sustainability and its R for Tax & Accounting, drawn in at the corner
+      mark: { shape: 'leaf', className: 'text-white/20 w-[30rem] right-2 -bottom-12 lg:w-[34rem] lg:right-0 lg:-bottom-16' },
       lead: 'text-sand-light/90',
       text: 'text-sand-light/90',
       rule: 'border-white/15',
@@ -44,13 +44,13 @@ const panels = [
   {
     id: 'taxAccounting',
     label: 'Tax & Accounting',
-    heading: 'Accounting and tax for small businesses, freelancers and individuals.',
-    points: ['Bookkeeping & financial statements', 'Business & personal tax', 'Payroll & company secretarial'],
+    heading: 'Tax, accounting and CFO support for growing businesses, freelancers and individuals.',
+    points: ['Tax & compliance', 'Structuring & advisory', 'Accounting & fractional CFO'],
     cta: 'Explore Tax & Accounting',
     theme: {
       panel: 'bg-sandstone text-forest-deep',
       overlay: 'bg-[radial-gradient(110%_90%_at_100%_0%,rgb(244_235_223/0.7),transparent_60%)]',
-      ring: 'text-forest-deep/15',
+      mark: { shape: 'r', className: 'text-forest-deep/20 w-[24rem] -right-16 -bottom-24 lg:w-[28rem]' },
       lead: 'text-forest-deep',
       text: 'text-charcoal',
       rule: 'border-forest-deep/15',
@@ -111,8 +111,8 @@ const ChoicePage = () => {
                 `}
               >
                 <div className={`absolute inset-0 ${theme.overlay}`} />
-                {/* The drawn ring, as on the heroes; it turns slowly while the panel is pointed at */}
-                <HeroRing className={`${theme.ring} w-[30rem] h-[30rem] -right-32 -bottom-48 transition-transform duration-[2s] ease-out group-hover:scale-110`} />
+                {/* The drawn mark, as on the heroes; it grows slowly while the panel is pointed at */}
+                <LogoLine shape={theme.mark.shape} className={`${theme.mark.className} origin-bottom-right transition-transform duration-[2s] ease-out group-hover:scale-110`} />
 
                 {/* The whole panel opens the section; the visible button is the same link for keyboards and screen readers */}
                 <Link to={home} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-10" />

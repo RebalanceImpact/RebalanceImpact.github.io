@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUp } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../../components/layout';
-import { Container, SectionHeading, Button, InkRule } from '../../components/ui';
-import { Accordion } from '../../components/shared';
+import { Container, SectionHeading, Button, InkRule, AccentStatement } from '../../components/ui';
+import { Accordion, IndexList } from '../../components/shared';
 import {
   AccountingAndTax, PartnerSection, AudienceToggle, MoneyFlow, ProcessSteps, KeyDates, taxIcons, ICON,
 } from '../../components/page-specific/tax-accounting';
@@ -13,14 +13,15 @@ import { pageMetadata } from '../../config/siteMetadata';
 import { sections } from '../../config/sections';
 import {
   SERVICES_PATH, AUDIENCE_PARAM, accountingAndTax, partnerApproach, audiences, defaultAudience,
-  businessServices, businessProcess, businessFaqs,
+  practiceAreas, cfoEngagement, businessFaqs,
   ownYourMoney, whoItsFor, individualServices, whatToSend, individualProcess, individualKeyDates, individualFaqs,
 } from '../../data/taxAccounting';
 
 /**
  * Services (/tax-accounting/services/). No banner: the page opens on accounting and tax side by
  * side, then "a partner to build with", then a toggle between businesses and freelancers and
- * individuals. /tax-accounting/services/?for=individuals opens on freelancers and individuals.
+ * individuals. For businesses: twelve services in three practice areas, and how a fractional CFO
+ * engagement runs, as in our information pack. ?for=individuals opens on freelancers and individuals.
  * Both panels are in the page (the hidden one with the hidden attribute), so both are prerendered.
  */
 const PAGE_URL = `https://www.rebalanceimpact.com${SERVICES_PATH}`;
@@ -77,64 +78,54 @@ const FaqSection = ({ id, title, items, className, children }) => (
 // ---------------------------------------------------------------------------
 // For businesses
 
-const ServiceBox = ({ service, index }) => {
-  const Icon = taxIcons[service.icon];
-  return (
-    <motion.article {...fadeUp()} className="group">
-      <InkRule mark={false} />
-      <div className="grid lg:grid-cols-12 gap-x-12 gap-y-6 pt-10 pb-14">
-        <div className="lg:col-span-5 flex gap-6">
-          <span className="font-display text-5xl md:text-6xl leading-none text-byakuroku transition-colors duration-500 group-hover:text-accent">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <div>
-            <Icon className={`${ICON} mb-4`} strokeWidth={1.5} aria-hidden="true" />
-            <h3 className="font-display font-normal text-3xl text-forest-deep leading-tight text-balance">{service.title}</h3>
-          </div>
-        </div>
-        <div className="lg:col-span-7">
-          <p className="text-lg text-charcoal-light leading-relaxed">{service.description}</p>
-          <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 border-t border-forest-deep/10">
-            {service.features.map((feature) => (
-              <li key={feature} className="flex items-baseline gap-4 py-3 border-b border-forest-deep/10 text-charcoal">
-                <span aria-hidden="true" className="w-3 h-px bg-accent flex-shrink-0 translate-y-[-0.3em]" />
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </motion.article>
-  );
-};
+// One practice area: its name and what it covers on the left, held in view on wide screens, and
+// its four services on the right, numbered on from the area before (01 to 12 in all)
+const PracticeArea = ({ area, start }) => (
+  <section id={area.id} className="grid lg:grid-cols-12 gap-x-12 gap-y-8 scroll-mt-8">
+    <motion.div {...fadeUp()} className="lg:col-span-4 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] self-start">
+      <h3 className="font-display font-normal text-3xl md:text-4xl text-forest-deep leading-tight text-balance">{area.title}</h3>
+      <p className="mt-4 text-charcoal-light leading-relaxed">{area.intro}</p>
+    </motion.div>
+    <div className="lg:col-span-8">
+      <IndexList items={area.services} start={start} titleAs="h4" className="border-b border-forest-deep/15" />
+      {area.also && <p className="mt-6 text-charcoal-light leading-relaxed">{area.also}</p>}
+    </div>
+  </section>
+);
+
+// Where each area's numbering starts: 1, 5, 9
+const areaStarts = practiceAreas.reduce((starts, area, i) => [...starts, i ? starts[i - 1] + practiceAreas[i - 1].services.length : 1], []);
 
 const BusinessPanel = ({ onSwitch }) => (
   <>
     <section id="business-services" className="py-20 md:py-28 bg-cream">
       <Container>
         <SectionHeading
-          title="What we do for businesses"
-          subtitle="Your books, tax, payroll and company records, kept up to date by one team that also helps you plan."
+          title="Twelve services in three practice areas"
+          subtitle="From the monthly books to board-level decisions, led by a Chartered Accountant and registered tax practitioner."
           layout="split"
           className="mb-14 md:mb-20"
         />
-        <div>
-          {businessServices.map((service, index) => (
-            <ServiceBox key={service.title} service={service} index={index} />
+        <div className="space-y-20 md:space-y-28">
+          {practiceAreas.map((area, index) => (
+            <PracticeArea key={area.id} area={area} start={areaStarts[index]} />
           ))}
         </div>
       </Container>
     </section>
 
-    <section id="how-we-work" className="py-20 md:py-28 bg-sand-light">
+    <section id="fractional-cfo" className="py-20 md:py-28 bg-sand-light">
       <Container>
         <SectionHeading
-          title="How we work with you"
-          subtitle="A steady rhythm through the year, so your books are always current and your decisions well informed."
+          title={cfoEngagement.title}
+          subtitle={cfoEngagement.subtitle}
           layout="split"
           className="mb-16 md:mb-20"
         />
-        <ProcessSteps steps={businessProcess} />
+        <ProcessSteps steps={cfoEngagement.phases} />
+        <AccentStatement size="small" className="mt-20 md:mt-24 max-w-2xl">
+          {cfoEngagement.note}
+        </AccentStatement>
       </Container>
     </section>
 
@@ -204,7 +195,7 @@ const IndividualsPanel = ({ onSwitch }) => (
       <Container>
         <SectionHeading
           title="What we do for freelancers and individuals"
-          subtitle="Everything SARS needs from you, prepared and checked by licensed tax practitioners."
+          subtitle="Everything SARS needs from you, prepared and checked by a registered tax practitioner."
           layout="split"
           className="mb-14 md:mb-16"
         />

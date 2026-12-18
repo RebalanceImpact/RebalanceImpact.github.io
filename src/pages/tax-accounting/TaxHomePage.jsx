@@ -1,14 +1,21 @@
 import { PageWrapper, SEOHead } from '../../components/layout';
+import { AccentStatement } from '../../components/ui';
 import { ScreenshotFrame } from '../../components/shared';
 import {
   HeroCarousel, FeatureCard, ValueProps, ServicesPreview, ContactSection,
 } from '../../components/page-specific/home';
+import { IndustryBand } from '../../components/page-specific/tax-accounting';
 import SchemaMarkup, { organizationSchema, accountingServiceSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../../components/SchemaMarkup';
 import { pageMetadata } from '../../config/siteMetadata';
 import { sections } from '../../config/sections';
-import { taxHeroSlides, businessInsightsFeature, taxValueProps, whoWeHelp } from '../../data/taxAccounting';
+import {
+  SERVICES_PATH, taxHeroSlides, taxIntro, taxValueProps, taxServiceIndex, businessInsightsFeature, industries,
+} from '../../data/taxAccounting';
 
-/** Tax & Accounting home (/tax-accounting/), laid out like the Sustainability home. */
+/**
+ * Tax & Accounting home (/tax-accounting/), in the order of our information pack: who we are,
+ * the services in their three practice areas, Business Insights, then the industries we work with.
+ */
 const PAGE_URL = 'https://www.rebalanceimpact.com/tax-accounting/';
 
 const pageSchema = generateWebPageSchema({
@@ -33,10 +40,21 @@ const TaxHomePage = () => {
       />
       <SchemaMarkup schemas={[organizationSchema, accountingServiceSchema, pageSchema]} />
       <HeroCarousel slides={taxHeroSlides} />
+      <ValueProps
+        items={taxValueProps}
+        intro={<AccentStatement size="large" className="max-w-4xl">{taxIntro}</AccentStatement>}
+      />
+      <ServicesPreview
+        title="Our Services"
+        subtitle="Twelve services in three practice areas, from the monthly books to board-level decisions, and personal tax for freelancers and individuals."
+        items={taxServiceIndex}
+        ctaText="See All Services"
+        ctaHref={SERVICES_PATH}
+      />
       <FeatureCard
         {...feature}
         secondaryCtaText="Our Services"
-        secondaryCtaHref="/tax-accounting/services/"
+        secondaryCtaHref={SERVICES_PATH}
         media={
           <ScreenshotFrame
             image={{ width: 1200, height: 842, ...image }}
@@ -46,14 +64,7 @@ const TaxHomePage = () => {
           />
         }
       />
-      <ValueProps items={taxValueProps} />
-      <ServicesPreview
-        title="Who We Help"
-        subtitle="Growing companies, people who work for themselves, and individuals who want their personal tax done properly."
-        items={whoWeHelp}
-        ctaText="View Our Services"
-        ctaHref="/tax-accounting/services/"
-      />
+      <IndustryBand content={industries} />
       <ContactSection
         title="Talk to us about your books and tax"
         subtitle="Tell us whether it's for your business, your freelance work or your personal tax, and we'll come back to you with a quote."

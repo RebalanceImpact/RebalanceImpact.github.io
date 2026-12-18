@@ -1,13 +1,12 @@
 import { ArrowDownRight } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading } from '../components/ui';
+import { Container, SectionHeading, AccentStatement } from '../components/ui';
 import { HeroSection, CTABanner, StepsTimeline, FeatureExplorer, IndexList } from '../components/shared';
 import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import DemoDashboard from '../components/page-specific/data-kpis/DemoDashboard';
 import SectionNav from '../components/page-specific/data-kpis/SectionNav';
 import { pageMetadata } from '../config/siteMetadata';
 import { useSection } from '../hooks/useSection';
-import { variants, transitions } from '../config/motion';
 import { dataProcess, dataServices, automationTasks, capabilities } from '../data/kpis';
 import { motion } from 'framer-motion';
 
@@ -95,17 +94,10 @@ const DataKPIsPage = () => {
       <section className="py-20 md:py-28 bg-cream">
         <Container>
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
-            <motion.p
-              variants={variants.fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={transitions.default}
-              className="lg:col-span-7 font-display text-3xl md:text-4xl text-forest-deep leading-snug text-balance"
-            >
+            <AccentStatement className="lg:col-span-7">
               We bring your financial and non-financial data together in one place, monitor it through
               interactive dashboards, and automate the routine work around it.
-            </motion.p>
+            </AccentStatement>
 
             <ul className="lg:col-span-5 border-t border-forest-deep/15">
               {dataServices.map((service, index) => (
