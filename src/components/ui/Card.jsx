@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { motion } from 'framer-motion';
 
 /**
- * Card component - Elevated content card
+ * Card component: a sheet of paper with a hairline edge rather than a floating box.
  */
 const Card = forwardRef(({
   children,
@@ -15,10 +15,10 @@ const Card = forwardRef(({
   ...props
 }, ref) => {
   const variants = {
-    default: 'bg-white shadow-lg',
-    elevated: 'bg-white shadow-xl',
+    default: 'bg-white border border-forest-deep/10',
+    elevated: 'bg-white border border-forest-deep/5 shadow-lg',
     flat: 'bg-white',
-    outlined: 'bg-white border border-sage/50',
+    outlined: 'bg-transparent border border-forest-deep/15',
     filled: 'bg-sand-light',
     dark: 'bg-forest-deep text-white',
   };
@@ -31,7 +31,7 @@ const Card = forwardRef(({
   };
 
   const hoverStyles = hover
-    ? 'transition-all duration-300 hover:shadow-xl hover:-translate-y-1'
+    ? 'transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg hover:border-forest-deep/20'
     : '';
 
   const Wrapper = animate ? motion.div : Component;
@@ -48,7 +48,7 @@ const Card = forwardRef(({
     <Wrapper
       ref={ref}
       className={`
-        rounded-xl
+        rounded-md
         ${variants[variant]}
         ${paddings[padding]}
         ${hoverStyles}

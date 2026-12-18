@@ -10,17 +10,17 @@ const cell = 'whitespace-nowrap px-3 py-1.5';
  * `onAccount`, so are filterable accounts (`isAccount`).
  */
 const filterButton =
-  'rounded font-medium text-forest underline decoration-forest/30 underline-offset-2 hover:decoration-forest focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  'rounded-sm font-medium text-forest underline decoration-forest/30 underline-offset-2 hover:decoration-forest focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 const LedgerTable = ({ lines, onParty, isClient = () => false, onAccount, isAccount = () => false }) => {
   const debit = lines.reduce((t, l) => t + l.debit, 0);
   const credit = lines.reduce((t, l) => t + l.credit, 0);
 
   return (
-    <div className="max-h-[320px] overflow-auto rounded-lg ring-1 ring-black/5">
+    <div className="max-h-[320px] overflow-auto rounded-sm border border-forest-deep/10">
       <table className="w-full min-w-[720px] text-xs md:text-sm tabular-nums">
         <thead className="sticky top-0 bg-white">
-          <tr className="border-b border-black/10 text-left text-xs text-charcoal-light">
+          <tr className="border-b border-forest-deep/15 text-left text-xs text-charcoal-light">
             <th className={`${cell} font-medium`}>Date</th>
             <th className={`${cell} font-medium`}>Account</th>
             <th className={`${cell} font-medium`}>Party</th>
@@ -33,7 +33,7 @@ const LedgerTable = ({ lines, onParty, isClient = () => false, onAccount, isAcco
         </thead>
         <tbody>
           {lines.map((l) => (
-            <tr key={`${l.reference}-${l.party}-${l.account}`} className="border-b border-black/5 text-charcoal">
+            <tr key={`${l.reference}-${l.party}-${l.account}`} className="border-b border-forest-deep/5 text-charcoal">
               <td className={`${cell} text-charcoal-light`}>
                 {String(l.day).padStart(2, '0')} {MONTH_LABELS[l.month]}
               </td>
@@ -64,7 +64,7 @@ const LedgerTable = ({ lines, onParty, isClient = () => false, onAccount, isAcco
           ))}
         </tbody>
         <tfoot className="sticky bottom-0 bg-white">
-          <tr className="border-t border-black/10 font-semibold text-forest-deep">
+          <tr className="border-t border-forest-deep/15 font-semibold text-forest-deep">
             <td className="px-3 py-2" colSpan={3}>
               {lines.length} transactions
             </td>

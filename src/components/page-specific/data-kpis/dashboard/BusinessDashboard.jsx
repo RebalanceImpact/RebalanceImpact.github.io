@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MONTH_LABELS, COLORS, sum, monthly, fmt } from '../../../../data/demoDashboard';
+import { MONTH_LABELS, MONTH_NAMES, COLORS, PALETTE, sum, monthly, fmt } from '../../../../data/demoDashboard';
 import {
   BUSINESS_YEARS,
   BUSINESS_TARGETS,
@@ -10,6 +10,7 @@ import {
   periodEnd,
   debtorDays,
   clientTotals,
+  businessEventsFor,
 } from '../../../../data/businessDashboard';
 import TrendChart from './TrendChart';
 import ColumnChart from './ColumnChart';
@@ -18,94 +19,109 @@ import LocationBars from './LocationBars';
 import Gauge from './Gauge';
 import AccountSummary from './AccountSummary';
 import LedgerTable from './LedgerTable';
-import { Legend, Segmented, MonthSelect, FilterChip, Report } from './ui';
+import InsightStrip from './InsightStrip';
+import PlayBar from './PlayBar';
+import { Legend, Segmented, FilterChip, Report } from './ui';
+import { usePlayer } from './motion';
+import { CLIENT_COLORS, EXPENSE_COLORS, AGEING_COLORS } from './series';
+import { businessInsights, isApplied } from './insights';
 
-const SERIES_COLORS = [COLORS.first, COLORS.second, COLORS.third, COLORS.prior];
-// Money in is green and money out is brown: client revenue in shades of
-// green, expense types in shades of brown, largest category darkest.
-const CLIENT_COLORS = ['#16502E', '#3F7A55', '#8DB39B', '#C9DDCF'];
-const EXPENSE_COLORS = ['#6E3418', '#9C4A27', '#CC7248', '#E3A27E', '#F8DECC'];
-const EXPENSE_LINE = '#6E3418';
+const PRIOR = PALETTE.ochre;
 const rand = (v, short) => fmt.rand(v, short);
+const money = (v) => fmt.rand(v);
 const partiesOf = (client) => client.parties || [client.name];
 const clientOfParty = (party) => CLIENTS.find((c) => partiesOf(c).includes(party));
 const expenseOfAccount = (account) => EXPENSES.find((e) => e.name === account);
 const costOf = (id) => (r) => r.expenses[id];
+const pctChange = (now, before) => (before ? ((now - before) / before) * 100 : 0);
+const TAB_EVENTS = { overview: ['revenue'], cash: ['cash'] };
 
 /**
  * Business view: profit, cash and receivables from the general ledger, bank
  * feed and debtors ledger. The month filter, chart clicks and the client and
- * expense filters scope the cards, charts and ledger. `onAction` reports
- * interactions to the guide beside the dashboard.
+ * expense filters scope the cards, charts and ledger, and the insights at the
+ * top follow the same selection. `onAction` reports interactions to the guide
+ * beside the dashboard.
  */
 const BusinessDashboard = ({ tab, onAction = () => {} }) => {
   const [year, setYear] = useState(BUSINESS_YEARS[BUSINESS_YEARS.length - 1]);
   const [month, setMonth] = useState('all');
   const [clientId, setClientIdState] = useState(null);
   const [expenseId, setExpenseIdState] = useState(null);
+  const player = usePlayer({ month, onStep: setMonth });
 
-  const selectMonth = (i) => {
+  const selectMonth = (i, track = true) => {
+    player.pause();
     setMonth(i === null ? 'all' : i);
-    if (i !== null) onAction('month');
+    if (i !== null && track) onAction('month');
   };
   // The ledger filters by client or by expense account, so one replaces the other.
-  const setClientId = (id) => {
+  const setClientId = (id, track = true) => {
     setClientIdState(id);
     if (id) {
       setExpenseIdState(null);
-      onAction('client');
+      if (track) onAction('client');
     }
   };
-  const setExpenseId = (id) => {
+  const setExpenseId = (id, track = true) => {
     setExpenseIdState(id);
     if (id) {
       setClientIdState(null);
-      onAction('expense');
+      if (track) onAction('expense');
     }
   };
   const toggleExpense = (id) => setExpenseId(expenseId === id ? null : id);
+  const togglePlay = () => {
+    if (!player.playing) onAction('play');
+    player.toggle();
+  };
   const client = CLIENTS.find((c) => c.id === clientId) || null;
   const expense = EXPENSES.find((e) => e.id === expenseId) || null;
 
+  const state = { year, month, clientId, expenseId };
+  const insights = businessInsights(tab, state).map((i) => ({ ...i, active: isApplied(i.action, state) }));
+  const applyInsight = (action) => {
+    const on = isApplied(action, state);
+    if (action.type === 'client') setClientId(on ? null : action.value, false);
+    else if (action.type === 'expense') setExpenseId(on ? null : action.value, false);
+    else if (action.type === 'month') selectMonth(on ? null : action.value, false);
+    onAction('insight');
+  };
+
   const rows = selectBusiness(year, month);
+  const priorRows = selectBusiness(year - 1, month);
   const yearRows = selectBusiness(year);
   const end = periodEnd(year, month);
-  const periodLabel = month === 'all' ? String(year) : `${MONTH_LABELS[month]} ${year}`;
-  const priorLabel = month === 'all' ? String(year - 1) : `${MONTH_LABELS[month]} ${year - 1}`;
-  const endLabel = `${MONTH_LABELS[month === 'all' ? MONTH_LABELS.length - 1 : month]} ${year}`;
-  const months = MONTH_LABELS.map((m) => ({ key: m, short: m, long: `${m} ${year}` }));
+  const priorEnd = periodEnd(year - 1, month);
+  const periodLabel = month === 'all' ? String(year) : `${MONTH_NAMES[month]} ${year}`;
+  const against = month === 'all' ? String(year - 1) : `${MONTH_LABELS[month]} ${year - 1}`;
+  const endLabel = `${MONTH_NAMES[month === 'all' ? 11 : month]} ${year}`;
+  const months = MONTH_LABELS.map((m, i) => ({ key: m, short: m, long: `${MONTH_NAMES[i]} ${year}` }));
   const selectedMonth = month === 'all' ? null : month;
+  const change = (now, before, better = 'higher', label = against) => (before ? { value: pctChange(now, before), better, against: label } : null);
 
-  const lines = (defs) =>
-    defs.map((d, i) => ({ id: d.name, name: d.name, color: d.color || SERIES_COLORS[i], values: monthly(yearRows, d.fn) }));
-  const withLegend = (items, chart, shape) => (
-    <>
-      <Legend items={items} shape={shape} />
-      {chart}
-    </>
-  );
+  const lines = (defs) => defs.map((d) => ({ id: d.name, name: d.name, color: d.color, values: monthly(yearRows, d.fn) }));
 
   const renderOverview = () => {
     const revenue = sum(rows, 'revenue');
     const opex = sum(rows, 'opex');
     const ebitda = sum(rows, 'ebitda');
+    const margin = revenue ? (ebitda / revenue) * 100 : 0;
+    const priorRevenue = sum(priorRows, 'revenue');
+    const priorMargin = priorRevenue ? (sum(priorRows, 'ebitda') / priorRevenue) * 100 : 0;
     const clients = clientTotals(rows).map((c, i) => ({ id: c.id, name: c.name, color: CLIENT_COLORS[i], value: c.value }));
-    const focus = client ? clients.find((c) => c.id === client.id) : clients.reduce((a, b) => (b.value > a.value ? b : a));
     const costs = EXPENSES.map((e, i) => ({ id: e.id, name: e.name, color: EXPENSE_COLORS[i], value: sum(rows, costOf(e.id)) }));
-    const costFocus = expense ? costs.find((c) => c.id === expense.id) : costs.reduce((a, b) => (b.value > a.value ? b : a));
-    const priorCost = sum(selectBusiness(year - 1, month), costOf(costFocus.id));
-    const costChange = priorCost ? ((costFocus.value - priorCost) / priorCost) * 100 : 0;
     const trend = [
       ...lines([
         { name: 'Revenue', fn: 'revenue', color: COLORS.first },
         { name: 'Operating expenses', fn: 'opex', color: COLORS.third },
       ]),
-      ...(expense ? [{ id: expense.id, name: expense.name, color: EXPENSE_LINE, area: false, values: monthly(yearRows, costOf(expense.id)) }] : []),
+      ...(expense
+        ? [{ id: expense.id, name: expense.name, color: EXPENSE_COLORS[EXPENSES.indexOf(expense)], area: false, values: monthly(yearRows, costOf(expense.id)) }]
+        : []),
     ];
-    const ledger = ledgerFor(year, month).filter((l) =>
-      client ? partiesOf(client).includes(l.party) : expense ? l.account === expense.name : true
-    );
-    const ledgerFilter = client ? ` · ${client.name}` : expense ? ` · ${expense.name}` : '';
+    const ledger = ledgerFor(year, month).filter((l) => (client ? partiesOf(client).includes(l.party) : expense ? l.account === expense.name : true));
+    const ledgerFilter = client ? client.name : expense ? expense.name : 'All transactions';
 
     const accounts = [
       {
@@ -140,18 +156,35 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
 
     return (
       <Report
-        cardsOnTop
         cards={[
-          { label: 'Total Revenue', unit: `R · ${periodLabel}`, value: fmt.rand(revenue) },
-          { label: 'Total OPEX', unit: `R · ${periodLabel}`, value: fmt.rand(opex) },
-          { label: 'EBITDA', unit: `R · ${fmt.pct(revenue ? (ebitda / revenue) * 100 : 0)} margin`, value: fmt.rand(ebitda) },
-          { label: 'Cash Balance (Bank)', unit: `R · ${endLabel}`, value: fmt.rand(end.cashBalance) },
-          { label: 'Accounts Receivable', unit: `R · ${endLabel}`, value: fmt.rand(end.debtors) },
+          {
+            id: 'revenue',
+            hero: true,
+            label: 'Revenue',
+            value: revenue,
+            format: money,
+            context: `R · ${periodLabel}`,
+            change: change(revenue, priorRevenue),
+            spark: { values: monthly(yearRows, 'revenue'), selected: selectedMonth, label: `Revenue by month, ${year}` },
+          },
+          { id: 'opex', label: 'Operating expenses', value: opex, format: money, context: `R · ${periodLabel}`, change: change(opex, sum(priorRows, 'opex'), 'lower') },
+          {
+            id: 'ebitda',
+            label: 'EBITDA',
+            value: ebitda,
+            format: money,
+            context: `${fmt.pct(margin)} margin · ${periodLabel}`,
+            change: priorMargin ? { value: margin - priorMargin, unit: 'pts', better: 'higher', against: `${fmt.pct(priorMargin)} in ${against}` } : null,
+          },
+          { id: 'cash', label: 'Cash in bank', value: end.cashBalance, format: money, context: `R · end of ${endLabel}`, change: change(end.cashBalance, priorEnd.cashBalance) },
+          { id: 'debtors', label: 'Accounts receivable', value: end.debtors, format: money, context: `R · end of ${endLabel}`, change: change(end.debtors, priorEnd.debtors, 'lower') },
         ]}
         panels={[
           {
-            title: `Revenue vs Operating Expenses · ${year}`,
-            size: 'full',
+            id: 'trend',
+            size: 'main',
+            title: 'Revenue and operating expenses',
+            note: `${year} · the gap between the two is EBITDA`,
             body: (
               <>
                 <Legend items={trend} />
@@ -163,55 +196,55 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
                   height={240}
                   selected={selectedMonth}
                   onSelect={selectMonth}
+                  events={businessEventsFor('revenue', year)}
                   ariaLabel={`Revenue and operating expenses by month, ${year}`}
                 />
-                <p className="mt-2 text-xs text-charcoal-light">The gap between the two shaded areas is EBITDA.</p>
+                <p className="mt-2 text-xs text-charcoal-light">Hover a red marker to see what happened. Click a month to see it across the dashboard.</p>
               </>
             ),
           },
           {
-            title: month === 'all' ? 'Revenue by Client' : `Revenue by Client · ${periodLabel}`,
+            id: 'clients',
+            size: 'side',
+            title: 'Revenue by client',
+            note: `${periodLabel} · click a client to filter`,
             body: (
-              <>
-                <Donut
-                  segments={clients}
-                  format={(v) => fmt.rand(v)}
-                  totalLabel="revenue"
-                  selected={client ? client.name : null}
-                  onSelect={(name) => setClientId(name ? clients.find((c) => c.name === name).id : null)}
-                />
-                <p className="mt-4 text-xs text-charcoal-light">
-                  {focus.name} {client ? 'is' : 'is the largest client at'} {fmt.pct(revenue ? (focus.value / revenue) * 100 : 0)} of revenue.
-                </p>
-              </>
+              <Donut
+                segments={clients}
+                format={money}
+                totalLabel="revenue"
+                selected={client ? client.name : null}
+                onSelect={(name) => setClientId(name ? clients.find((c) => c.name === name).id : null)}
+              />
             ),
           },
           {
-            title: month === 'all' ? 'Operating Expenses by Type' : `Operating Expenses by Type · ${periodLabel}`,
+            id: 'expenses',
+            size: 'narrow',
+            title: 'Operating expenses by type',
+            note: `${periodLabel} · click a type to filter`,
             body: (
-              <>
-                <Donut
-                  segments={costs}
-                  format={(v) => fmt.rand(v)}
-                  totalLabel="opex"
-                  selected={expense ? expense.name : null}
-                  onSelect={(name) => setExpenseId(name ? costs.find((c) => c.name === name).id : null)}
-                />
-                <p className="mt-4 text-xs text-charcoal-light">
-                  {costFocus.name} {expense ? 'is' : 'is the largest cost at'} {fmt.pct(opex ? (costFocus.value / opex) * 100 : 0)} of
-                  operating expenses, {costChange >= 0 ? 'up' : 'down'} {fmt.pct(Math.abs(costChange))} on {priorLabel}.
-                </p>
-              </>
+              <Donut
+                segments={costs}
+                format={money}
+                totalLabel="opex"
+                selected={expense ? expense.name : null}
+                onSelect={(name) => setExpenseId(name ? costs.find((c) => c.name === name).id : null)}
+              />
             ),
           },
           {
-            title: 'Account Summary',
-            size: 'row',
-            body: <AccountSummary groups={accounts} format={(v) => fmt.rand(v)} onToggle={() => onAction('account')} />,
+            id: 'accounts',
+            size: 'wide',
+            title: 'Account summary',
+            note: periodLabel,
+            body: <AccountSummary groups={accounts} format={money} onToggle={() => onAction('account')} />,
           },
           {
-            title: `General Ledger Transactions · ${periodLabel}${ledgerFilter}`,
+            id: 'ledger',
             size: 'full',
+            title: 'General ledger transactions',
+            note: `${periodLabel} · ${ledgerFilter}`,
             body: (
               <LedgerTable
                 lines={ledger}
@@ -231,64 +264,100 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
   };
 
   const renderCash = () => {
-    const flows = [
+    const flows = lines([
       { name: 'Cash in', fn: 'cashIn', color: COLORS.first },
       { name: 'Cash out', fn: 'cashOut', color: COLORS.third },
-    ];
+    ]);
     const ageing = [
       { name: 'Current', value: end.debtorsCurrent },
       { name: '30–60 days', value: end.debtors30 },
       { name: 'Over 60 days', value: end.debtors60 },
-    ].map((s, i) => ({ ...s, color: SERIES_COLORS[i] }));
+    ].map((s, i) => ({ ...s, color: AGEING_COLORS[i] }));
     const clientRows = CLIENTS.map((c) => {
       const d = end.clientDebtors[c.id];
       return {
         id: c.id,
         name: c.name,
-        segments: [d.current, d.mid, d.late].map((value, i) => ({ name: ageing[i].name, color: SERIES_COLORS[i], value })),
+        segments: [d.current, d.mid, d.late].map((value, i) => ({ name: ageing[i].name, color: AGEING_COLORS[i], value })),
       };
     });
     const dd = debtorDays(rows);
-    const priorDd = debtorDays(selectBusiness(year - 1));
+    const priorDd = debtorDays(priorRows);
     const yearOnYear = [
-      { id: 'prior', name: String(year - 1), color: COLORS.prior, values: monthly(selectBusiness(year - 1), 'cashBalance') },
+      { id: 'prior', name: String(year - 1), color: PRIOR, values: monthly(selectBusiness(year - 1), 'cashBalance') },
       { id: 'current', name: String(year), color: COLORS.first, values: monthly(yearRows, 'cashBalance') },
     ];
-    const overdue = client
-      ? end.clientDebtors[client.id].mid + end.clientDebtors[client.id].late
-      : end.debtors30 + end.debtors60;
+    const net = sum(rows, 'cashIn') - sum(rows, 'cashOut');
+    const late = client ? end.clientDebtors[client.id].late : end.debtors60;
+    const priorLate = client ? priorEnd.clientDebtors[client.id].late : priorEnd.debtors60;
+    const overdue = client ? end.clientDebtors[client.id].mid + end.clientDebtors[client.id].late : end.debtors30 + end.debtors60;
+    const priorOverdue = client ? priorEnd.clientDebtors[client.id].mid + priorEnd.clientDebtors[client.id].late : priorEnd.debtors30 + priorEnd.debtors60;
+    const who = client ? client.name : 'All clients';
 
     return (
       <Report
-        cardsOnTop
         cards={[
-          { label: 'Cash Balance (Bank)', unit: `R · ${endLabel}`, value: fmt.rand(end.cashBalance) },
-          { label: 'Cash Generated', unit: `R net cash flow · ${periodLabel}`, value: fmt.rand(sum(rows, 'cashIn') - sum(rows, 'cashOut')) },
-          { label: 'Debtor Days', unit: `Days · ${periodLabel}`, value: dd.toFixed(1) },
-          { label: 'Overdue Debtors', unit: `R over 30 days · ${client ? client.name : endLabel}`, value: fmt.rand(overdue) },
-          { label: 'On Track for Target', unit: `Debtor days at or below ${BUSINESS_TARGETS.debtorDays}`, status: dd <= BUSINESS_TARGETS.debtorDays },
+          {
+            id: 'cash',
+            hero: true,
+            label: 'Cash in bank',
+            value: end.cashBalance,
+            format: money,
+            context: `R · end of ${endLabel}`,
+            change: change(end.cashBalance, priorEnd.cashBalance),
+            spark: { values: monthly(yearRows, 'cashBalance'), selected: selectedMonth, label: `Month-end bank balance, ${year}` },
+          },
+          { id: 'net', label: 'Net cash flow', value: net, format: money, context: `R in less out · ${periodLabel}` },
+          {
+            id: 'days',
+            label: 'Debtor days',
+            value: dd,
+            format: (v) => v.toFixed(1),
+            context: `Target ${BUSINESS_TARGETS.debtorDays} · ${periodLabel}`,
+            status: dd <= BUSINESS_TARGETS.debtorDays,
+          },
+          { id: 'overdue', label: 'Overdue debtors', value: overdue, format: money, context: `R over 30 days · ${who}`, change: change(overdue, priorOverdue, 'lower') },
+          { id: 'late', label: 'Over 60 days', value: late, format: money, context: `R · ${who}`, change: change(late, priorLate, 'lower') },
         ]}
         panels={[
           {
-            title: `Cash In vs Cash Out · ${year}`,
+            id: 'flows',
+            size: 'main',
+            title: 'Cash in and cash out',
+            note: `${year} · click a month to see it across the dashboard`,
+            body: (
+              <>
+                <Legend items={flows} shape="square" />
+                <ColumnChart
+                  labels={months}
+                  series={flows}
+                  format={rand}
+                  selected={selectedMonth}
+                  onSelect={selectMonth}
+                  events={businessEventsFor('cash', year)}
+                  ariaLabel={`Cash in and cash out by month, ${year}`}
+                />
+              </>
+            ),
+          },
+          { id: 'ageing', size: 'side', title: 'Debtors ageing', note: `End of ${endLabel}`, body: <Donut segments={ageing} format={money} totalLabel="receivables" /> },
+          {
+            id: 'receivables',
             size: 'wide',
-            body: withLegend(
-              lines(flows),
-              <ColumnChart labels={months} series={lines(flows)} format={rand} selected={selectedMonth} onSelect={selectMonth} ariaLabel={`Cash in and cash out by month, ${year}`} />,
-              'square'
-            ),
-          },
-          { title: `Debtors Ageing · ${endLabel}`, body: <Donut segments={ageing} format={(v) => fmt.rand(v)} totalLabel="receivables" /> },
-          {
-            title: 'Receivables by Client',
-            body: withLegend(
-              ageing,
-              <LocationBars rows={clientRows} format={rand} selected={clientId || 'all'} onSelect={(id) => setClientId(id === 'all' ? null : id)} />,
-              'square'
+            title: 'Receivables by client',
+            note: `End of ${endLabel} · click a client to filter`,
+            body: (
+              <>
+                <Legend items={ageing} shape="square" />
+                <LocationBars rows={clientRows} format={rand} selected={clientId || 'all'} onSelect={(id) => setClientId(id === 'all' ? null : id)} />
+              </>
             ),
           },
           {
-            title: 'Comparison to Target',
+            id: 'gauge',
+            size: 'narrow',
+            title: 'Debtor days against target',
+            note: periodLabel,
             body: (
               <Gauge
                 value={dd}
@@ -300,19 +369,25 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
             ),
           },
           {
-            title: `Bank Balance: ${year} vs ${year - 1}`,
-            body: withLegend(
-              yearOnYear,
-              <TrendChart
-                labels={months}
-                series={yearOnYear}
-                format={rand}
-                area
-                height={200}
-                selected={selectedMonth}
-                onSelect={selectMonth}
-                ariaLabel={`Month-end bank balance, ${year} against ${year - 1}`}
-              />
+            id: 'bank',
+            size: 'full',
+            title: 'Month-end bank balance',
+            note: `${year} against ${year - 1}`,
+            body: (
+              <>
+                <Legend items={yearOnYear} />
+                <TrendChart
+                  labels={months}
+                  series={yearOnYear}
+                  format={rand}
+                  area="all"
+                  height={190}
+                  selected={selectedMonth}
+                  onSelect={selectMonth}
+                  events={businessEventsFor('bank', year)}
+                  ariaLabel={`Month-end bank balance, ${year} against ${year - 1}`}
+                />
+              </>
             ),
           },
         ]}
@@ -321,17 +396,23 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
   };
 
   const views = { overview: renderOverview, cash: renderCash };
+  const marks = [...new Set(TAB_EVENTS[tab].flatMap((chart) => businessEventsFor(chart, year)).map((e) => e.index))];
 
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-3">
-        <Segmented label="Year" value={year} onChange={setYear} options={BUSINESS_YEARS.map((y) => ({ value: y, label: String(y) }))} />
-        <MonthSelect value={month} onChange={selectMonth} months={MONTH_LABELS} />
-        {client && <FilterChip label={`Client: ${client.name}`} onClear={() => setClientId(null)} />}
-        {expense && tab === 'overview' && <FilterChip label={`Expense: ${expense.name}`} onClear={() => setExpenseId(null)} />}
+    <div className="@container space-y-5">
+      <InsightStrip insights={insights} onApply={applyInsight} quiet={player.playing} />
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <Segmented label="Year" value={year} onChange={setYear} options={BUSINESS_YEARS.map((y) => ({ value: y, label: String(y) }))} />
+          {client && <FilterChip label={`Client: ${client.name}`} onClear={() => setClientId(null)} />}
+          {expense && tab === 'overview' && <FilterChip label={`Expense: ${expense.name}`} onClear={() => setExpenseId(null)} />}
+        </div>
+        <PlayBar year={year} month={month} onSelect={selectMonth} playing={player.playing} onToggle={togglePlay} marks={marks} />
       </div>
-      {views[tab]()}
-    </>
+      <div key={tab} className="animate-fade-in">
+        {views[tab]()}
+      </div>
+    </div>
   );
 };
 

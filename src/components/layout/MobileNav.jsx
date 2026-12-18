@@ -66,19 +66,20 @@ const MobileNav = ({ section, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg text-forest-deep hover:bg-sand-light transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-sm text-forest-deep hover:bg-sand-light transition-colors"
           aria-label="Close menu"
         >
           <X className="w-6 h-6" />
         </button>
 
         <div className="flex flex-col h-full pt-24 pb-8 px-6">
-          <p className="px-4 mb-2 text-xs font-semibold uppercase tracking-wider text-accent">
+          <p className="flex items-center gap-2.5 px-4 mb-3 text-sm font-semibold text-charcoal-light">
+            <span aria-hidden="true" className="w-2 h-2 bg-accent" />
             {section.label}
           </p>
 
           {/* Navigation Links */}
-          <div className="flex-1 space-y-2 overflow-y-auto">
+          <div className="flex-1 space-y-1 overflow-y-auto">
             {links.map((link, index) => (
               <motion.div
                 key={link.href}
@@ -92,12 +93,12 @@ const MobileNav = ({ section, onClose }) => {
                   onClick={onClose}
                   className={`
                     flex items-center justify-between
-                    py-4 px-4 rounded-lg
+                    py-4 px-4 rounded-sm
                     font-sans font-medium text-lg
-                    transition-all duration-200
+                    transition-colors duration-200
                     ${
                       isActive(link.href)
-                        ? 'bg-forest text-white'
+                        ? 'bg-forest-deep text-white'
                         : 'text-charcoal hover:bg-sand-light'
                     }
                   `}
@@ -115,7 +116,7 @@ const MobileNav = ({ section, onClose }) => {
             variants={linkVariants}
             initial="hidden"
             animate="visible"
-            className="pt-6 border-t border-sage/30"
+            className="pt-6 border-t border-forest-deep/10"
           >
             <Button
               href={section.contactHref}

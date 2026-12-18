@@ -1,13 +1,11 @@
-import { Link } from 'react-router-dom';
 import { PageWrapper, SEOHead } from '../../components/layout';
-import { CTABanner } from '../../components/shared';
+import { ScreenshotFrame } from '../../components/shared';
 import {
-  HeroCarousel, FeatureCard, ValueProps, ServicesPreview, StatsSection, ContactSection,
+  HeroCarousel, FeatureCard, ValueProps, ServicesPreview, ContactSection,
 } from '../../components/page-specific/home';
 import SchemaMarkup, { organizationSchema, accountingServiceSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../../components/SchemaMarkup';
 import { pageMetadata } from '../../config/siteMetadata';
 import { sections } from '../../config/sections';
-import { stats } from '../../data/kpis';
 import { taxHeroSlides, businessInsightsFeature, taxValueProps, whoWeHelp } from '../../data/taxAccounting';
 
 /** Tax & Accounting home (/tax-accounting/), laid out like the Sustainability home. */
@@ -22,31 +20,6 @@ const pageSchema = generateWebPageSchema({
     { name: 'Tax & Accounting', url: PAGE_URL },
   ]),
 });
-
-// The tax work is South Africa only, so the countries figure is left out here
-const taxStats = stats.filter((stat) => !/countr/i.test(stat.label));
-
-// Screenshot of the Business Insights demo, framed like an app window
-const DashboardPreview = ({ image, href }) => (
-  <Link to={href} className="block group" aria-label="Open the live Business Insights demo">
-    <div className="rounded-xl overflow-hidden border border-forest/10 shadow-lg bg-white">
-      <div className="flex items-center gap-1.5 px-4 py-2.5 bg-sand-light border-b border-forest/10" aria-hidden="true">
-        <span className="w-2.5 h-2.5 rounded-full bg-accent/70" />
-        <span className="w-2.5 h-2.5 rounded-full bg-sandstone" />
-        <span className="w-2.5 h-2.5 rounded-full bg-sage" />
-        <span className="ml-3 text-xs font-medium text-charcoal-light">Business Insights</span>
-      </div>
-      <img
-        src={image.src}
-        alt={image.alt}
-        width="1200"
-        height="828"
-        loading="lazy"
-        className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]"
-      />
-    </div>
-  </Link>
-);
 
 const TaxHomePage = () => {
   const { image, ...feature } = businessInsightsFeature;
@@ -64,7 +37,14 @@ const TaxHomePage = () => {
         {...feature}
         secondaryCtaText="Our Services"
         secondaryCtaHref="/tax-accounting/services/"
-        media={<DashboardPreview image={image} href={feature.ctaHref} />}
+        media={
+          <ScreenshotFrame
+            image={{ width: 1200, height: 842, ...image }}
+            label="Business Insights"
+            href={feature.ctaHref}
+            linkLabel="Open the live Business Insights demo"
+          />
+        }
       />
       <ValueProps items={taxValueProps} />
       <ServicesPreview
@@ -74,14 +54,8 @@ const TaxHomePage = () => {
         ctaText="View Our Services"
         ctaHref="/tax-accounting/services/"
       />
-      <StatsSection stats={taxStats} />
-      <CTABanner
-        title="Talk to us about your books and tax"
-        subtitle="Tell us about your business or your tax situation, and we'll suggest the right support."
-        ctaText="Get a Quote"
-        ctaHref={sections.taxAccounting.contactHref}
-      />
       <ContactSection
+        title="Talk to us about your books and tax"
         subtitle="Tell us whether it's for your business, your freelance work or your personal tax, and we'll come back to you with a quote."
       />
     </PageWrapper>

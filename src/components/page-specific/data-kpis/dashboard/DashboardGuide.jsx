@@ -16,13 +16,16 @@ const DashboardGuide = ({ steps, done }) => {
   const next = steps.find((s) => !done.includes(s.id));
 
   return (
-    <aside aria-label="Dashboard guide" className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 xl:p-4">
-      <p className="text-xs font-semibold uppercase tracking-widest text-accent xl:text-[11px]">Try it yourself</p>
-      <p className="mt-1 font-display text-xl text-forest-deep xl:text-base">
+    <aside aria-label="Dashboard guide" className="rounded-md border border-forest-deep/15 bg-white p-5 shadow-sm xl:p-4">
+      <h3 className="flex items-center gap-2 font-display text-xl text-forest-deep xl:text-lg">
+        <span className="h-2 w-2 flex-shrink-0 bg-accent" aria-hidden="true" />
+        Try it yourself
+      </h3>
+      <p className="mt-0.5 text-sm text-charcoal-light xl:text-xs">
         {count} of {steps.length} explored
       </p>
-      <div className="mt-3 h-1.5 rounded-full bg-sand-light xl:mt-2 xl:h-1" aria-hidden="true">
-        <div className="h-1.5 rounded-full bg-forest transition-all duration-500 xl:h-1" style={{ width: `${(count / steps.length) * 100}%` }} />
+      <div className="mt-3 h-1 bg-sand-light xl:mt-2" aria-hidden="true">
+        <div className="h-1 bg-forest transition-[width] duration-500 ease-ink" style={{ width: `${(count / steps.length) * 100}%` }} />
       </div>
 
       <ol className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:mt-3 xl:grid-cols-1 xl:gap-0.5">
@@ -32,12 +35,13 @@ const DashboardGuide = ({ steps, done }) => {
           return (
             <li
               key={s.id}
-              className={`gap-3 rounded-xl p-3 transition-colors xl:gap-2.5 xl:rounded-lg xl:px-2.5 xl:py-2 ${current ? 'bg-sand-light ring-1 ring-accent/40' : ''} ${
+              className={`relative gap-3 rounded-sm p-3 transition-colors xl:gap-2.5 xl:px-2.5 xl:py-2 ${current ? 'bg-sand-light' : ''} ${
                 current || expanded ? 'flex' : 'hidden xl:flex'
               }`}
             >
+              {current && <span className="absolute inset-y-0 left-0 w-0.5 bg-accent" aria-hidden="true" />}
               <span
-                className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold xl:h-5 xl:w-5 xl:text-[10px] ${
+                className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-sm text-xs font-bold xl:h-5 xl:w-5 xl:text-[10px] ${
                   complete ? 'bg-forest text-white' : current ? 'bg-accent text-white' : 'bg-sand-light text-charcoal-light'
                 }`}
               >
@@ -62,7 +66,7 @@ const DashboardGuide = ({ steps, done }) => {
       </button>
 
       {!next && (
-        <div className="mt-4 rounded-xl bg-forest-deep p-4 text-sm text-sand-light xl:mt-3 xl:p-3 xl:text-xs">
+        <div className="mt-4 rounded-sm bg-forest-deep p-4 text-sm text-sand-light xl:mt-3 xl:p-3 xl:text-xs">
           <p className="font-semibold text-white">Now picture it with your own data.</p>
           <Link to={contactHref} className="mt-2 inline-flex items-center gap-1.5 font-semibold text-sandstone hover:text-white">
             Request a demo <ArrowRight className="h-4 w-4" />

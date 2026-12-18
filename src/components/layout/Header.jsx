@@ -25,7 +25,7 @@ const SectionSwitch = ({ currentId, pathname }) => (
               to={getSwitchHref(pathname, id)}
               aria-current={isCurrent ? 'true' : undefined}
               className={`
-                px-3 py-1 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap
+                px-3 py-1 rounded-sm text-xs sm:text-sm font-semibold whitespace-nowrap
                 transition-colors duration-300
                 ${isCurrent ? 'bg-sand-light text-forest-deep' : 'text-white/75 hover:text-white hover:bg-white/10'}
               `}
@@ -94,7 +94,7 @@ const Header = () => {
         <div
           className={`
             transition-all duration-300
-            ${isScrolled ? 'bg-forest-deep shadow-lg' : 'bg-white shadow-sm'}
+            ${isScrolled ? 'bg-forest-deep shadow-lg' : 'bg-white shadow-[0_1px_0_rgb(27_63_43/0.1)]'}
           `}
         >
           <Container>
@@ -150,7 +150,7 @@ const Header = () => {
                         {isActive(link.href) && (
                           <motion.span
                             layoutId="activeNav"
-                            className={`absolute -bottom-1 left-0 right-0 h-0.5 rounded-full ${isScrolled ? 'bg-sand-light' : 'bg-accent'}`}
+                            className={`absolute -bottom-1 left-0 right-0 h-0.5 ${isScrolled ? 'bg-accent-soft' : 'bg-accent'}`}
                           />
                         )}
                       </Link>

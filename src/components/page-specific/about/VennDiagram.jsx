@@ -32,8 +32,8 @@ const VennDiagram = () => {
       data: vennDiagramData.topCircle,
       position: 'absolute top-0 left-1/2 -translate-x-1/2',
       borderColor: 'border-forest-deep',
-      bgColor: 'bg-forest-deep/5',
-      hoverBgColor: 'bg-forest-deep/15',
+      bgColor: 'bg-cream',
+      hoverBgColor: 'bg-sand-light',
       delay: 0,
     },
     {
@@ -41,8 +41,8 @@ const VennDiagram = () => {
       data: vennDiagramData.bottomLeftCircle,
       position: 'absolute bottom-0 left-[10%]',
       borderColor: 'border-accent',
-      bgColor: 'bg-accent/5',
-      hoverBgColor: 'bg-accent/15',
+      bgColor: 'bg-cream',
+      hoverBgColor: 'bg-sand-light',
       delay: 0.2,
     },
     {
@@ -50,8 +50,8 @@ const VennDiagram = () => {
       data: vennDiagramData.bottomRightCircle,
       position: 'absolute bottom-0 right-[10%]',
       borderColor: 'border-sage',
-      bgColor: 'bg-sage/20',
-      hoverBgColor: 'bg-sage/40',
+      bgColor: 'bg-cream',
+      hoverBgColor: 'bg-sand-light',
       delay: 0.4,
     },
   ];
@@ -71,20 +71,20 @@ const VennDiagram = () => {
             onMouseLeave={() => setHoveredCircle(null)}
             className={`
               ${circle.position}
-              w-72 h-72 rounded-full border-8 ${circle.borderColor}
+              w-72 h-72 rounded-full border-2 ${circle.borderColor}
               ${hoveredCircle === circle.id ? circle.hoverBgColor : circle.bgColor}
-              bg-white shadow-lg flex flex-col items-center justify-center p-6
+              flex flex-col items-center justify-center p-6
               cursor-pointer transition-all duration-300 ease-out
             `}
             style={{
               zIndex: hoveredCircle === circle.id ? 30 : 10,
               transform: hoveredCircle === circle.id
-                ? `${circle.id === 'top' ? 'translateX(-50%)' : ''} scale(1.15)`
+                ? `${circle.id === 'top' ? 'translateX(-50%)' : ''} scale(1.06)`
                 : `${circle.id === 'top' ? 'translateX(-50%)' : ''} scale(1)`,
             }}
             whileHover={{
-              scale: 1.15,
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+              scale: 1.06,
+              boxShadow: '0 24px 48px -28px rgba(39, 34, 31, 0.4)',
             }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           >
@@ -123,7 +123,7 @@ const VennDiagram = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
-            className={`p-6 rounded-xl bg-white shadow-lg border-l-4 ${circle.borderColor}`}
+            className={`p-6 rounded-md bg-white border border-forest-deep/10 border-l-2 ${circle.borderColor}`}
           >
             <h4 className="font-sans font-bold text-lg text-forest-deep mb-3">
               {circle.data.title}

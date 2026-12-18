@@ -58,9 +58,8 @@ const Footer = () => {
               <span className="text-xl font-display">Rebalance Impact</span>
             </Link>
             <p className="text-sand-light/80 text-sm leading-relaxed">
-              Chartered Accountants, licensed tax practitioners and Environmental Scientists.
-              We help organisations report on sustainability, and businesses, freelancers and
-              individuals keep their accounting and tax in order.
+              Our name sums up the work: helping people and businesses find a better balance,
+              from their sustainability to their finances, and make an impact they can measure.
             </p>
           </motion.div>
 
@@ -110,12 +109,12 @@ const Footer = () => {
                   href={`mailto:${contactInfo.email}`}
                   className="flex items-center gap-3 text-sand-light/80 hover:text-white transition-colors text-sm"
                 >
-                  <Mail className="w-5 h-5 text-accent" />
+                  <Mail className="w-5 h-5 text-accent-soft" aria-hidden="true" />
                   {contactInfo.email}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-sand-light/80 text-sm">
-                <MapPin className="w-5 h-5 text-accent" />
+                <MapPin className="w-5 h-5 text-accent-soft" aria-hidden="true" />
                 {contactInfo.location}
               </li>
             </ul>
@@ -129,7 +128,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+                  className="inline-flex p-2 border border-white/20 rounded-sm hover:bg-white/10 hover:border-white/40 transition-colors"
                 >
                   <Linkedin className="w-5 h-5" />
                 </a>
@@ -138,6 +137,15 @@ const Footer = () => {
           </motion.div>
         </motion.div>
       </Container>
+
+      {/* The name, large and faint, across the foot of the page */}
+      <div aria-hidden="true" className="overflow-hidden select-none pointer-events-none">
+        <Container>
+          <p className="font-display whitespace-nowrap leading-[0.8] tracking-tight text-[11.5vw] xl:text-[9.5rem] text-white/[0.07] translate-y-[0.12em]">
+            Rebalance Impact
+          </p>
+        </Container>
+      </div>
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">

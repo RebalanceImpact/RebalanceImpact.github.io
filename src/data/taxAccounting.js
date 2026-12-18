@@ -49,7 +49,7 @@ export const businessInsightsFeature = {
   ctaHref: '/tax-accounting/data-solutions/#dashboard',
   image: {
     src: `${IMAGES}/business-dashboard.jpg`,
-    alt: 'Business Insights dashboard demo with revenue, expenses, profit and cash for an example business',
+    alt: 'Business Insights demo dashboard with revenue, expenses, EBITDA, cash and debtors for an example business',
   },
 };
 

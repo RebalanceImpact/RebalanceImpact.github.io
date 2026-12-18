@@ -21,16 +21,16 @@ const AudienceToggle = ({ value, onChange }) => (
           aria-pressed={isActive}
           aria-controls={`for-${id}`}
           onClick={() => onChange(id)}
-          className={`text-left rounded-2xl p-6 md:p-7 border-2 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-sand-light ${
+          className={`text-left rounded-md p-6 md:p-7 border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-sand-light ${
             isActive
               ? 'bg-forest-deep border-forest-deep shadow-xl'
-              : 'bg-white border-sandstone/70 hover:border-accent hover:shadow-lg'
+              : 'bg-white border-forest-deep/15 hover:border-accent hover:shadow-lg'
           }`}
         >
           <span className="flex items-start gap-4">
             <span
-              className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                isActive ? 'bg-white/10' : 'bg-sandstone/40'
+              className={`w-12 h-12 rounded-sm flex items-center justify-center flex-shrink-0 ${
+                isActive ? 'bg-white/10' : 'bg-sand-light'
               }`}
             >
               <audience.icon
@@ -48,8 +48,8 @@ const AudienceToggle = ({ value, onChange }) => (
             </span>
             <span
               aria-hidden="true"
-              className={`mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                isActive ? 'border-accent bg-accent' : 'border-sandstone'
+              className={`mt-1 w-6 h-6 rounded-sm border flex items-center justify-center flex-shrink-0 ${
+                isActive ? 'border-accent-soft bg-accent' : 'border-forest-deep/25'
               }`}
             >
               {isActive && <Check className="w-4 h-4 text-white" />}

@@ -4,3 +4,4 @@ export { default as SectionHeading } from './SectionHeading';
 export { default as Badge } from './Badge';
 export { default as Divider } from './Divider';
 export { default as Card } from './Card';
+export { default as InkRule } from './InkRule';

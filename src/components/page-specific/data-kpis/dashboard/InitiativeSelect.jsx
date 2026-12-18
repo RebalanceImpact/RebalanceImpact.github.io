@@ -12,7 +12,7 @@ export const InitiativeChips = ({ initiatives, selected, relevant }) => {
     <div className="mb-3 flex flex-wrap items-center gap-1.5 text-xs">
       <span className="text-charcoal-light">{shown.length ? 'Includes' : 'No initiatives included'}</span>
       {shown.map((i) => (
-        <span key={i.id} className="inline-flex items-center gap-1 rounded-full bg-forest/10 px-2 py-0.5 font-medium text-forest-deep">
+        <span key={i.id} className="inline-flex items-center gap-1 rounded-sm bg-forest/10 px-2 py-0.5 font-medium text-forest-deep">
           <Check className="h-3 w-3" aria-hidden="true" />
           {i.name}
         </span>
@@ -52,8 +52,8 @@ const InitiativeSelect = ({ initiatives, selected, onChange }) => {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="true"
-        className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold ring-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-          selected.length ? 'bg-forest text-white ring-forest' : 'bg-sand-light text-charcoal-light ring-transparent hover:text-forest-deep'
+        className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold ring-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+          selected.length ? 'bg-forest-deep text-cream ring-forest-deep' : 'bg-white text-charcoal-light ring-forest-deep/15 hover:text-forest-deep'
         }`}
       >
         Initiatives: {label}
@@ -61,11 +61,11 @@ const InitiativeSelect = ({ initiatives, selected, onChange }) => {
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-20 sm:left-auto sm:right-0 mt-2 w-[290px] max-w-[calc(100vw-3rem)] rounded-xl bg-white p-2 shadow-xl ring-1 ring-black/10">
+        <div className="absolute left-0 top-full z-20 mt-2 w-[290px] max-w-[calc(100vw-3rem)] rounded-md border border-forest-deep/15 bg-white p-2 shadow-lg sm:left-auto sm:right-0">
           <ul>
             {initiatives.map((i) => (
               <li key={i.id}>
-                <label className="flex cursor-pointer items-start gap-3 rounded-lg p-2 hover:bg-sand-light">
+                <label className="flex cursor-pointer items-start gap-3 rounded-sm p-2 hover:bg-sand-light">
                   <input
                     type="checkbox"
                     checked={selected.includes(i.id)}
@@ -84,7 +84,7 @@ const InitiativeSelect = ({ initiatives, selected, onChange }) => {
               </li>
             ))}
           </ul>
-          <div className="mt-1 flex items-center justify-between border-t border-black/5 px-2 pt-2 text-xs text-charcoal-light">
+          <div className="mt-1 flex items-center justify-between border-t border-forest-deep/10 px-2 pt-2 text-xs text-charcoal-light">
             <span>Applies to all forecasts</span>
             {selected.length > 0 && (
               <button type="button" onClick={() => onChange([])} className="font-semibold text-accent hover:text-accent-hover">

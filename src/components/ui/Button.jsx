@@ -46,11 +46,11 @@ const Button = forwardRef(({
   };
 
   const baseStyles = `
-    inline-flex items-center justify-center gap-2
+    group/btn inline-flex items-center justify-center gap-2
     font-sans font-semibold
-    rounded-lg
-    transition-all duration-300
-    focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-cream
+    rounded-sm
+    transition-colors duration-300
+    focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-cream
     disabled:opacity-50 disabled:cursor-not-allowed
   `;
 
@@ -58,30 +58,34 @@ const Button = forwardRef(({
     primary: `
       bg-accent text-white
       hover:bg-accent-hover
-      focus:ring-accent
-      shadow-md hover:shadow-lg
+      focus-visible:ring-accent
     `,
     secondary: `
-      bg-forest text-white
-      hover:bg-forest-light
-      focus:ring-forest
-      shadow-md hover:shadow-lg
+      bg-forest-deep text-white
+      hover:bg-forest
+      focus-visible:ring-forest
     `,
     outline: `
-      border-2 border-forest text-forest
-      hover:bg-forest hover:text-white
-      focus:ring-forest
+      border border-forest-deep/50 text-forest-deep
+      hover:bg-forest-deep hover:border-forest-deep hover:text-white
+      focus-visible:ring-forest
+    `,
+    // For pine-green backgrounds
+    light: `
+      bg-cream text-forest-deep
+      hover:bg-white
+      focus-visible:ring-white focus-visible:ring-offset-forest-deep
     `,
     ghost: `
       text-forest
       hover:bg-forest/10
-      focus:ring-forest
+      focus-visible:ring-forest
     `,
     link: `
       text-accent
       hover:text-accent-hover
       underline underline-offset-4
-      focus:ring-accent
+      focus-visible:ring-accent
     `,
   };
 
@@ -122,9 +126,14 @@ const Button = forwardRef(({
           />
         </svg>
       )}
-      {Icon && iconPosition === 'left' && <Icon className="w-5 h-5" />}
+      {Icon && iconPosition === 'left' && <Icon className="w-5 h-5" aria-hidden="true" />}
       {children}
-      {Icon && iconPosition === 'right' && <Icon className="w-5 h-5" />}
+      {Icon && iconPosition === 'right' && (
+        <Icon
+          className="w-5 h-5 transition-transform duration-300 group-hover/btn:translate-x-1"
+          aria-hidden="true"
+        />
+      )}
     </>
   );
 
@@ -139,7 +148,6 @@ const Button = forwardRef(({
         target="_blank"
         rel="noopener noreferrer"
         className={combinedClassName}
-        whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         {...props}
       >
@@ -151,7 +159,7 @@ const Button = forwardRef(({
   // Internal link with hash - use click handler for smooth scrolling
   if (href && href.includes('#')) {
     return (
-      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+      <motion.div whileTap={{ scale: 0.98 }}>
         <Link
           ref={ref}
           to={href}
@@ -168,7 +176,7 @@ const Button = forwardRef(({
   // Internal link without hash
   if (href) {
     return (
-      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+      <motion.div whileTap={{ scale: 0.98 }}>
         <Link
           ref={ref}
           to={href}
@@ -190,7 +198,6 @@ const Button = forwardRef(({
       onClick={onClick}
       disabled={disabled || loading}
       className={combinedClassName}
-      whileHover={{ scale: disabled ? 1 : 1.02 }}
       whileTap={{ scale: disabled ? 1 : 0.98 }}
       {...props}
     >

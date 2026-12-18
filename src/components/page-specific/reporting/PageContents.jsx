@@ -134,8 +134,8 @@ const PageContents = ({ sections, variant = 'sidebar' }) => {
           aria-expanded={isMenuOpen}
         >
           <span className="text-sm">
-            <span className="font-semibold text-accent-hover uppercase tracking-wider text-xs mr-2">
-              On this page
+            <span className="font-semibold text-charcoal-light mr-2">
+              On this page:
             </span>
             <span className="text-forest-deep font-medium">{activeLabel}</span>
           </span>
@@ -144,7 +144,7 @@ const PageContents = ({ sections, variant = 'sidebar' }) => {
           />
         </button>
         {isMenuOpen && (
-          <div className="absolute left-0 right-0 top-full bg-white border border-forest/10 rounded-b-xl shadow-lg p-4 max-h-[60vh] overflow-y-auto">
+          <div className="absolute left-0 right-0 top-full bg-white border border-forest/10 rounded-b-md shadow-lg p-4 max-h-[60vh] overflow-y-auto">
             {list}
           </div>
         )}
@@ -154,7 +154,8 @@ const PageContents = ({ sections, variant = 'sidebar' }) => {
 
   return (
     <nav aria-label="On this page">
-      <p className="text-xs font-semibold text-accent-hover uppercase tracking-wider mb-4">
+      <p className="flex items-center gap-2.5 text-sm font-semibold text-charcoal-light mb-4">
+        <span aria-hidden="true" className="w-2 h-2 bg-accent" />
         On this page
       </p>
       {list}

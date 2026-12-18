@@ -1,10 +1,11 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, Button } from '../components/ui';
-import { CTABanner, VideoPlayer } from '../components/shared';
+import { Container } from '../components/ui';
+import { VideoPlayer } from '../components/shared';
 import {
-  HeroCarousel, FeatureCard, ValueProps, ServicesPreview, StatsSection, ContactSection,
+  HeroCarousel, FeatureCard, ValueProps, ServicesPreview, ContactSection,
 } from '../components/page-specific/home';
 import SchemaMarkup, { organizationSchema, websiteSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
@@ -12,9 +13,11 @@ import { sections } from '../config/sections';
 import { variants } from '../config/motion';
 import { heroSlides } from '../data/heroSlides';
 import { services } from '../data/services';
-import { stats } from '../data/kpis';
 import { articles } from '../data/articleContent';
-import { rebalanceReportingVideos } from '../data/rebalanceReporting';
+import { reportTypes } from '../data/rebalanceReporting';
+
+// The feature shows the annual reports video
+const featureVideo = reportTypes.annual.video;
 
 /**
  * Sustainability home (/sustainability/). The site's front door (/) is the choice page
@@ -44,7 +47,7 @@ const valueProps = [
   {
     number: '01',
     title: 'Expert Team',
-    description: 'Chartered Accountants and Environmental Scientists bringing both financial rigor and climate expertise.',
+    description: 'Chartered Accountants and Environmental Scientists bringing both financial rigour and climate expertise.',
   },
   {
     number: '02',
@@ -77,26 +80,27 @@ const FeaturedInsightSection = ({ articles = [], featuredSlug = null }) => {
   // Render nothing if no articles exist
   if (!displayArticle) return null;
 
+  // An article strip on deep indigo between the feature and the rest of the page
   return (
-    <section className="py-12 bg-cream border-b border-forest/10">
+    <section className="bg-indigo text-white noise-overlay">
       <Container>
         <motion.div
           variants={variants.fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-forest/10 relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8"
         >
-          {/* Decorative left accent */}
-          <div className="absolute top-0 left-0 w-2 h-full bg-forest" />
-          
-          <div className="flex-1">
-            <div className="flex items-center gap-4 mb-4">
-              <span className="px-3 py-1 bg-forest/10 text-forest font-semibold text-xs rounded-full tracking-wider uppercase">
+          <Link
+            to={`/insights/${displayArticle.slug}/`}
+            className="group grid lg:grid-cols-12 gap-6 lg:gap-10 items-center py-12 md:py-14 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft focus-visible:ring-offset-4 focus-visible:ring-offset-indigo"
+          >
+            <div className="lg:col-span-3 flex lg:flex-col gap-x-4 gap-y-2 text-sm">
+              <span className="inline-flex items-center gap-2.5 font-semibold text-accent-soft">
+                <span aria-hidden="true" className="w-2 h-2 bg-accent-soft" />
                 {manuallyFeatured ? 'Featured Insight' : 'Latest Insight'}
               </span>
-              <span className="text-charcoal-light text-sm font-medium">
-                {new Date(displayArticle.datePublished).toLocaleDateString('en-US', {
+              <span className="text-white/60">
+                {new Date(displayArticle.datePublished).toLocaleDateString('en-GB', {
                   month: 'long',
                   day: 'numeric',
                   year: 'numeric',
@@ -104,23 +108,23 @@ const FeaturedInsightSection = ({ articles = [], featuredSlug = null }) => {
                 })}
               </span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-display text-forest-deep mb-3 leading-tight">
-              {displayArticle.title}
-            </h2>
-            <p className="text-charcoal-light leading-relaxed max-w-3xl">
-              {displayArticle.blurb}
-            </p>
-          </div>
-          
-          <div className="shrink-0 lg:mt-0 mt-4">
-            <Button
-              href={`/insights/${displayArticle.slug}/`}
-              variant="primary"
-              icon={ArrowRight}
-            >
-              Read Article
-            </Button>
-          </div>
+            <div className="lg:col-span-8">
+              <h2 className="text-2xl md:text-3xl font-display leading-tight text-balance transition-colors group-hover:text-sandstone">
+                {displayArticle.title}
+              </h2>
+              <p className="mt-3 text-white/70 leading-relaxed line-clamp-2">
+                {displayArticle.blurb}
+              </p>
+            </div>
+            <div className="lg:col-span-1 lg:justify-self-end">
+              <span className="inline-flex items-center gap-2 lg:gap-0">
+                <span className="lg:sr-only font-semibold text-sm">Read the article</span>
+                <span aria-hidden="true" className="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center transition-colors duration-300 group-hover:bg-accent group-hover:border-accent">
+                  <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:rotate-45" />
+                </span>
+              </span>
+            </div>
+          </Link>
         </motion.div>
       </Container>
     </section>
@@ -148,10 +152,10 @@ const HomePage = () => {
         ctaHref="/rebalance-reporting/"
         media={
           <VideoPlayer
-            src={rebalanceReportingVideos.overview.src}
-            poster={rebalanceReportingVideos.overview.poster}
-            title={rebalanceReportingVideos.overview.title}
-            duration={rebalanceReportingVideos.overview.duration}
+            src={featureVideo.src}
+            poster={featureVideo.poster}
+            title={featureVideo.title}
+            duration={featureVideo.duration}
           />
         }
       />
@@ -164,15 +168,9 @@ const HomePage = () => {
         ctaText="View All Services"
         ctaHref="/esg-services/"
       />
-      <StatsSection stats={stats} />
-      <CTABanner
-        title="Talk to us about your sustainability work"
-        subtitle="Reporting, data or strategy: tell us where you are, and we'll suggest where to start."
-        ctaText="Get a Quote"
-        ctaHref={sections.sustainability.contactHref}
-      />
       <ContactSection
-        subtitle="Tell us about your reporting, data or strategy needs, and we'll come back to you with how we can help."
+        title="Talk to us about your sustainability work"
+        subtitle="Reporting, data or strategy: tell us where you are, and we'll come back to you with where to start."
       />
     </PageWrapper>
   );

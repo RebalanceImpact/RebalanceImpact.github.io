@@ -51,17 +51,26 @@ export const coreServices = [
     title: "Reporting & Disclosure",
     image: "/assets/images/library.jpg",
     description: "We help you prepare annual and sustainability reports that meet regulatory requirements and what your stakeholders expect: accurate data, a sound materiality assessment and a clear account of your financial and sustainability performance.",
+    // How the reports are drafted, with a link to the product page
+    note: "We draft annual and impact reports in RebalanceReporting, our own reporting workspace: your data and past reports become a first draft, every figure is traced to its source, and your team reviews and signs off in one place.",
     features: [
       "Framework alignment and GAP Assessments (ISSB, IFRS S1 & S2, GRI, SASB etc.)",
       "Double Materiality & Assurance Readiness Assessments",
       "Climate forecasting and financial quantification (ISSB and CSRD)",
       "Integrated, Annual & Sustainability Report Compilation & Review",
     ],
+    link: { label: "See how RebalanceReporting works", href: "/rebalance-reporting/" },
   },
   {
     id: 2,
     title: "Data Management & Analytics",
-    image: "/assets/images/generic_dashboard.png",
+    image: "/assets/images/dashboard-climate-risk.jpg",
+    imageWidth: 1360,
+    imageHeight: 1408,
+    // A screenshot of the demo dashboard on Data Solutions, shown in a window frame and linked to it
+    screenshot: true,
+    imageAlt: "The climate risk view of our demo sustainability dashboard, rating each site for drought, water stress, heat, flooding and storms",
+    imageHref: "/data-kpis/#dashboard",
     description: "We bring scattered data into one place, put clear checks and ownership around it, and build dashboards that make complex information easy to read.",
     features: [
       "Data Capture, Digitisation & Centralisation",
@@ -69,6 +78,7 @@ export const coreServices = [
       "Target Setting & Performance Tracking",
       "Data-Driven Scenario Modeling",
     ],
+    link: { label: "Explore Data Solutions", href: "/data-kpis/" },
   },
   {
     id: 3,

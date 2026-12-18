@@ -18,19 +18,14 @@ export const organizationSchema = {
     "email": "info@rebalanceimpact.com",
     "availableLanguage": ["English"]
   },
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "ZA"
-  },
-  "areaServed": {
-    "@type": "GeoCircle",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": -33.9249,
-      "longitude": 18.4241
-    },
-    "geoRadius": "5000"
-  },
+  "address": [
+    { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+    { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA" }
+  ],
+  "areaServed": [
+    { "@type": "City", "name": "Cape Town" },
+    { "@type": "City", "name": "Johannesburg" }
+  ],
   "knowsAbout": [
     "ESG Consulting",
     "Annual & Integrated Reporting",
@@ -133,10 +128,10 @@ export const professionalServiceSchema = {
   "url": "https://www.rebalanceimpact.com",
   "description": "Sustainability reporting, data and strategy, and accounting and tax services for small businesses, freelancers and individuals.",
   "priceRange": "$",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "ZA"
-  }
+  "address": [
+    { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+    { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA" }
+  ]
 };
 
 // Accounting and tax services (Tax & Accounting section)
@@ -148,10 +143,10 @@ export const accountingServiceSchema = {
   "url": "https://www.rebalanceimpact.com/tax-accounting/",
   "description": "Chartered Accountants and licensed tax practitioners offering bookkeeping, financial statements, business and personal tax, VAT, payroll and company secretarial services for small businesses, freelancers and individuals in South Africa.",
   "email": "info@rebalanceimpact.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "ZA"
-  },
+  "address": [
+    { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+    { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA" }
+  ],
   "areaServed": {
     "@type": "Country",
     "name": "South Africa"

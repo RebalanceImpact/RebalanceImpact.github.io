@@ -1,6 +1,6 @@
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card } from '../components/ui';
-import { HeroSection, CTABanner } from '../components/shared';
+import { Container, SectionHeading } from '../components/ui';
+import { HeroSection, CTABanner, IndexList } from '../components/shared';
 import SchemaMarkup, { organizationSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import VennDiagram from '../components/page-specific/about/VennDiagram';
 import { pageMetadata } from '../config/siteMetadata';
@@ -41,17 +41,17 @@ const AboutPage = () => {
 
       {/* Mission Statement */}
       <section className="py-20 md:py-28 bg-cream">
-        <Container size="narrow">
+        <Container>
           <motion.div
             variants={variants.fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             transition={transitions.default}
-            className="text-center"
+            className="grid lg:grid-cols-12"
           >
-            <span aria-hidden="true" className="block w-12 h-1 bg-accent rounded-full mx-auto mb-8" />
-            <p className="font-display text-3xl md:text-4xl lg:text-5xl text-forest-deep leading-tight text-balance">
+            <span aria-hidden="true" className="block w-2 h-2 bg-accent mb-8 lg:col-span-12" />
+            <p className="lg:col-span-10 font-display text-3xl md:text-5xl lg:text-6xl text-forest-deep leading-[1.1] text-balance">
               Practical help, from sustainability reporting to accounting and tax, that turns technical detail
               into sound business decisions.
             </p>
@@ -65,35 +65,13 @@ const AboutPage = () => {
           <SectionHeading
             title={teamExperience.headline}
             subtitle={teamExperience.description}
+            layout="split"
             className="mb-16"
           />
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Text Content */}
-            <motion.div
-              variants={variants.fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={transitions.default}
-              className="space-y-8"
-            >
-              {teamExperience.pillars.map((pillar, index) => (
-                <Card
-                  key={pillar.id}
-                  variant="default"
-                  padding="default"
-                  className="border-l-4 border-forest"
-                >
-                  <h3 className="font-sans font-bold text-xl text-forest-deep mb-2">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-charcoal-light leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </Card>
-              ))}
-            </motion.div>
+            <IndexList items={teamExperience.pillars} className="border-b border-forest-deep/15" />
 
             {/* Venn Diagram */}
             <VennDiagram />
@@ -104,14 +82,16 @@ const AboutPage = () => {
       {/* Team Section */}
       <section className="py-20 md:py-28 bg-cream">
         <Container>
-          <SectionHeading
-            title="What We Bring"
-            subtitle="The skills in our team, and what each one brings to your work."
-            className="mb-16"
-          />
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
+            <SectionHeading
+              title="What We Bring"
+              subtitle="The skills in our team, and what each one brings to your work."
+              align="left"
+            />
+          </div>
 
-          <div className="flex flex-wrap justify-center gap-8">
-            {[
+          <IndexList className="lg:col-span-7 border-b border-forest-deep/15" items={[
               {
                 title: 'Chartered Accountants',
                 description: 'Financial reporting and investor communication, for sustainability work and for the accounts of growing businesses.',
@@ -140,30 +120,7 @@ const AboutPage = () => {
                 title: 'Compliance Experts',
                 description: 'Regulatory requirements and reporting standards, and how they apply to you.',
               },
-            ].map((member, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: index * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]"
-              >
-                <Card
-                  variant="default"
-                  padding="default"
-                  className="h-full"
-                >
-                  <div className="w-10 h-1 bg-accent mb-4 rounded-full" />
-                  <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
-                    {member.title}
-                  </h3>
-                  <p className="text-charcoal-light text-sm leading-relaxed">
-                    {member.description}
-                  </p>
-                </Card>
-              </motion.div>
-            ))}
+            ]} />
           </div>
         </Container>
       </section>
@@ -173,7 +130,6 @@ const AboutPage = () => {
         title="Work with us"
         subtitle="Tell us what you're working on, in sustainability, accounting or tax, and we'll take it from there."
         ctaText="Get in Touch"
-        variant="forest"
       />
     </PageWrapper>
   );

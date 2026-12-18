@@ -868,11 +868,14 @@ export const getArticleBySlug = (slug) => {
 };
 
 export const getRebalanceArticlesList = () => {
-  return articles.map(article => ({
-    title: article.title,
-    // Dynamically build the URL from the slug
-    url: `/insights/${article.slug}`,
-    blurb: article.blurb,
-    category: article.category
-  }));
+  return [...articles]
+    .sort((a, b) => new Date(b.datePublished) - new Date(a.datePublished))
+    .map(article => ({
+      title: article.title,
+      // Dynamically build the URL from the slug
+      url: `/insights/${article.slug}/`,
+      blurb: article.blurb,
+      category: article.category,
+      datePublished: article.datePublished,
+    }));
 };

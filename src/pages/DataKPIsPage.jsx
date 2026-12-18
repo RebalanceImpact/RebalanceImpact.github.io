@@ -1,10 +1,7 @@
-import {
-  Database, Target, LineChart, Users, Workflow, ArrowRight,
-  Zap, Truck, Landmark, ScanText, Receipt, PackageCheck, BellRing,
-} from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card } from '../components/ui';
-import { HeroSection, CTABanner } from '../components/shared';
+import { Container, SectionHeading } from '../components/ui';
+import { HeroSection, CTABanner, StepsTimeline, FeatureExplorer, IndexList } from '../components/shared';
 import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import DemoDashboard from '../components/page-specific/data-kpis/DemoDashboard';
 import SectionNav from '../components/page-specific/data-kpis/SectionNav';
@@ -71,9 +68,6 @@ const dashboardSchema = {
 const DataKPIsPage = () => {
   const section = useSection();
   const initialView = section?.id === 'taxAccounting' ? 'business' : 'sustainability';
-  const processIcons = [Database, Target, LineChart, Users];
-  const serviceIcons = [LineChart, Workflow];
-  const taskIcons = [Zap, Truck, Landmark, ScanText, Receipt, PackageCheck, BellRing];
 
   return (
     <PageWrapper>
@@ -99,45 +93,45 @@ const DataKPIsPage = () => {
       <div className="min-w-0">
       {/* Intro Section */}
       <section className="py-20 md:py-28 bg-cream">
-        <Container size="narrow">
-          <motion.div
-            variants={variants.fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={transitions.default}
-            className="text-center"
-          >
-            <p className="text-lg md:text-xl text-charcoal leading-relaxed">
+        <Container>
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+            <motion.p
+              variants={variants.fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={transitions.default}
+              className="lg:col-span-7 font-display text-3xl md:text-4xl text-forest-deep leading-snug text-balance"
+            >
               We bring your financial and non-financial data together in one place, monitor it through
               interactive dashboards, and automate the routine work around it.
-            </p>
-          </motion.div>
+            </motion.p>
 
-          <div className="mt-12 grid sm:grid-cols-2 gap-6">
-            {dataServices.map((service, index) => {
-              const Icon = serviceIcons[index];
-              return (
-                <motion.a
+            <ul className="lg:col-span-5 border-t border-forest-deep/15">
+              {dataServices.map((service, index) => (
+                <motion.li
                   key={service.id}
-                  href={service.href}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.4 }}
-                  className="group block rounded-xl bg-white p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  transition={{ delay: index * 0.1, duration: 0.5 }}
+                  className="border-b border-forest-deep/15"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-forest" />
-                  </div>
-                  <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">{service.title}</h3>
-                  <p className="text-charcoal-light text-sm leading-relaxed mb-4">{service.description}</p>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent group-hover:text-accent-hover">
-                    Explore <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </motion.a>
-              );
-            })}
+                  <a href={service.href} className="group flex items-start justify-between gap-6 py-6">
+                    <span>
+                      <span className="block font-sans font-bold text-lg text-forest-deep group-hover:text-accent transition-colors">
+                        {service.title}
+                      </span>
+                      <span className="block mt-1 text-charcoal-light leading-relaxed">{service.description}</span>
+                    </span>
+                    <ArrowDownRight
+                      aria-hidden="true"
+                      className="w-6 h-6 mt-0.5 flex-shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    />
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
@@ -148,7 +142,8 @@ const DataKPIsPage = () => {
           <SectionHeading
             title="Try the Dashboard"
             subtitle="Click a chart, a month or a category to see how the demo responds."
-            className="mb-10"
+            layout="split"
+            className="mb-12"
           />
           <DemoDashboard initialView={initialView} />
           <p className="mt-8 max-w-3xl mx-auto text-center text-charcoal-light leading-relaxed">
@@ -164,37 +159,10 @@ const DataKPIsPage = () => {
           <SectionHeading
             title="How We Handle Your Data"
             subtitle="How data moves from your systems into reports you can trust."
-            className="mb-16"
+            layout="split"
+            className="mb-16 md:mb-20"
           />
-
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            {dataProcess.map((step, index) => {
-              const Icon = processIcons[index];
-              return (
-                <motion.div
-                  key={step.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ delay: index * 0.15, duration: 0.5 }}
-                >
-                  <Card variant="default" padding="large" className="h-full">
-                    <div className="flex items-start gap-5">
-                      <div className="w-14 h-14 rounded-xl bg-forest/10 flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-7 h-7 text-forest" />
-                      </div>
-                      <div>
-                        <h3 className="font-sans font-bold text-xl text-forest-deep mb-3">
-                          {step.title}
-                        </h3>
-                        <p className="text-charcoal-light leading-relaxed">{step.description}</p>
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
+          <StepsTimeline steps={dataProcess} />
         </Container>
       </section>
 
@@ -204,66 +172,23 @@ const DataKPIsPage = () => {
           <SectionHeading
             title="Less Time on Routine Work"
             subtitle="Data capture, reconciliations and reporting can take days every month. We automate these repetitive tasks so your team can focus on what matters."
-            className="mb-16"
+            layout="split"
+            className="mb-14 md:mb-16"
           />
-
-          {/* Flex rather than grid so a part-filled last row sits centred */}
-          <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
-            {automationTasks.map((task, index) => {
-              const Icon = taskIcons[index];
-              return (
-                <motion.div
-                  key={task.id}
-                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ delay: (index % 3) * 0.1, duration: 0.5 }}
-                >
-                  <Card variant="default" padding="default" className="h-full">
-                    <div className="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-forest" />
-                    </div>
-                    <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
-                      {task.title}
-                    </h3>
-                    <p className="text-charcoal-light text-sm leading-relaxed">
-                      {task.description}
-                    </p>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
+          <FeatureExplorer id="automation-tasks" items={automationTasks} />
         </Container>
       </section>
 
       {/* Features Section */}
       <section id="capabilities" className="scroll-mt-32 xl:scroll-mt-20 py-20 md:py-28 bg-cream">
         <Container>
-          <SectionHeading
-            title="What Our Platform Offers"
-            className="mb-16"
-          />
-          <div className="grid md:grid-cols-3 gap-8">
-            {capabilities.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.4 }}
-              >
-                <Card variant="default" padding="default" className="h-full">
-                  <h4 className="font-sans font-bold text-lg text-forest-deep mb-2">
-                    {feature.title}
-                  </h4>
-                  <p className="text-charcoal-light text-sm leading-relaxed">
-                    {feature.description}
-                  </p>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+            <SectionHeading
+              title="What Our Platform Offers"
+              align="left"
+              className="lg:col-span-4"
+            />
+            <IndexList items={capabilities} columns={2} className="lg:col-span-8" />
           </div>
         </Container>
       </section>

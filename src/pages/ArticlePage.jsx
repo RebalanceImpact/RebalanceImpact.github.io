@@ -5,6 +5,7 @@ import { Container } from '../components/ui';
 import SchemaMarkup from '../components/SchemaMarkup';
 import { getArticleBySlug } from '../data/articleContent';
 import MarkdownLink from '../components/MarkdownLink';
+import { HeroRing } from '../components/shared/HeroSection';
 import { motion } from 'framer-motion';
 
 const ArticlePage = () => {
@@ -41,9 +42,11 @@ const ArticlePage = () => {
       />
       <SchemaMarkup schemas={[articleSchema]} />
 
-      <header className="bg-forest-deep text-white pt-[calc(var(--header-h)+3rem)] pb-20 px-6">
-        <Container size="narrow">
-          <p className="text-accent font-semibold tracking-wider uppercase text-sm mb-4">
+      <header className="relative overflow-hidden bg-forest-deep noise-overlay text-white pt-[calc(var(--header-h)+3rem)] pb-20 px-6">
+        <HeroRing className="text-white/10 w-[36rem] h-[36rem] -right-48 -top-24" />
+        <Container size="narrow" className="relative">
+          <p className="flex items-center gap-2.5 text-accent-soft font-semibold text-sm mb-4">
+            <span aria-hidden="true" className="w-2 h-2 bg-accent-soft" />
             {article.category}
           </p>
           <h1 className="font-display text-4xl md:text-5xl leading-tight mb-6">
@@ -52,7 +55,7 @@ const ArticlePage = () => {
           <div className="flex items-center text-sm text-sand-light gap-4">
             <span>By {article.author}</span>
             <span>•</span>
-            <span>{new Date(article.datePublished).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
+            <span>{new Date(article.datePublished).toLocaleDateString('en-GB', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
           </div>
         </Container>
       </header>

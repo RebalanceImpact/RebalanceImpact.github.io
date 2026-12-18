@@ -6,5 +6,5 @@ export const socialLinks = [
 
 export const contactInfo = {
   email: 'info@rebalanceimpact.com',
-  location: 'South Africa',
+  location: 'Cape Town and Johannesburg',
 };

@@ -1,41 +1,46 @@
 import { motion } from 'framer-motion';
-import { Container, SectionHeading } from '../../ui';
+import { ArrowRight } from 'lucide-react';
+import { Container, SectionHeading, Button } from '../../ui';
+import { IndexList } from '../../shared';
+import { HeroRing } from '../../shared/HeroSection';
+import { sections } from '../../../config/sections';
 
 /**
  * "A partner to build with": strategy and decision-making, for businesses and freelancers alike.
- * The heading on the left, the four points as a list on the right.
+ * The heading and the quote button on the left, the four points as an index on the right.
  * content: partnerApproach in src/data/taxAccounting.js.
  */
 const PartnerSection = ({ content }) => (
-  <section id="a-partner-to-build-with" className="relative overflow-hidden py-20 md:py-28 bg-forest-deep">
-    {/* An arc, as on the RebalanceReporting banner */}
-    <div aria-hidden="true" className="absolute -right-40 -top-48 w-[34rem] h-[34rem] rounded-full border border-white/10" />
+  <section id="a-partner-to-build-with" className="relative overflow-hidden py-24 md:py-32 bg-forest-deep noise-overlay">
+    <HeroRing className="text-white/10 w-[40rem] h-[40rem] -right-64 -top-64" />
 
     <Container className="relative">
-      <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-        <SectionHeading
-          title={content.title}
-          subtitle={content.intro}
-          align="left"
-          theme="dark"
-          className="lg:col-span-5"
-        />
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <SectionHeading
+            title={content.title}
+            subtitle={content.intro}
+            align="left"
+            theme="dark"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-10"
+          >
+            <Button href={sections.taxAccounting.contactHref} variant="primary" size="large" icon={ArrowRight}>
+              Get a Quote
+            </Button>
+          </motion.div>
+        </div>
 
-        <ul className="lg:col-span-7 border-y border-white/15 divide-y divide-white/15">
-          {content.points.map((point, index) => (
-            <motion.li
-              key={point.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.4, delay: index * 0.06 }}
-              className="py-6 grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-8"
-            >
-              <h3 className="font-sans font-semibold text-lg text-white">{point.title}</h3>
-              <p className="text-sand-light/80 leading-relaxed">{point.description}</p>
-            </motion.li>
-          ))}
-        </ul>
+        <IndexList
+          items={content.points}
+          theme="dark"
+          className="lg:col-span-7 border-b border-white/15"
+        />
       </div>
     </Container>
   </section>

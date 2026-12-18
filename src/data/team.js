@@ -17,7 +17,7 @@ export const teamExperience = {
     {
       id: 3,
       title: "Environmental Science",
-      description: "Experience with global energy systems, scenario development, global climate models, and corporate climate action analysis. Demonstrated expertise in tracking, processing, and analyzing climate commitments from over 10,000 companies worldwide, providing valuable insights into diverse climate strategies and pathways.",
+      description: "Experience with global energy systems, scenario development, global climate models, and corporate climate action analysis. Demonstrated expertise in tracking, processing, and analysing climate commitments from over 10,000 companies worldwide, providing valuable insights into diverse climate strategies and pathways.",
       color: "sage",
     },
   ],

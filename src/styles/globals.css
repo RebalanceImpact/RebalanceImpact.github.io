@@ -2,18 +2,42 @@
 
 /* Tailwind v4 Theme Configuration */
 @theme {
-  /* Colors: green, terracotta and cream from the RebalanceReporting videos */
-  --color-forest-deep: #104628;
-  --color-forest: #16502E;
-  --color-forest-light: #2E6B47;
-  --color-sage: #8DB39B;
-  --color-sandstone: #E8CDB8;
-  --color-sand-light: #F6EFE6;
-  --color-cream: #FCF8F0;
-  --color-charcoal: #2C2C2C;
-  --color-charcoal-light: #5A5A5A;
-  --color-accent: #CC7248;
-  --color-accent-hover: #B35F38;
+  /* Colours drawn from traditional Japanese colours (values as listed on Wikipedia's
+     "Traditional colors of Japan"): pine greens and eggshell sand kept close to the
+     original palette, sumi ink for text, kaba (bulrush) persimmon-red as the accent,
+     and indigo for data. Muted, natural-dye tones; colour used sparingly on paper. */
+  --color-forest-deep: #1B3F2B;     /* deep pine, a shade of midori 緑 */
+  --color-forest: #2A603B;          /* midori 緑 */
+  --color-forest-light: #407A52;    /* rokushō 緑青, verdigris */
+  --color-sage: #819C8B;            /* seiji-iro 青磁色, celadon */
+  --color-byakuroku: #A5BA93;       /* byakuroku 白緑, pale green */
+  --color-sandstone: #E2BE9F;       /* torinoko-iro 鳥の子色, eggshell paper */
+  --color-sand-light: #F4EBDF;      /* a pale wash of torinoko */
+  --color-cream: #FBF7EF;           /* kinari 生成り, unbleached paper */
+  --color-charcoal: #27221F;        /* sumi-iro 墨色, ink */
+  --color-charcoal-light: #656255;  /* rikyū-nezumi 利休鼠 */
+  --color-accent: #B64925;          /* kaba-iro 蒲色 */
+  --color-accent-hover: #913225;    /* bengara-iro 紅柄色 */
+  --color-accent-soft: #EC8254;     /* araigaki 洗柿, for accents on dark green */
+  --color-indigo: #264348;          /* ai-iro 藍色 */
+  --color-asagi: #48929B;           /* asagi-iro 浅葱色 */
+  --color-ochre: #BE7F51;           /* ōdo-iro 黄土色 */
+
+  /* Crisp corners and soft, ink-tinted shadows: paper rather than plastic */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.625rem;
+  --shadow-sm: 0 1px 2px rgb(39 34 31 / 0.06);
+  --shadow-md: 0 1px 0 rgb(39 34 31 / 0.04), 0 6px 16px -10px rgb(39 34 31 / 0.22);
+  --shadow-lg: 0 1px 0 rgb(39 34 31 / 0.04), 0 16px 36px -22px rgb(39 34 31 / 0.32);
+  --shadow-xl: 0 1px 0 rgb(39 34 31 / 0.05), 0 24px 52px -28px rgb(39 34 31 / 0.40);
+  --shadow-2xl: 0 32px 68px -34px rgb(39 34 31 / 0.48);
+
+  /* Easing used across the site: a slow, even ink-stroke rather than a bounce */
+  --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Fonts */
   --font-display: 'DM Serif Display', serif;
@@ -49,7 +73,7 @@
     @apply text-accent font-bold underline decoration-accent underline-offset-4;
   }
   .prose a:hover {
-    @apply text-sandstone underline;
+    @apply text-accent-hover underline;
   }
   .prose blockquote {
     @apply border-l-forest border-l-4 bg-white p-6 rounded-r-lg my-6 italic;
@@ -139,6 +163,21 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* A faint paper grain over the whole page, like washi */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+  }
+
+  ::selection {
+    background-color: rgb(236 130 84 / 0.3);
+  }
+
   h1, h2 {
     font-family: var(--font-display);
   }
@@ -178,6 +217,14 @@
     background-clip: text;
     color: transparent;
   }
+}
+
+/* A small square travelling along a line, in the automation diagrams (FeatureExplorer) */
+@keyframes flow-run {
+  0% { left: 0; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: calc(100% - 7px); opacity: 0; }
 }
 
 /* Respect reduced motion preference */
@@ -259,7 +306,7 @@
 .prose p:not(:has(span, a, br)):has(> em:only-child > strong:only-child) {
   display: block !important;
   font-size: 1.1rem !important;
-  color: #B35F38 !important; 
+  color: var(--color-accent) !important;
   font-style: italic !important;
   font-weight: 900 !important; 
   line-height: 1.6 !important;
@@ -298,21 +345,21 @@
 
 /* Styling the Blockquote as a Case Study Card */
 blockquote {
-  background-color: #f1f0ef !important; /* Subtle, eco-friendly background */
+  background-color: var(--color-sand-light) !important;
   border: none !important;
-  border-top: 5px solid #2c5530 !important; /* Brand-aligned ESG green */
-  border-bottom: 5px solid #2c5530 !important; /* Adds visual weight and balance */
+  border-top: 3px solid var(--color-forest) !important;
+  border-bottom: 1px solid rgb(27 63 43 / 0.15) !important;
   padding: 1.5rem !important;
   margin: 0 0 1.5rem 0 !important; /* Adds bottom margin for mobile stacking */
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-radius: 2px;
+  box-shadow: none;
   font-style: normal !important;
-  color: #37474f !important;
+  color: var(--color-charcoal) !important;
 }
 
 blockquote h3 {
   margin-top: 0 !important;
-  color: #2E6B47 !important;
+  color: var(--color-forest) !important;
   font-size: 1.15rem !important;
   margin-bottom: 1rem !important;
 }
@@ -331,7 +378,7 @@ blockquote li {
 }
 
 blockquote li strong {
-  color: #B35F38;
+  color: var(--color-accent);
   display: block; 
   font-size: 0.8rem;
   text-transform: uppercase;

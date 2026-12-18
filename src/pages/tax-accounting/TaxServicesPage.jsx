@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUp, CheckCircle } from 'lucide-react';
+import { ArrowRight, ArrowUp } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../../components/layout';
-import { Container, SectionHeading, Card, Button } from '../../components/ui';
-import { CTABanner, Accordion } from '../../components/shared';
+import { Container, SectionHeading, Button, InkRule } from '../../components/ui';
+import { Accordion } from '../../components/shared';
 import {
   AccountingAndTax, PartnerSection, AudienceToggle, MoneyFlow, ProcessSteps, KeyDates, taxIcons, ICON,
 } from '../../components/page-specific/tax-accounting';
 import SchemaMarkup, { accountingServiceSchema, generateWebPageSchema, generateBreadcrumbSchema, generateFaqSchema } from '../../components/SchemaMarkup';
 import { pageMetadata } from '../../config/siteMetadata';
+import { sections } from '../../config/sections';
 import {
   SERVICES_PATH, AUDIENCE_PARAM, accountingAndTax, partnerApproach, audiences, defaultAudience,
   businessServices, businessProcess, businessFaqs,
@@ -46,8 +47,11 @@ const fadeUp = (index = 0) => ({
 
 // Under each panel's questions: switch to the other panel
 const SwitchPrompt = ({ text, action, onClick }) => (
-  <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-    <p className="text-charcoal-light">{text}</p>
+  <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+    <Button href={sections.taxAccounting.contactHref} variant="primary" icon={ArrowRight}>
+      Get a Quote
+    </Button>
+    <span className="text-charcoal-light">{text}</span>
     <Button variant="outline" onClick={onClick}>
       <ArrowUp className="w-4 h-4" aria-hidden="true" />
       {action}
@@ -76,21 +80,31 @@ const FaqSection = ({ id, title, items, className, children }) => (
 const ServiceBox = ({ service, index }) => {
   const Icon = taxIcons[service.icon];
   return (
-    <motion.div {...fadeUp(index % 2)}>
-      <Card variant="default" padding="large" className="h-full">
-        <Icon className={`${ICON} mb-6`} strokeWidth={1.5} aria-hidden="true" />
-        <h3 className="font-display text-2xl md:text-3xl text-forest-deep mb-3">{service.title}</h3>
-        <p className="text-charcoal-light leading-relaxed mb-6">{service.description}</p>
-        <ul className="space-y-3">
-          {service.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-3">
-              <CheckCircle className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" aria-hidden="true" />
-              <span className="text-charcoal">{feature}</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
-    </motion.div>
+    <motion.article {...fadeUp()} className="group">
+      <InkRule mark={false} />
+      <div className="grid lg:grid-cols-12 gap-x-12 gap-y-6 pt-10 pb-14">
+        <div className="lg:col-span-5 flex gap-6">
+          <span className="font-display text-5xl md:text-6xl leading-none text-byakuroku transition-colors duration-500 group-hover:text-accent">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div>
+            <Icon className={`${ICON} mb-4`} strokeWidth={1.5} aria-hidden="true" />
+            <h3 className="font-display font-normal text-3xl text-forest-deep leading-tight text-balance">{service.title}</h3>
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <p className="text-lg text-charcoal-light leading-relaxed">{service.description}</p>
+          <ul className="mt-6 grid sm:grid-cols-2 gap-x-8 border-t border-forest-deep/10">
+            {service.features.map((feature) => (
+              <li key={feature} className="flex items-baseline gap-4 py-3 border-b border-forest-deep/10 text-charcoal">
+                <span aria-hidden="true" className="w-3 h-px bg-accent flex-shrink-0 translate-y-[-0.3em]" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </motion.article>
   );
 };
 
@@ -101,9 +115,10 @@ const BusinessPanel = ({ onSwitch }) => (
         <SectionHeading
           title="What we do for businesses"
           subtitle="Your books, tax, payroll and company records, kept up to date by one team that also helps you plan."
-          className="mb-14"
+          layout="split"
+          className="mb-14 md:mb-20"
         />
-        <div className="grid md:grid-cols-2 gap-8">
+        <div>
           {businessServices.map((service, index) => (
             <ServiceBox key={service.title} service={service} index={index} />
           ))}
@@ -116,7 +131,8 @@ const BusinessPanel = ({ onSwitch }) => (
         <SectionHeading
           title="How we work with you"
           subtitle="A steady rhythm through the year, so your books are always current and your decisions well informed."
-          className="mb-14"
+          layout="split"
+          className="mb-16 md:mb-20"
         />
         <ProcessSteps steps={businessProcess} />
       </Container>
@@ -142,7 +158,7 @@ const IndividualsPanel = ({ onSwitch }) => (
             <ol className="space-y-6">
               {ownYourMoney.points.map((point, index) => (
                 <motion.li key={point.title} {...fadeUp(index * 0.5)} className="flex gap-4">
-                  <span className="w-10 h-10 rounded-full bg-sandstone/50 text-forest-deep font-bold flex items-center justify-center flex-shrink-0">
+                  <span className="w-9 h-9 border border-accent text-accent font-semibold text-sm flex items-center justify-center flex-shrink-0">
                     {index + 1}
                   </span>
                   <div>
@@ -164,18 +180,18 @@ const IndividualsPanel = ({ onSwitch }) => (
         <SectionHeading
           title="Who we work with"
           subtitle="People whose tax goes beyond a single salary."
-          className="mb-14"
+          layout="split"
+          className="mb-16 md:mb-20"
         />
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-12 md:gap-10 lg:gap-16">
           {whoItsFor.map((item, index) => {
             const Icon = taxIcons[item.icon];
             return (
-              <motion.div key={item.title} {...fadeUp(index)}>
-                <Card variant="default" padding="large" className="h-full">
-                  <Icon className={`${ICON} mb-5`} strokeWidth={1.5} aria-hidden="true" />
-                  <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">{item.title}</h3>
-                  <p className="text-charcoal-light">{item.description}</p>
-                </Card>
+              <motion.div key={item.title} {...fadeUp(index)} className={['', 'md:mt-14', 'md:mt-28'][index % 3]}>
+                <Icon className={`${ICON} mb-6`} strokeWidth={1.25} aria-hidden="true" />
+                <InkRule mark={false} className="mb-6" />
+                <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">{item.title}</h3>
+                <p className="text-charcoal-light leading-relaxed">{item.description}</p>
               </motion.div>
             );
           })}
@@ -189,34 +205,29 @@ const IndividualsPanel = ({ onSwitch }) => (
         <SectionHeading
           title="What we do for freelancers and individuals"
           subtitle="Everything SARS needs from you, prepared and checked by licensed tax practitioners."
-          className="mb-14"
+          layout="split"
+          className="mb-14 md:mb-16"
         />
-        <div className="grid lg:grid-cols-3 gap-8">
-          <motion.div {...fadeUp()} className="lg:col-span-2">
-            <Card variant="default" padding="large" className="h-full">
-              <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
-                {individualServices.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" aria-hidden="true" />
-                    <span className="text-charcoal">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </motion.div>
-          <motion.div {...fadeUp(1)}>
-            <Card variant="filled" padding="large" className="h-full">
-              <h3 className="font-display text-2xl text-forest-deep">{whatToSend.title}</h3>
-              <p className="mt-2 text-charcoal-light">{whatToSend.intro}</p>
-              <ul className="mt-5 space-y-3">
-                {whatToSend.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span aria-hidden="true" className="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                    <span className="text-charcoal">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <motion.ul {...fadeUp()} className="lg:col-span-7 grid sm:grid-cols-2 gap-x-10 border-t border-forest-deep/10">
+            {individualServices.map((item) => (
+              <li key={item} className="flex items-baseline gap-4 py-4 border-b border-forest-deep/10 text-charcoal">
+                <span aria-hidden="true" className="w-3 h-px bg-accent flex-shrink-0 translate-y-[-0.3em]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </motion.ul>
+          <motion.div {...fadeUp(1)} className="lg:col-span-5 relative bg-sand-light rounded-md p-8 lg:p-10 border-t-2 border-accent">
+            <h3 className="font-display font-normal text-3xl text-forest-deep">{whatToSend.title}</h3>
+            <p className="mt-2 text-charcoal-light">{whatToSend.intro}</p>
+            <ul className="mt-6 space-y-3">
+              {whatToSend.items.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2 w-1.5 h-1.5 bg-accent flex-shrink-0" />
+                  <span className="text-charcoal">{item}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       </Container>
@@ -225,7 +236,7 @@ const IndividualsPanel = ({ onSwitch }) => (
     {/* How it works */}
     <section id="how-it-works" className="py-20 md:py-28 bg-sand-light">
       <Container>
-        <SectionHeading title="How it works" subtitle="Four steps, done mostly online." className="mb-14" />
+        <SectionHeading title="How it works" subtitle="Four steps, done mostly online." layout="split" className="mb-16 md:mb-20" />
         <ProcessSteps steps={individualProcess} />
       </Container>
     </section>
@@ -303,11 +314,6 @@ const TaxServicesPage = () => {
         <IndividualsPanel onSwitch={() => selectAudience('business', { scroll: true })} />
       </div>
 
-      <CTABanner
-        title="Tell us what you need"
-        subtitle="A few lines about your business or your tax is enough. We'll come back to you with how we can help."
-        ctaText="Get a Quote"
-      />
     </PageWrapper>
   );
 };

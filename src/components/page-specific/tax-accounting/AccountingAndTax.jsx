@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { Container } from '../../ui';
 
 /**
@@ -19,8 +19,37 @@ const ColumnHead = ({ side, kind }) => (
   </div>
 );
 
+// The link from an accounting habit to its tax result: a line that draws itself across
+const Connector = () => (
+  <span aria-hidden="true" className="flex items-center justify-center text-accent">
+    <svg viewBox="0 0 48 12" className="hidden md:block w-12 h-3 overflow-visible">
+      <motion.path
+        d="M3 6 H44"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, amount: 1 }}
+        transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
+      />
+      <motion.path
+        d="M39 1.5 L44.5 6 L39 10.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 1 }}
+        transition={{ duration: 0.3, delay: 0.8 }}
+      />
+    </svg>
+    <ArrowDown className="md:hidden w-5 h-5" />
+  </span>
+);
+
 const Item = ({ item, kind, name }) => (
-  <div className={`h-full rounded-xl bg-white border border-forest/10 border-l-4 ${SIDES[kind].edge} p-5 md:p-6`}>
+  <div className={`h-full rounded-md bg-white border border-forest-deep/10 border-l-2 ${SIDES[kind].edge} p-5 md:p-6 transition-shadow duration-300 hover:shadow-lg`}>
     {/* On phones the column heads are far away, so each box says which side it is on */}
     <span className="md:hidden block mb-1 text-xs font-semibold uppercase tracking-wider text-charcoal-light">{name}</span>
     <h3 className="font-sans font-semibold text-forest-deep">{item.title}</h3>
@@ -70,10 +99,7 @@ const AccountingAndTax = ({ content }) => (
             className="grid md:grid-cols-[1fr_3rem_1fr] gap-2 md:gap-4"
           >
             <Item item={row.accounting} kind="accounting" name={content.accounting.name} />
-            <span aria-hidden="true" className="flex items-center justify-center text-accent">
-              <ArrowRight className="hidden md:block w-5 h-5" />
-              <ArrowDown className="md:hidden w-5 h-5" />
-            </span>
+            <Connector />
             <Item item={row.tax} kind="tax" name={content.tax.name} />
           </motion.li>
         ))}

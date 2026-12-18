@@ -54,7 +54,7 @@ const VideoPlayer = forwardRef(({
   };
 
   return (
-    <div className={`relative aspect-video rounded-xl overflow-hidden bg-forest-deep shadow-lg ${className}`}>
+    <div className={`relative aspect-video rounded-md overflow-hidden bg-forest-deep shadow-lg ${className}`}>
       {isPlaying ? (
         <>
           <video
