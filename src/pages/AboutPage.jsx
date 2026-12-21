@@ -4,36 +4,52 @@ import { HeroSection, CTABanner, IndexList } from '../components/shared';
 import SchemaMarkup, { organizationSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import VennDiagram from '../components/page-specific/about/VennDiagram';
 import { pageMetadata } from '../config/siteMetadata';
-import { teamExperience } from '../data/team';
+import { useSection } from '../hooks/useSection';
+import { aboutContent } from '../data/team';
 
-// About page schemas
-const aboutBreadcrumb = generateBreadcrumbSchema([
-  { name: 'Home', url: 'https://www.rebalanceimpact.com' },
-  { name: 'About Us', url: 'https://www.rebalanceimpact.com/about-us/' }
-]);
+const SITE = 'https://www.rebalanceimpact.com';
 
-const aboutPageSchema = generateWebPageSchema({
-  name: 'About Rebalance Impact | Sustainability Consulting Experts',
-  description: 'Learn about Rebalance Impact - where financial expertise meets environmental science. Our team of Chartered Accountants, registered tax practitioners and Environmental Scientists delivers practical solutions in sustainability, accounting and tax.',
-  url: 'https://www.rebalanceimpact.com/about-us/',
-  breadcrumb: aboutBreadcrumb
-});
+// Each section has its own About Us, written for the work done there, at its own address.
+const pages = {
+  sustainability: {
+    path: '/about-us/',
+    meta: pageMetadata.about,
+    trail: [],
+    schemaName: 'About Rebalance Impact | Sustainability',
+  },
+  taxAccounting: {
+    path: '/tax-accounting/about-us/',
+    meta: pageMetadata.taxAbout,
+    trail: [{ name: 'Tax & Accounting', url: `${SITE}/tax-accounting/` }],
+    schemaName: 'About Rebalance Impact | Tax & Accounting',
+  },
+};
 
 const AboutPage = () => {
+  const sectionId = useSection()?.id === 'taxAccounting' ? 'taxAccounting' : 'sustainability';
+  const page = pages[sectionId];
+  const content = aboutContent[sectionId];
+  const pageSchema = generateWebPageSchema({
+    name: page.schemaName,
+    description: page.meta.description,
+    url: `${SITE}${page.path}`,
+    breadcrumb: generateBreadcrumbSchema([
+      { name: 'Home', url: SITE },
+      ...page.trail,
+      { name: 'About Us', url: `${SITE}${page.path}` },
+    ]),
+  });
+
   return (
     <PageWrapper>
-      <SEOHead
-        title={pageMetadata.about.title}
-        description={pageMetadata.about.description}
-        canonicalPath="/about-us/"
-      />
-      <SchemaMarkup schemas={[organizationSchema, aboutPageSchema]} />
+      <SEOHead title={page.meta.title} description={page.meta.description} canonicalPath={page.path} />
+      <SchemaMarkup schemas={[organizationSchema, pageSchema]} />
 
       {/* Hero Section */}
       <HeroSection
         variant="inner"
         title="About Rebalance Impact"
-        subtitle="Where financial expertise meets environmental science."
+        subtitle={content.subtitle}
         breadcrumb={[{ label: 'About Us' }]}
       />
 
@@ -41,8 +57,7 @@ const AboutPage = () => {
       <section className="py-20 md:py-28 bg-cream">
         <Container>
           <AccentStatement size="large" className="max-w-4xl">
-            Practical help, from sustainability reporting to accounting and tax, that turns technical detail
-            into sound business decisions.
+            {content.mission}
           </AccentStatement>
         </Container>
       </section>
@@ -50,19 +65,14 @@ const AboutPage = () => {
       {/* Our Experience Section */}
       <section className="py-20 md:py-28 bg-sand-light">
         <Container>
-          <SectionHeading
-            title={teamExperience.headline}
-            subtitle={teamExperience.description}
-            layout="split"
-            className="mb-16"
-          />
+          <SectionHeading title="Our Experience" layout="split" className="mb-16" />
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Text Content */}
-            <IndexList items={teamExperience.pillars} className="border-b border-forest-deep/15" />
+            <IndexList items={content.pillars} className="border-b border-forest-deep/15" />
 
             {/* Venn Diagram */}
-            <VennDiagram />
+            <VennDiagram data={content.venn} />
           </div>
         </Container>
       </section>
@@ -79,36 +89,7 @@ const AboutPage = () => {
             />
           </div>
 
-          <IndexList className="lg:col-span-7 border-b border-forest-deep/15" items={[
-              {
-                title: 'Chartered Accountants',
-                description: 'Financial reporting and investor communication, for sustainability work and for the accounts of growing businesses.',
-              },
-              {
-                title: 'Registered Tax Practitioners',
-                description: 'Preparing business and personal tax returns, and representing clients with SARS on queries, audits and objections.',
-              },
-              {
-                title: 'Environmental Scientists',
-                description: 'Climate research and modelling, emissions accounting and sustainability impact analysis.',
-              },
-              {
-                title: 'Industry Specialists',
-                description: 'Sector knowledge across mining, financial services, manufacturing, retail and technology.',
-              },
-              {
-                title: 'Data Analysts',
-                description: 'Complex data analysed and presented clearly, so you can act on it.',
-              },
-              {
-                title: 'Strategy Consultants',
-                description: 'Sustainability plans that support your business strategy rather than sit beside it.',
-              },
-              {
-                title: 'Compliance Experts',
-                description: 'Regulatory requirements and reporting standards, and how they apply to you.',
-              },
-            ]} />
+          <IndexList className="lg:col-span-7 border-b border-forest-deep/15" items={content.team} />
           </div>
         </Container>
       </section>
@@ -116,7 +97,7 @@ const AboutPage = () => {
       {/* CTA Banner */}
       <CTABanner
         title="Work with us"
-        subtitle="Tell us what you're working on, in sustainability, accounting or tax, and we'll take it from there."
+        subtitle={content.ctaSubtitle}
         ctaText="Get in Touch"
       />
     </PageWrapper>

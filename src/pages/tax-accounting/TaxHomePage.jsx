@@ -57,7 +57,7 @@ const TaxHomePage = () => {
         secondaryCtaHref={SERVICES_PATH}
         media={
           <ScreenshotFrame
-            image={{ width: 1200, height: 842, ...image }}
+            image={{ width: 1200, height: 865, ...image }}
             label="Business Insights"
             href={feature.ctaHref}
             linkLabel="Open the live Business Insights demo"

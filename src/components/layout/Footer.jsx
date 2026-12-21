@@ -58,8 +58,8 @@ const Footer = () => {
               <span className="text-xl font-display">Rebalance Impact</span>
             </Link>
             <p className="text-sand-light/80 text-sm leading-relaxed">
-              Our name sums up the work: helping people and businesses find a better balance,
-              from their sustainability to their finances, and make an impact they can measure.
+              Helping people and businesses find a better balance, from their sustainability to
+              their finances, and make an impact they can measure.
             </p>
           </motion.div>
 

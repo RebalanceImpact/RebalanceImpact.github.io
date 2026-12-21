@@ -132,12 +132,7 @@ const ESGServicesPage = () => {
       {/* Core Services Section */}
       <section className="py-24 md:py-32 bg-cream overflow-x-clip">
         <Container>
-          <SectionHeading
-            title="What We Offer"
-            subtitle="Reporting and disclosure, data management and strategic advice."
-            layout="split"
-            className="mb-16 md:mb-24"
-          />
+          <SectionHeading title="What We Offer" layout="split" className="mb-16 md:mb-24" />
 
           <div className="space-y-24 md:space-y-32">
             {coreServices.map((service, index) => (

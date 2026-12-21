@@ -1,14 +1,12 @@
-import { ArrowDownRight } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
 import { Container, SectionHeading, AccentStatement } from '../components/ui';
-import { HeroSection, CTABanner, StepsTimeline, FeatureExplorer, IndexList } from '../components/shared';
+import { HeroSection, CTABanner, StepsTimeline, FeatureExplorer, IndexList, JumpLinks } from '../components/shared';
 import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import DemoDashboard from '../components/page-specific/data-kpis/DemoDashboard';
 import SectionNav from '../components/page-specific/data-kpis/SectionNav';
 import { pageMetadata } from '../config/siteMetadata';
 import { useSection } from '../hooks/useSection';
 import { dataProcess, dataServices, automationTasks, capabilities } from '../data/kpis';
-import { motion } from 'framer-motion';
 
 // Data KPIs page schemas
 const dataKPIsBreadcrumb = generateBreadcrumbSchema([
@@ -93,37 +91,15 @@ const DataKPIsPage = () => {
       {/* Intro Section */}
       <section className="py-20 md:py-28 bg-cream">
         <Container>
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-end">
-            <AccentStatement className="lg:col-span-7">
+          {/* The links line up with the statement's frame, top and bottom (the frame sits below a
+              margin that leaves room for its leaf, hence lg:mt-6) */}
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <AccentStatement className="lg:col-span-7 lg:flex lg:flex-col lg:justify-center">
               We bring your financial and non-financial data together in one place, monitor it through
               interactive dashboards, and automate the routine work around it.
             </AccentStatement>
 
-            <ul className="lg:col-span-5 border-t border-forest-deep/15">
-              {dataServices.map((service, index) => (
-                <motion.li
-                  key={service.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                  className="border-b border-forest-deep/15"
-                >
-                  <a href={service.href} className="group flex items-start justify-between gap-6 py-6">
-                    <span>
-                      <span className="block font-sans font-bold text-lg text-forest-deep group-hover:text-accent transition-colors">
-                        {service.title}
-                      </span>
-                      <span className="block mt-1 text-charcoal-light leading-relaxed">{service.description}</span>
-                    </span>
-                    <ArrowDownRight
-                      aria-hidden="true"
-                      className="w-6 h-6 mt-0.5 flex-shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                    />
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
+            <JumpLinks items={dataServices} fill label="On this page" className="lg:col-span-5 lg:mt-6" />
           </div>
         </Container>
       </section>

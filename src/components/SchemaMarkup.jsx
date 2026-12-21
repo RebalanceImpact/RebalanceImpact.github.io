@@ -145,7 +145,7 @@ export const accountingServiceSchema = {
   "name": "Rebalance Impact",
   "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
   "url": "https://www.rebalanceimpact.com/tax-accounting/",
-  "description": "Tax, structuring, valuations and finance support for growing businesses, led by a Chartered Accountant and registered tax practitioner: tax advice and SARS submissions, group structures and company valuations, bookkeeping, management accounts and fractional CFO support, with personal tax for freelancers and individuals in South Africa.",
+  "description": "Tax, structuring, valuations and finance support for growing businesses from Chartered Accountants and registered tax practitioners: tax advice and SARS submissions, group structures and company valuations, bookkeeping, management accounts and fractional CFO support, with personal tax for freelancers and individuals in South Africa.",
   "email": "info@rebalanceimpact.com",
   "address": [
     { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
@@ -155,7 +155,7 @@ export const accountingServiceSchema = {
     "@type": "Country",
     "name": "South Africa"
   },
-  // The twelve services, grouped by practice area as on the Services page
+  // The twelve services, grouped by practice area as on the page for businesses
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Accounting, tax and CFO services",

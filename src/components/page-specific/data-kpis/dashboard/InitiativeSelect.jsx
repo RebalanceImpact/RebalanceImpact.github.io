@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
-import { fmt } from '../../../../data/demoDashboard';
+import { TARGET_YEAR, fmt } from '../../../../data/demoDashboard';
+import { scopeChanges } from './series';
+
+const MINUS = '−';
 
 /**
  * Legend of the initiatives included in a chart. `relevant` limits it to the
@@ -22,8 +25,9 @@ export const InitiativeChips = ({ initiatives, selected, relevant }) => {
 };
 
 /**
- * Dropdown of planned initiatives with their annual effect. The selection is
- * shared, so every forecast and cost view updates together.
+ * Dropdown of planned initiatives with what each changes by 2030, scope by
+ * scope, at the selected location. The selection is shared, so every
+ * forecast and cost view updates together.
  */
 const InitiativeSelect = ({ initiatives, selected, onChange }) => {
   const [open, setOpen] = useState(false);
@@ -61,31 +65,43 @@ const InitiativeSelect = ({ initiatives, selected, onChange }) => {
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-20 mt-2 w-[290px] max-w-[calc(100vw-3rem)] rounded-md border border-forest-deep/15 bg-white p-2 shadow-lg sm:left-auto sm:right-0">
-          <ul>
-            {initiatives.map((i) => (
-              <li key={i.id}>
-                <label className="flex cursor-pointer items-start gap-3 rounded-sm p-2 hover:bg-sand-light">
-                  <input
-                    type="checkbox"
-                    checked={selected.includes(i.id)}
-                    onChange={() => toggle(i.id)}
-                    className="mt-0.5 h-4 w-4 flex-shrink-0 accent-forest"
-                  />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-charcoal">{i.name}</span>
-                    <span className="block text-xs text-charcoal-light">
-                      {i.where}
-                      {i.tCO2e > 0 && ` · −${fmt.count(i.tCO2e)} tCO₂e`}
-                      {i.saving > 0 && ` · ${fmt.rand(i.saving)} a year`}
+        <div className="absolute left-0 top-full z-20 mt-2 w-[320px] max-w-[calc(100vw-3rem)] rounded-md border border-forest-deep/15 bg-white p-2 shadow-lg sm:left-auto sm:right-0">
+          <ul className="max-h-[22rem] overflow-y-auto">
+            {initiatives.map((i) => {
+              const changes = scopeChanges(i);
+              return (
+                <li key={i.id}>
+                  <label className={`flex items-start gap-3 rounded-sm p-2 ${i.applies === false ? 'cursor-default opacity-50' : 'cursor-pointer hover:bg-sand-light'}`}>
+                    <input
+                      type="checkbox"
+                      checked={selected.includes(i.id)}
+                      onChange={() => toggle(i.id)}
+                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-forest"
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-charcoal">{i.name}</span>
+                      <span className="block text-xs text-charcoal-light">{i.where}</span>
+                      <span className="mt-0.5 flex flex-wrap gap-x-2 text-xs tabular-nums">
+                        {i.applies === false ? (
+                          <span className="text-charcoal-light">Not at this location</span>
+                        ) : changes.length ? (
+                          changes.map((c) => (
+                            <span key={c.scope} className={c.v < 0 ? 'font-semibold text-forest' : 'font-semibold text-accent'}>
+                              {c.text}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="text-charcoal-light">No emissions effect · water {MINUS}{fmt.kl(i.waterKl, true)} kL</span>
+                        )}
+                      </span>
                     </span>
-                  </span>
-                </label>
-              </li>
-            ))}
+                  </label>
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-1 flex items-center justify-between border-t border-forest-deep/10 px-2 pt-2 text-xs text-charcoal-light">
-            <span>Applies to all forecasts</span>
+            <span>A year by {TARGET_YEAR} · applies to every forecast</span>
             {selected.length > 0 && (
               <button type="button" onClick={() => onChange([])} className="font-semibold text-accent hover:text-accent-hover">
                 Clear

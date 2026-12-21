@@ -62,9 +62,11 @@ export const AnimatedNumber = ({ value, format }) => {
  * Steps a month selection through a year on a timer. `month` is 'all' or
  * 0-11; `onStep` receives the next month. Play starts from January (or from
  * the selected month), stops after December, and never starts by itself.
+ * `play(from, to)` plays just those months, e.g. an event's.
  */
 export const usePlayer = ({ month, onStep, steps = 12, interval = 1500 }) => {
   const [playing, setPlaying] = useState(false);
+  const [stopAt, setStopAt] = useState(steps - 1);
   const stepRef = useRef(onStep);
 
   useEffect(() => {
@@ -73,16 +75,18 @@ export const usePlayer = ({ month, onStep, steps = 12, interval = 1500 }) => {
 
   useEffect(() => {
     if (!playing) return undefined;
-    const atEnd = month !== 'all' && month >= steps - 1;
+    const atEnd = month !== 'all' && month >= stopAt;
     const id = setTimeout(() => {
       if (atEnd) setPlaying(false);
       else stepRef.current(month === 'all' ? 0 : month + 1);
     }, interval);
     return () => clearTimeout(id);
-  }, [playing, month, steps, interval]);
+  }, [playing, month, stopAt, interval]);
 
-  const play = () => {
-    if (month === 'all' || month >= steps - 1) stepRef.current(0);
+  const play = (from = null, to = steps - 1) => {
+    if (from !== null) stepRef.current(from);
+    else if (month === 'all' || month >= steps - 1) stepRef.current(0);
+    setStopAt(to);
     setPlaying(true);
   };
   const pause = () => setPlaying(false);

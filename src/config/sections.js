@@ -35,15 +35,16 @@ export const sections = {
     contactHref: '/tax-accounting/#contact-and-quote',
     navLinks: [
       { label: 'Services', href: '/tax-accounting/services/' },
+      { label: 'For Businesses', href: '/tax-accounting/businesses/' },
+      { label: 'For Freelancers', href: '/tax-accounting/freelancers/' },
       { label: 'Data Solutions', href: '/tax-accounting/data-solutions/' },
       { label: 'About Us', href: '/tax-accounting/about-us/' },
     ],
     footerLinks: [
-      // One Services page with a toggle (?for=individuals); #choose-your-path is the toggle
-      { label: 'Business Services', href: '/tax-accounting/services/?for=business#business-services' },
-      { label: 'Fractional CFO', href: '/tax-accounting/services/?for=business#fractional-cfo' },
-      { label: 'Freelancers & Individuals', href: '/tax-accounting/services/?for=individuals#choose-your-path' },
-      { label: 'Accounting & Tax Basics', href: '/tax-accounting/services/#accounting-and-tax' },
+      { label: 'Accounting & Tax Basics', href: '/tax-accounting/services/' },
+      { label: 'For Businesses', href: '/tax-accounting/businesses/' },
+      { label: 'Fractional CFO', href: '/tax-accounting/businesses/#fractional-cfo' },
+      { label: 'For Freelancers', href: '/tax-accounting/freelancers/' },
       { label: 'Data Solutions', href: '/tax-accounting/data-solutions/' },
     ],
     contactTopic: 'Tax & Accounting',
@@ -57,8 +58,9 @@ export const sectionOrder = ['sustainability', 'taxAccounting'];
 // Topics a visitor can pick in the contact form
 export const contactTopics = ['Sustainability', 'Tax & Accounting', 'Both'];
 
-// Pages shown in both sections: the same page at two addresses, [Sustainability, Tax & Accounting].
-// The Sustainability address is the original, so the twin points search engines to it.
+// Pages shown in both sections, [Sustainability, Tax & Accounting]: the section switch moves
+// between the two. Data Solutions is one page at two addresses (its canonical link is
+// /data-kpis/); each About Us is written for its own section.
 const twinPages = [
   ['/data-kpis/', '/tax-accounting/data-solutions/'],
   ['/about-us/', '/tax-accounting/about-us/'],
@@ -81,10 +83,4 @@ export const getSwitchHref = (pathname, targetId) => {
   const pair = twinPages.find((twin) => twin.includes(withSlash(pathname)));
   if (pair) return targetId === 'taxAccounting' ? pair[1] : pair[0];
   return sections[targetId].home;
-};
-
-/** The original address of a page, for its canonical link (twins point to the Sustainability one). */
-export const getCanonicalPath = (pathname) => {
-  const pair = twinPages.find((twin) => twin[1] === withSlash(pathname));
-  return pair ? pair[0] : withSlash(pathname);
 };

@@ -1,16 +1,18 @@
 // Tax & Accounting section content (South Africa: SARS and CIPC), for the pages in
 // src/pages/tax-accounting/. Framed on our information pack "Accounting, tax & CFO services" (2026):
 // three practice areas, twelve services, and the four phases of a fractional CFO engagement.
+// Name the credentials sparingly and in the plural ("Chartered Accountants", "registered tax
+// practitioners"), never as "a Chartered Accountant".
 // Figures that change yearly (thresholds, rates) are left out on purpose.
 // CHECK EACH YEAR: the months in individualKeyDates. SARS sets the exact filing-season dates every year.
 import { Building2, Briefcase } from 'lucide-react';
 
 const IMAGES = '/assets/images/tax-accounting';
 
-// The Services page: the essentials both audiences share, then a toggle between them.
-// /tax-accounting/services/?for=individuals opens on freelancers and individuals.
+// Services: the essentials both audiences share, with links on to a page for each audience.
 export const SERVICES_PATH = '/tax-accounting/services/';
-export const AUDIENCE_PARAM = 'for';
+export const BUSINESS_PATH = '/tax-accounting/businesses/';
+export const FREELANCERS_PATH = '/tax-accounting/freelancers/';
 
 // ---------------------------------------------------------------------------
 // Home (/tax-accounting/)
@@ -18,7 +20,7 @@ export const AUDIENCE_PARAM = 'for';
 export const taxHeroSlides = [
   {
     title: 'Accounting, Tax and CFO Services',
-    subtitle: 'Tax, structuring, valuations and finance support for growing businesses, led by a Chartered Accountant.',
+    subtitle: 'Tax, structuring, valuations and finance support for growing businesses, from the monthly books to board-level decisions.',
     ctaText: 'Get a Quote',
     ctaHref: '/tax-accounting/#contact-and-quote',
   },
@@ -26,13 +28,13 @@ export const taxHeroSlides = [
     title: 'A CFO Without the Full-Time Cost',
     subtitle: 'A part-time CFO who builds your finance function, reports to your board and leads funding and banking conversations.',
     ctaText: 'How It Works',
-    ctaHref: `${SERVICES_PATH}#fractional-cfo`,
+    ctaHref: `${BUSINESS_PATH}#fractional-cfo`,
   },
   {
     title: 'Personal Tax, Filed on Time',
     subtitle: 'For freelancers and individuals: provisional tax, your annual return and every SARS deadline, with everything you are entitled to claim.',
     ctaText: 'Freelancers & Individuals',
-    ctaHref: `${SERVICES_PATH}?${AUDIENCE_PARAM}=individuals#choose-your-path`,
+    ctaHref: FREELANCERS_PATH,
   },
 ];
 
@@ -67,7 +69,7 @@ export const taxValueProps = [
   {
     number: '02',
     title: 'Registered with SARS',
-    description: 'Returns, submissions and SARS correspondence handled by a registered tax practitioner.',
+    description: 'Returns, submissions and SARS correspondence handled by registered tax practitioners.',
   },
   {
     number: '03',
@@ -87,7 +89,7 @@ export const practiceAreas = [
   {
     id: 'tax-and-compliance',
     title: 'Tax & Compliance',
-    intro: 'Tax handled by a Chartered Accountant and registered tax practitioner, from the first question to the final submission.',
+    intro: 'Advice you can rely on and every return filed on time, from the first question to the final submission.',
     summary: 'Tax advice and planning, provisional tax and every SARS submission, from the first question to the final return.',
     services: [
       { title: 'Tax Advice & Opinions', description: 'Clear written answers on income tax, VAT, employees’ tax and dividends tax, with the reasoning behind your position.' },
@@ -128,12 +130,12 @@ export const taxServiceIndex = [
   ...practiceAreas.map((area) => ({
     title: area.title,
     description: area.summary,
-    href: `${SERVICES_PATH}#${area.id}`,
+    href: `${BUSINESS_PATH}#${area.id}`,
   })),
   {
     title: 'Freelancers & Individuals',
     description: 'Personal tax returns, provisional tax and SARS queries for people who work for themselves or earn more than a salary.',
-    href: `${SERVICES_PATH}?${AUDIENCE_PARAM}=individuals#choose-your-path`,
+    href: FREELANCERS_PATH,
   },
 ];
 
@@ -143,7 +145,7 @@ export const industries = {
 };
 
 // ---------------------------------------------------------------------------
-// Services (/tax-accounting/services/): shared sections first
+// Services (/tax-accounting/services/): what both audiences share
 
 // The page opens with what everyone needs: accounting and tax side by side. Each row pairs an
 // accounting habit with the tax result it makes possible (AccountingAndTax.jsx).
@@ -192,26 +194,48 @@ export const partnerApproach = {
   ],
 };
 
-// The toggle
-export const audiences = {
-  business: {
-    label: 'For Businesses',
+// The two audiences, each with a page of its own. `jump` is the short form for the links above
+// the accounting and tax columns; `links` go to the parts of each page.
+export const audiences = [
+  {
+    id: 'business',
+    label: 'For businesses',
     description: 'Growing companies: tax and compliance, structuring and valuations, monthly books and fractional CFO support.',
+    jump: 'Tax, structuring, monthly books and fractional CFO support for growing companies.',
+    href: BUSINESS_PATH,
     icon: Building2,
+    links: [
+      ...practiceAreas.map((area) => ({ label: area.title, href: `${BUSINESS_PATH}#${area.id}` })),
+      { label: 'How a fractional CFO engagement runs', href: `${BUSINESS_PATH}#fractional-cfo` },
+      { label: 'Questions from businesses', href: `${BUSINESS_PATH}#business-faqs` },
+    ],
   },
-  individuals: {
-    label: 'For Freelancers & Individuals',
+  {
+    id: 'individuals',
+    label: 'For freelancers & individuals',
     description: 'People who work for themselves, trade in their own name or earn more than a salary.',
+    jump: 'Your return, provisional tax and your own money, if you work for yourself or earn more than a salary.',
+    href: FREELANCERS_PATH,
     icon: Briefcase,
+    links: [
+      { label: 'Own your work, and the money it earns', href: `${FREELANCERS_PATH}#your-money` },
+      { label: 'What we do for you', href: `${FREELANCERS_PATH}#individual-services` },
+      { label: 'How it works', href: `${FREELANCERS_PATH}#how-it-works` },
+      { label: 'Your tax year at a glance', href: `${FREELANCERS_PATH}#key-dates` },
+      { label: 'Questions from freelancers and individuals', href: `${FREELANCERS_PATH}#individual-faqs` },
+    ],
   },
-};
-export const audienceOrder = ['business', 'individuals'];
-export const defaultAudience = 'business';
+];
 
 // ---------------------------------------------------------------------------
-// Services: for businesses (the practice areas are above, with the home page's)
+// For businesses (/tax-accounting/businesses/): the practice areas above, then the fractional CFO
 
-// How a fractional CFO engagement runs (/tax-accounting/services/#fractional-cfo)
+export const businessPage = {
+  title: 'Accounting, tax and CFO services for businesses',
+  intro: 'Twelve services in three practice areas, from the monthly books to board-level decisions.',
+};
+
+// How a fractional CFO engagement runs (/tax-accounting/businesses/#fractional-cfo)
 export const cfoEngagement = {
   title: 'How a fractional CFO engagement runs',
   subtitle: 'Four phases, from a first review to a finance function that runs every month.',
@@ -256,7 +280,17 @@ export const businessFaqs = [
 ];
 
 // ---------------------------------------------------------------------------
-// Services: for freelancers and individuals
+// For freelancers and individuals (/tax-accounting/freelancers/)
+
+export const freelancersPage = {
+  title: 'Tax for freelancers and individuals',
+  intro: 'For people who work for themselves, trade in their own name or earn more than a salary: your annual return, provisional tax and every SARS deadline, with everything you are entitled to claim.',
+  jumps: [
+    { title: 'Your money', description: 'Keep work and personal money apart, and put tax aside as you go.', href: '#your-money' },
+    { title: 'What we do', description: 'Returns, provisional tax and SARS queries, and what to send us.', href: '#individual-services' },
+    { title: 'Key dates', description: 'Every provisional payment and filing deadline in the tax year.', href: '#key-dates' },
+  ],
+};
 
 // Owning your money: keeping work income and personal money apart
 export const ownYourMoney = {

@@ -30,35 +30,52 @@ import {
   gridOutlook,
   climateOutlook,
   initiativeSummary,
+  lowestCostPlan,
+  fuelOutlook,
+  initiativesTouching,
   carbonExposure,
   eventsFor,
   fmt,
 } from '../../../../data/demoDashboard';
 import TrendChart from './TrendChart';
+import ColumnChart from './ColumnChart';
 import Donut from './Donut';
 import LocationBars from './LocationBars';
+import LocationSelect from './LocationSelect';
 import Gauge from './Gauge';
+import EventNote from './EventNote';
+import ReductionPlan from './ReductionPlan';
 import InitiativeSelect, { InitiativeChips } from './InitiativeSelect';
 import InsightStrip from './InsightStrip';
 import PlayBar from './PlayBar';
 import ScenarioControls from './ScenarioControls';
-import { Legend, Segmented, FilterChip, Report } from './ui';
+import { Legend, Segmented, FilterChip, Toggle, Report } from './ui';
 import { usePlayer } from './motion';
-import { SCOPES, SOURCES, INCIDENT_TYPES, COST_PARTS } from './series';
+import { SCOPES, SOURCES, INCIDENT_TYPES, COST_PARTS, FUELS, scopeChanges, inSentence } from './series';
 import { sustainabilityInsights, isApplied } from './insights';
 
 const ALL_INITIATIVES = INITIATIVES.map((i) => i.id);
 const RELEVANT = {
-  emissions: ['solar', 'fleet', 'suppliers'],
-  grid: ['solar'],
-  carbon: ['solar', 'fleet'],
+  emissions: INITIATIVES.filter((i) => i.scopes.length).map((i) => i.id),
+  grid: initiativesTouching('grid'),
+  carbon: initiativesTouching('exposure'),
+  fuel: initiativesTouching('fuel'),
 };
 // Charts whose events show on each tab's month timeline.
-const TAB_EVENTS = { ghg: ['ghg'], energy: ['energy', 'water'], safety: ['safety'], finance: [] };
+const TAB_EVENTS = { ghg: ['ghg', 'fuel'], energy: ['energy', 'water'], safety: ['safety'], finance: [] };
 const PRIOR = PALETTE.ochre;
+// Earlier years on a monthly chart: the year before, then the one before that.
+const PRIOR_COLORS = [PALETTE.ochre, PALETTE.grey];
+const MINUS = '−';
+const names = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
 
 const units = {
   tonnes: (v, short) => (short ? fmt.tonnes(v, true) : `${fmt.tonnes(v)} tCO₂e`),
+  litres: (v, short) => {
+    const kl = v / 1000;
+    if (short) return kl >= 10 ? fmt.count(kl) : kl.toFixed(1).replace(/\.0$/, '');
+    return `${kl >= 10 ? fmt.count(kl) : kl.toFixed(1)} kL`;
+  },
   mwh: (v, short) => (short ? fmt.mwh(v) : `${fmt.mwh(v)} MWh`),
   kl: (v, short) => (short ? fmt.kl(v, true) : `${fmt.kl(v)} kL`),
   count: (v) => fmt.count(v),
@@ -192,6 +209,11 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
   const [hazard, setHazard] = useState(null);
   const [period, setPeriod] = useState(TARGET_YEAR);
   const [scenario, setScenarioState] = useState(DEFAULT_SCENARIO);
+  const [openNote, setOpenNote] = useState(null); // the event note open under a chart: { panel, id }
+  const [priorYears, setPriorYears] = useState(false);
+  const [fuelUnit, setFuelUnit] = useState('litres');
+  const [fuelCompare, setFuelCompare] = useState('year');
+  const [planGoal, setPlanGoalState] = useState('upfront');
   const player = usePlayer({ month, onStep: setMonth });
 
   // Setters report to the guide unless `track` is false (an insight applied them).
@@ -230,8 +252,35 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
     if (!player.playing) onAction('play');
     player.toggle();
   };
+  const setPlanGoal = (goal) => {
+    setPlanGoalState(goal);
+    onAction('initiative');
+  };
+  // Event markers open a note under their chart; clicking the same one again closes it.
+  const openEvent = (panel) => (e) => {
+    setOpenNote((n) => (n && n.panel === panel && n.id === e.id ? null : { panel, id: e.id }));
+    onAction('month');
+  };
+  const eventNote = (panel, events) => {
+    const e = openNote && openNote.panel === panel ? events.find((x) => x.id === openNote.id) : null;
+    if (!e) return null;
+    return (
+      <EventNote
+        event={e}
+        playing={player.playing}
+        onClose={() => setOpenNote(null)}
+        onPlay={() => {
+          onAction('play');
+          player.play(e.index, e.end ?? MONTH_LABELS.length - 1);
+        }}
+        onShow={() => selectMonth(e.index)}
+      />
+    );
+  };
+  const activeEvent = (panel) => (openNote && openNote.panel === panel ? openNote.id : null);
+  const locationPicker = <LocationSelect value={location} onChange={setLocation} />;
 
-  const state = { year, month, location, initiatives, scenario, financeView, period, highlight, trendMode, hazard };
+  const state = { year, month, location, initiatives, scenario, financeView, period, highlight, trendMode, hazard, planGoal };
   const insights = sustainabilityInsights(tab, state).map((i) => ({ ...i, active: isApplied(i.action, state) }));
   const applyInsight = (action) => {
     const on = isApplied(action, state);
@@ -259,7 +308,7 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
   const against = month === 'all' ? String(year - 1) : `${MONTH_LABELS[month]} ${year - 1}`;
   const note = `${periodLabel} · ${placeLabel}`;
   const change = (now, before, better = 'lower') => (before ? { value: pctChange(now, before), better, against } : null);
-  const summary = initiativeSummary(year, scenario);
+  const summary = initiativeSummary(year, location, scenario);
 
   const series = (defs) => defs.map((d) => ({ id: d.name, name: d.name, color: d.color, values: monthly(yearRows, d.fn) }));
   const segments = (defs) => defs.map((d) => ({ name: d.name, color: d.color, value: sum(rows, d.fn) }));
@@ -293,9 +342,10 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
     if (i !== null && YEARS.includes(BASE_YEAR + i)) setYear(BASE_YEAR + i);
   };
 
-  // Month by month with the story's events marked, or actuals by year with a
-  // dotted forecast to the target year.
-  const trendPanel = ({ title, defs, format, outlook, relevant, chart }) => {
+  // Month by month with the story's events marked (and, for emissions, the
+  // previous years' totals on request), or actuals by year with a forecast to
+  // the target year: by scope for emissions, as lines for grid electricity.
+  const trendPanel = ({ title, defs, format, outlook, relevant, chart, priorToggle = false }) => {
     const modeToggle = outlook && (
       <Segmented
         label="Trend view"
@@ -310,39 +360,169 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
     );
 
     if (!outlook || trendMode === 'monthly') {
-      const lines = series(defs);
+      const events = eventsFor(chart, year, location);
+      const earlier = [year - 1, year - 2].filter((y) => y >= BASE_YEAR);
+      const withPrior = priorToggle && priorYears;
+      const focus = withPrior ? defs.find((d) => d.name === highlight) : null;
+      let lines;
+      let legendItems;
+      let caption;
+      if (!withPrior) {
+        lines = series(defs);
+        legendItems = lines;
+        caption = highlight
+          ? `The axis fits ${highlight} so its movement is easier to see. Click it again to show every series.`
+          : 'Red markers are notes on what happened: click one to read it. Click a month to see it across the dashboard.';
+      } else if (focus) {
+        // One scope, this year against the years before
+        const earlierLines = earlier.map((y, i) => ({
+          id: `${focus.name}-${y}`,
+          name: `${focus.name}, ${y}`,
+          color: PRIOR_COLORS[i],
+          dashed: true,
+          thin: i > 0,
+          selectable: false,
+          values: monthly(select(y, location), focus.fn),
+        }));
+        lines = [{ id: focus.name, name: focus.name, color: focus.color, values: monthly(yearRows, focus.fn) }, ...earlierLines];
+        legendItems = [...defs.map((d) => ({ ...d, id: d.name })), ...earlierLines];
+        caption = `${focus.name} in ${names([year, ...earlier].map(String))}. Click it again to see every scope.`;
+      } else {
+        // Scopes stacked, so the top edge is the total, against the earlier years' totals
+        const earlierLines = earlier.map((y, i) => ({
+          id: `total-${y}`,
+          name: `Total, ${y}`,
+          color: PRIOR_COLORS[i],
+          dashed: true,
+          thin: i > 0,
+          selectable: false,
+          values: monthly(select(y, location), totalEmissions),
+        }));
+        lines = [...defs.map((d) => ({ id: d.name, name: d.name, color: d.color, stack: true, values: monthly(yearRows, d.fn) })), ...earlierLines];
+        legendItems = lines;
+        caption = `The scopes are stacked, so the top edge is the total for ${year}. The dashed lines are the totals for ${names(earlier.map(String))}. Click a scope to compare it alone.`;
+      }
       return {
         id: 'trend',
         size: 'main',
         title,
         note: `${year} · ${placeLabel}`,
-        actions: modeToggle,
+        actions: (
+          <>
+            {priorToggle && <Toggle label="Previous years" on={priorYears} onChange={setPriorYears} />}
+            {modeToggle}
+          </>
+        ),
         body: (
           <>
-            <Legend items={lines} selected={highlight} onSelect={setHighlight} />
+            <Legend items={legendItems} selected={highlight} onSelect={setHighlight} />
             <TrendChart
-              key="monthly"
+              key={withPrior ? `prior-${focus ? 'focus' : 'stack'}` : 'monthly'}
               labels={months}
               series={lines}
               format={format}
               selected={selectedMonth}
               onSelect={selectMonth}
-              highlight={highlight}
-              zoom
-              events={eventsFor(chart, year, location)}
-              ariaLabel={`${title}, ${year}`}
+              highlight={withPrior ? null : highlight}
+              zoom={!withPrior}
+              fitted={Boolean(focus)}
+              events={events}
+              onEvent={openEvent('trend')}
+              activeEvent={activeEvent('trend')}
+              ariaLabel={`${title}, ${year}${withPrior ? ` against ${names(earlier.map(String))}` : ''}`}
             />
-            <p className="mt-2 text-xs text-charcoal-light">
-              {highlight
-                ? `The axis fits ${highlight} so its movement is easier to see. Click it again to show every series.`
-                : 'Hover a red marker to see what happened. Click a month to see it across the dashboard.'}
-            </p>
+            {eventNote('trend', events)}
+            <p className="mt-2 text-xs text-charcoal-light">{caption}</p>
           </>
         ),
       };
     }
 
     const pick = (field) => outlook.path.map((p) => p[field]);
+    const actions = (
+      <>
+        {locationPicker}
+        {modeToggle}
+        {initiativePicker}
+      </>
+    );
+
+    if (outlook.path[0].scopes) {
+      // Emissions: each scope's actuals, then its forecast with the selected
+      // initiatives, stacked; a selected scope shows alone with its own
+      // no-further-action line.
+      const focus = defs.find((d) => d.name === highlight) || null;
+      const index = (d) => defs.indexOf(d);
+      const valueAt = (p, d) => (p.year <= year ? p.scopes.actual[index(d)] : p.scopes.planned[index(d)]);
+      const bands = (focus ? [focus] : defs).map((d) => ({ id: d.name, name: d.name, color: d.color, stack: true, values: outlook.path.map((p) => valueAt(p, d)) }));
+      const included = outlook.initiatives > 0;
+      const bauLine = {
+        id: 'bau',
+        name: focus ? `${focus.name}, no further action` : 'Total, no further action',
+        color: PALETTE.ink,
+        dotted: true,
+        selectable: false,
+        values: outlook.path.map((p) => (p.bau === null ? null : focus ? p.scopes.bau[index(focus)] : p.bau)),
+      };
+      const plan = lowestCostPlan(year, location, scenario, planGoal);
+      const emitting = summary.filter((i) => i.applies && i.scopes.length).map((i) => i.id);
+      const chosen = initiatives.filter((id) => emitting.includes(id));
+      const planDiffers = !(chosen.length === plan.ids.length && chosen.every((id) => plan.ids.includes(id)));
+      const extra = focus
+        ? []
+        : [
+            { id: 'target', name: 'Target pathway', color: PALETTE.grey, dashed: true, thin: true, selectable: false, values: pick('target') },
+            ...(planDiffers
+              ? [
+                  {
+                    id: 'plan',
+                    name: 'Cheapest plan to the target',
+                    color: PALETTE.kaba,
+                    dashed: true,
+                    selectable: false,
+                    values: emissionsOutlook(year, location, plan.ids).path.map((p) => p.planned),
+                  },
+                ]
+              : []),
+          ];
+      const lines = [...bands, ...(included ? [bauLine] : []), ...extra];
+      const legendItems = [...defs.map((d) => ({ ...d, stack: true })), ...(included ? [bauLine] : []), ...extra];
+      const movers = focus
+        ? summary.filter((i) => initiatives.includes(i.id) && i.applies && Math.abs(i.byScope[index(focus)]) >= 0.5).map((i) => inSentence(i.name))
+        : [];
+      const caption = !focus
+        ? `Darker areas are actuals, lighter areas the forecast with the selected initiatives. Each initiative moves only the scopes it acts on. Click a scope to see it alone.${
+            planDiffers ? ' The red dashed line is the cheapest plan that reaches the target.' : ''
+          }`
+        : movers.length
+          ? `${focus.name} alone. Of the selected initiatives, ${names(movers)} ${movers.length === 1 ? 'changes' : 'change'} it; the dotted line is without them. Click it again to see every scope.`
+          : `${focus.name} alone. None of the selected initiatives change it, so its forecast is the same either way. Click it again to see every scope.`;
+      return {
+        id: 'trend',
+        size: 'main',
+        title: `${title}, forecast to ${TARGET_YEAR}`,
+        note: focus ? `${focus.name} · actuals and forecast` : 'Actuals and forecast by scope',
+        actions,
+        body: (
+          <>
+            <Legend items={legendItems} selected={highlight} onSelect={setHighlight} />
+            <InitiativeChips initiatives={summary} selected={initiatives} relevant={relevant} />
+            <TrendChart
+              key={focus ? `yearly-${focus.name}` : 'yearly-scopes'}
+              labels={years}
+              series={lines}
+              format={format}
+              selected={year - BASE_YEAR}
+              onSelect={selectYearIndex}
+              forecastAfter={year - BASE_YEAR}
+              ariaLabel={`${title}, actuals and forecast to ${TARGET_YEAR}`}
+            />
+            <p className="mt-2 text-xs text-charcoal-light">{caption}</p>
+          </>
+        ),
+      };
+    }
+
     const lines = [
       { id: 'actual', name: 'Actual', color: COLORS.first, values: pick('actual') },
       ...(outlook.initiatives
@@ -358,13 +538,8 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
       id: 'trend',
       size: 'main',
       title: `${title}, forecast to ${TARGET_YEAR}`,
-      note: placeLabel,
-      actions: (
-        <>
-          {modeToggle}
-          {initiativePicker}
-        </>
-      ),
+      note: 'Actuals and forecast',
+      actions,
       body: (
         <>
           <Legend items={lines} />
@@ -405,15 +580,22 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
     ),
   });
 
-  const gaugePanel = (title, gauge) => ({ id: 'gauge', size: 'narrow', title, note: placeLabel, body: <Gauge {...gauge} /> });
+  const gaugePanel = (title, gauge, note = placeLabel, withLocation = false) => ({
+    id: 'gauge',
+    size: 'narrow',
+    title,
+    note,
+    actions: withLocation ? locationPicker : null,
+    body: <Gauge {...gauge} />,
+  });
 
-  const yearOnYearPanel = ({ title, fn, format, color = COLORS.first, events = [] }) => {
+  const yearOnYearPanel = ({ id = 'yoy', title, fn, format, color = COLORS.first, events = [] }) => {
     const lines = [
       { id: 'prior', name: String(year - 1), color: PRIOR, values: monthly(select(year - 1, location), fn) },
       { id: 'current', name: String(year), color, values: monthly(yearRows, fn) },
     ];
     return {
-      id: 'yoy',
+      id,
       size: 'full',
       title,
       note: `${year} against ${year - 1} · ${placeLabel}`,
@@ -429,8 +611,142 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
             selected={selectedMonth}
             onSelect={selectMonth}
             events={events}
+            onEvent={openEvent(id)}
+            activeEvent={activeEvent(id)}
             ariaLabel={`${title}, ${year} against ${year - 1}`}
           />
+          {eventNote(id, events)}
+        </>
+      ),
+    };
+  };
+
+  // Diesel and petrol by month, in litres or rand, against last year or the
+  // month before, with what the selected initiatives would do to them.
+  const fuelPanel = () => {
+    const fnOf = (part) => part.fn[fuelUnit];
+    const totalOf = (r) => sum(FUELS, (part) => fnOf(part)(r));
+    const format = fuelUnit === 'litres' ? units.litres : units.rand;
+    const columns = FUELS.map((part) => ({ id: part.name, name: part.name, color: part.color, values: monthly(yearRows, fnOf(part)) }));
+    const totals = monthly(yearRows, totalOf);
+    const lastYear = monthly(select(year - 1, location), totalOf);
+    const december = sum(select(year - 1, location, 11), totalOf);
+    const overlay =
+      fuelCompare === 'year'
+        ? { name: String(year - 1), color: PRIOR, values: lastYear, labels: MONTH_NAMES.map((m) => `${m} ${year - 1}`) }
+        : {
+            name: 'Month before',
+            color: PRIOR,
+            values: totals.map((_, i) => (i === 0 ? december : totals[i - 1])),
+            labels: MONTH_NAMES.map((_, i) => (i === 0 ? `December ${year - 1}` : `${MONTH_NAMES[i - 1]} ${year}`)),
+          };
+    const events = eventsFor('fuel', year, location);
+
+    // The period's figure and its change on the comparison, with the use that moved most
+    const litres = sum(rows, (r) => r.fleetL + r.generatorL + r.petrolL);
+    const spend = sum(rows, costs.fuel);
+    const pick = (i) => (month === 'all' ? i : month);
+    let comparison = '';
+    if (month === 'all' && fuelCompare === 'month') {
+      const jumps = totals.map((v, i) => ({ i, change: overlay.values[i] ? (v - overlay.values[i]) / overlay.values[i] : 0 }));
+      const top = jumps.reduce((a, b) => (b.change > a.change ? b : a));
+      comparison = ` The biggest rise on the month before was ${MONTH_NAMES[top.i]}, up ${Math.round(top.change * 100)}% on ${overlay.labels[top.i]}${
+        events.some((e) => e.end != null && top.i >= e.index && top.i <= e.end) ? ', with generators running during load-shedding' : ''
+      }.`;
+    } else {
+      const now = month === 'all' ? sum(totals, (v) => v) : totals[pick(0)];
+      const before = month === 'all' ? sum(lastYear, (v) => v) : overlay.values[pick(0)];
+      const label = month === 'all' ? String(year - 1) : overlay.labels[pick(0)];
+      if (before) {
+        const moves = FUELS.map((part) => {
+          const fn = fnOf(part);
+          const at = (y, m) => sum(select(y, location, m), fn);
+          const b =
+            month === 'all'
+              ? at(year - 1, 'all')
+              : fuelCompare === 'year'
+                ? at(year - 1, month)
+                : month === 0
+                  ? at(year - 1, 11)
+                  : at(year, month - 1);
+          return { name: part.name, change: sum(rows, fn) - b };
+        });
+        const mover = moves.reduce((a, b) => (Math.abs(b.change) > Math.abs(a.change) ? b : a));
+        const change = ((now - before) / before) * 100;
+        comparison = ` ${change >= 0 ? 'Up' : 'Down'} ${Math.abs(change).toFixed(0)}% on ${label}, mostly ${inSentence(mover.name)} (${mover.change >= 0 ? '+' : MINUS}${format(
+          Math.abs(mover.change)
+        )}).`;
+      }
+    }
+
+    const outlook = fuelOutlook(year, location, initiatives, scenario);
+    const cutLitres = outlook.bauLitres - outlook.plannedLitres;
+    const outlookText =
+      cutLitres >= 1
+        ? `By ${TARGET_YEAR}, the selected initiatives cut diesel and petrol use by ${Math.round((cutLitres / outlook.bauLitres) * 100)}% (${MINUS}${units.litres(
+            cutLitres
+          )} a year) and fuel spend by ${fmt.rand(outlook.bauCost - outlook.plannedCost)} a year, at the scenario’s fuel prices.`
+        : `None of the selected initiatives change fuel use. ${names(
+            summary.filter((i) => RELEVANT.fuel.includes(i.id) && i.applies).map((i) => inSentence(i.name))
+          ).replace(/^./, (c) => c.toUpperCase())} would.`;
+
+    return {
+      id: 'fuel',
+      size: 'full',
+      title: 'Diesel and petrol',
+      note: `${year} · ${placeLabel} · click a month to see it across the dashboard`,
+      actions: (
+        <>
+          <Segmented
+            label="Show"
+            size="small"
+            value={fuelUnit}
+            onChange={setFuelUnit}
+            options={[
+              { value: 'litres', label: 'Litres' },
+              { value: 'cost', label: 'Cost' },
+            ]}
+          />
+          <Segmented
+            label="Compare with"
+            size="small"
+            value={fuelCompare}
+            onChange={setFuelCompare}
+            options={[
+              { value: 'year', label: `Same month ${year - 1}` },
+              { value: 'month', label: 'Month before' },
+            ]}
+          />
+        </>
+      ),
+      body: (
+        <>
+          <Legend items={[...columns.map((c) => ({ ...c, stack: true })), { name: fuelCompare === 'year' ? String(year - 1) : 'Month before', color: PRIOR, dashed: true }]} />
+          <ColumnChart
+            labels={months}
+            series={columns}
+            stacked
+            overlay={overlay}
+            format={format}
+            height={220}
+            selected={selectedMonth}
+            onSelect={selectMonth}
+            events={events}
+            onEvent={openEvent('fuel')}
+            activeEvent={activeEvent('fuel')}
+            ariaLabel={`Diesel and petrol ${fuelUnit === 'litres' ? 'used' : 'spend'} by month, ${year}`}
+          />
+          {eventNote('fuel', events)}
+          <p className="mt-3 text-sm text-charcoal">
+            <span className="font-semibold">
+              {periodLabel}: {units.litres(litres)}, {fmt.rand(spend)}.
+            </span>
+            {comparison}
+          </p>
+          <div className="mt-3 border-t border-forest-deep/10 pt-3">
+            <InitiativeChips initiatives={summary} selected={initiatives} relevant={RELEVANT.fuel} />
+            <p className="-mt-1 text-xs text-charcoal-light">{outlookText}</p>
+          </div>
         </>
       ),
     };
@@ -439,6 +755,16 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
   const renderGhg = () => {
     const o = emissionsOutlook(year, location, initiatives);
     const total = sum(rows, totalEmissions);
+    const plan = lowestCostPlan(year, location, scenario, planGoal);
+    const end = o.path[o.path.length - 1];
+    const combined = {
+      byScope: end.scopes.planned.map((v, i) => v - end.scopes.bau[i]),
+      cut: o.bau - o.projected,
+      projected: o.projected,
+      target: o.target,
+      onTrack: o.onTrack,
+    };
+    const keepWater = initiatives.filter((id) => !RELEVANT.emissions.includes(id));
     return (
       <Report
         cards={[
@@ -456,17 +782,42 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
           { id: 'forecast', label: `${TARGET_YEAR} forecast`, value: o.projected, format: tonnes, context: `tCO₂e · target ${fmt.tonnes(o.target)}`, status: o.onTrack },
         ]}
         panels={[
-          trendPanel({ title: 'Emissions by scope', defs: SCOPES, format: units.tonnes, outlook: o, relevant: RELEVANT.emissions, chart: 'ghg' }),
+          trendPanel({ title: 'Emissions by scope', defs: SCOPES, format: units.tonnes, outlook: o, relevant: RELEVANT.emissions, chart: 'ghg', priorToggle: true }),
           compositionPanel('Composition', SCOPES, tonnes, 'tCO₂e'),
           locationPanel('Emissions by location', SCOPES, units.tonnes),
-          gaugePanel(`${TARGET_YEAR} forecast against target`, {
-            value: o.projected,
-            target: o.target,
-            max: Math.max(o.base, o.projected),
-            format: tonnes,
-            caption: `${TARGET_YEAR} forecast, tCO₂e`,
-          }),
-          yearOnYearPanel({ title: 'Total emissions by month', fn: totalEmissions, format: units.tonnes }),
+          gaugePanel(
+            `${TARGET_YEAR} forecast against target`,
+            {
+              value: o.projected,
+              target: o.target,
+              max: Math.max(o.base, o.projected),
+              format: tonnes,
+              caption: `${TARGET_YEAR} forecast, tCO₂e`,
+            },
+            `Target: ${Math.round(TARGETS.emissionsCut * 100)}% below ${BASE_YEAR}`,
+            true
+          ),
+          {
+            id: 'plan',
+            size: 'full',
+            title: 'Reduction plan by scope',
+            note: `A year by ${TARGET_YEAR} · ${placeLabel}`,
+            actions: locationPicker,
+            body: (
+              <ReductionPlan
+                summary={summary}
+                selected={initiatives}
+                onToggle={toggleInitiative}
+                onApply={(ids) => setInitiatives([...ids, ...keepWater])}
+                plan={plan}
+                goal={planGoal}
+                onGoal={setPlanGoal}
+                combined={combined}
+                placeLabel={placeLabel}
+              />
+            ),
+          },
+          fuelPanel(),
         ]}
       />
     );
@@ -508,13 +859,18 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
           trendPanel({ title: 'Electricity by source', defs: SOURCES, format: units.mwh, outlook: g, relevant: RELEVANT.grid, chart: 'energy' }),
           compositionPanel('Energy mix', SOURCES, (v) => fmt.mwh(v), 'MWh'),
           locationPanel('Electricity by location', SOURCES, units.mwh),
-          gaugePanel(`${TARGET_YEAR} grid forecast against target`, {
-            value: g.projected,
-            target: g.target,
-            max: Math.max(g.base, g.projected),
-            format: (v) => fmt.mwh(v),
-            caption: `${TARGET_YEAR} grid forecast, MWh`,
-          }),
+          gaugePanel(
+            `${TARGET_YEAR} grid forecast against target`,
+            {
+              value: g.projected,
+              target: g.target,
+              max: Math.max(g.base, g.projected),
+              format: (v) => fmt.mwh(v),
+              caption: `${TARGET_YEAR} grid forecast, MWh`,
+            },
+            `Target: ${Math.round(TARGETS.gridCut * 100)}% below ${BASE_YEAR}`,
+            true
+          ),
           yearOnYearPanel({ title: 'Water use by month', fn: 'waterKl', format: units.kl, color: PALETTE.asagi, events: eventsFor('water', year, location) }),
         ]}
       />
@@ -568,7 +924,9 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
     const climate = climateOutlook(year, location, initiatives, scenario);
     const spend = sum(rows, utilitySpend);
     const carbonTax = sum(rows, costs.carbonTax);
-    const chosen = summary.filter((i) => initiatives.includes(i.id) && (location === 'all' || i.locations.includes(location)));
+    // The selected initiatives together, so overlapping savings count once
+    const emissions = emissionsOutlook(year, location, initiatives);
+    const avoided = emissions.bau - emissions.projected;
     const siteIds = location === 'all' ? LOCATIONS.map((l) => l.id) : [location];
     const carbonRow = climate.risks.find((r) => r.id === 'carbon');
     const electricityRow = climate.risks.find((r) => r.id === 'electricity');
@@ -607,8 +965,13 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
       id: 'outlook',
       size: 'main',
       title: `Climate-related costs to ${TARGET_YEAR}`,
-      note: `${focus ? `${focus.name} · ` : ''}${placeLabel}`,
-      actions: initiativePicker,
+      note: focus ? `${focus.name} · actuals and forecast` : 'Actuals and forecast by cost',
+      actions: (
+        <>
+          {locationPicker}
+          {initiativePicker}
+        </>
+      ),
       body: (
         <>
           <Legend items={legendItems} selected={highlight} onSelect={setHighlight} />
@@ -714,6 +1077,7 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
                 <button
                   type="button"
                   onClick={() => toggleInitiative(i.id)}
+                  disabled={!i.applies}
                   aria-pressed={on}
                   className={`relative w-full rounded-sm border p-2.5 pl-3.5 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     on ? 'border-forest-deep/20 bg-cream' : 'border-forest-deep/10 opacity-60 hover:opacity-100'
@@ -725,12 +1089,20 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
                     <span className={`text-[11px] font-semibold ${on ? 'text-forest' : 'text-charcoal-light'}`}>{on ? 'Included' : 'Not included'}</span>
                   </span>
                   <span className="mt-0.5 block text-xs text-charcoal-light tabular-nums">
-                    {/* Where it applies first: solar and water recycling extend what already runs at other sites */}
-                    {i.where}
-                    {i.tCO2e > 0 && ` · −${fmt.count(i.tCO2e)} tCO₂e`}
-                    {i.saving > 0 && ` · saves ${fmt.rand(i.saving)} a year`}
-                    {i.payback && ` · ${i.payback.toFixed(1)}-year payback`}
+                    {i.applies ? i.where : 'Not at this location'}
+                    {i.applies && i.saving > 0 && ` · saves ${fmt.rand(i.saving)} a year`}
+                    {i.applies && i.payback && ` · ${i.payback.toFixed(1)}-year payback`}
                   </span>
+                  {i.applies && (
+                    <span className="mt-0.5 flex flex-wrap gap-x-2 text-xs tabular-nums">
+                      {scopeChanges(i).map((c) => (
+                        <span key={c.scope} className={`font-semibold ${c.v < 0 ? 'text-forest' : 'text-accent'}`}>
+                          {c.text}
+                        </span>
+                      ))}
+                      {!i.scopes.length && <span className="text-charcoal-light">Water and drought costs only</span>}
+                    </span>
+                  )}
                 </button>
               </li>
             );
@@ -798,7 +1170,7 @@ const SustainabilityDashboard = ({ tab, onAction = () => {} }) => {
               format: (v) => fmt.rand(v),
               context: `R a year at R${fmt.count(scenario.carbonPrice)} per tCO₂e (scenario)`,
             },
-            { id: 'avoided', label: 'Emissions avoided', value: sum(chosen, 'tCO2e'), format: (v) => fmt.count(v), context: `tCO₂e a year by ${TARGET_YEAR}` },
+            { id: 'avoided', label: 'Emissions avoided', value: avoided, format: (v) => fmt.count(v), context: `tCO₂e a year by ${TARGET_YEAR}, overlaps counted once` },
           ]}
           before={
             <ScenarioControls scenario={scenario} onChange={setScenario} carbonTax2030={carbonRow.planned} electricity2030={electricityRow.planned} />

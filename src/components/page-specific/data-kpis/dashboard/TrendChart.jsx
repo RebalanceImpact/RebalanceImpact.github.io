@@ -40,7 +40,8 @@ const stack = (series, length) =>
  * - `highlight` (a series id) fades the other series; with `zoom` the axis
  *   also fits that series, so small movements in it become visible.
  * - `events` ({ id, index, end, label, detail, when, series }) are marked
- *   above the plot; clicking one selects its month.
+ *   above the plot; clicking one calls `onEvent` with it (to open its note),
+ *   and `activeEvent` marks the open one.
  */
 const TrendChart = ({
   labels,
@@ -55,6 +56,8 @@ const TrendChart = ({
   zoom = false,
   forecastAfter = null,
   events = [],
+  onEvent,
+  activeEvent = null,
   ariaLabel,
 }) => {
   const [containerRef, width] = useElementWidth(560);
@@ -95,7 +98,12 @@ const TrendChart = ({
     labels.length
   );
 
-  const labelEvery = width < 420 && labels.length > 6 ? 2 : 1;
+  // Every label that fits: the longest label's width against the spacing of points
+  // (a long last label is pulled in from the right edge, so it needs the extra room)
+  const labelW = Math.max(...labels.map((l) => String(l.short).length)) * 6.3;
+  const edge = Math.max(0, labelW / 2 - MARGIN.right);
+  const labelEvery = Math.max(1, Math.ceil((labelW + 10 + edge) / Math.max(step, 1)));
+  const labelX = (i) => Math.min(Math.max(x(i), labelW / 2 - MARGIN.left), innerW + MARGIN.right - labelW / 2);
   const bandPath = (b) => {
     const idx = b.upper.flatMap((v, i) => (v === null ? [] : [i]));
     const upper = idx.map((i, j) => `${j ? 'L' : 'M'}${x(i)},${y(b.upper[i])}`).join('');
@@ -182,13 +190,13 @@ const TrendChart = ({
             <rect x={x(selected) - Math.max(8, step / 2)} width={Math.max(16, step)} height={innerH} fill={SELECTED_BAND} rx="2" />
           )}
 
-          <EventBands events={events} xOf={x} half={step * 0.45} width={innerW} height={innerH} highlight={highlight} />
+          <EventBands events={events} xOf={x} half={step * 0.45} width={innerW} height={innerH} highlight={highlight} active={activeEvent} />
 
           {labels.map((label, i) =>
             (last - i) % labelEvery === 0 || i === selected ? (
               <text
                 key={label.key}
-                x={x(i)}
+                x={labelX(i)}
                 y={innerH + 18}
                 textAnchor="middle"
                 className={`text-[11px] ${i === selected ? 'fill-forest-deep font-semibold' : 'fill-charcoal-light'}`}
@@ -282,8 +290,8 @@ const TrendChart = ({
         width={width}
         plotWidth={innerW}
         highlight={highlight}
-        onSelect={onSelect}
-        selectHint={(e) => `Click to see ${labels[e.index].long}`}
+        onOpen={onEvent}
+        active={activeEvent}
       />
 
       {shown !== null && (

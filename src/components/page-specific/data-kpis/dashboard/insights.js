@@ -30,13 +30,16 @@ import {
   gridOutlook,
   climateOutlook,
   carbonExposure,
+  lowestCostPlan,
+  appliesAt,
   fmt,
 } from '../../../../data/demoDashboard';
 import { CLIENTS, EXPENSES, BUSINESS_TARGETS, BUSINESS_STORY, selectBusiness, periodEnd, debtorDays, clientTotals } from '../../../../data/businessDashboard';
-import { SCOPES, SOURCES, INCIDENT_TYPES, COST_PARTS, INITIATIVE_PHRASES, INITIATIVE_SHORT } from './series';
+import { DECISIONS, decisionOutcome, ifYou } from '../../../../data/businessDecisions';
+import { SCOPES, SOURCES, INCIDENT_TYPES, COST_PARTS, INITIATIVE_PHRASES, INITIATIVE_SHORT, INITIATIVE_BRIEF, inSentence } from './series';
 
 const ALL_INITIATIVES = INITIATIVES.map((i) => i.id);
-const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 
 const pctChange = (now, before) => (before ? ((now - before) / before) * 100 : 0);
 const share = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0);
@@ -50,7 +53,6 @@ const tonnes = (n) => `${fmt.count(n)} tCO₂e`;
 const mwh = (kwh) => `${fmt.mwh(kwh)} MWh`;
 const verb = (change, up = 'rose', down = 'fell') => (change >= 0 ? up : down);
 // Series names inside a sentence: "Highlight grid electricity", but "Highlight Scope 3".
-const inSentence = (name) => (name.startsWith('Scope') ? name : name.charAt(0).toLowerCase() + name.slice(1));
 
 // ---------------------------------------------------------------------------
 // Reasons, from the drivers behind each number
@@ -99,13 +101,16 @@ const scopeReason = (name, rows, prior) => {
 };
 
 /** On-track insight for a 2030 outlook, with what the initiatives would change. */
-const targetInsight = ({ id, outlook, all, noun, format, unit, allCount }) => {
+const targetInsight = ({ id, outlook, all, noun, format, unit, allCount, plan }) => {
   const included = outlook.initiatives;
   const withText = included ? `, with ${NUMBER_WORDS[included]} initiative${included === 1 ? '' : 's'} included` : '';
   let text = `${noun} forecast for ${TARGET_YEAR} is ${format(outlook.projected)} ${unit} against a target of ${format(outlook.target)}${withText}.`;
   if (!outlook.onTrack) {
     text = `${noun} forecast for ${TARGET_YEAR} is ${format(outlook.projected)} ${unit}, above the target of ${format(outlook.target)}.`;
-    if (included < allCount) text += ` Every initiative together would bring it to ${format(all.projected)}.`;
+    if (plan && plan.meets) {
+      const named = plan.ids.map((pid) => INITIATIVE_BRIEF[pid]);
+      text += ` The cheapest way to reach it: ${list(named)}, for ${fmt.rand(plan.upfront)} up front.`;
+    } else if (included < allCount) text += ` Every initiative together would bring it to ${format(all.projected)}.`;
     else if (included) text += ` It stays above target even with every initiative.`;
   }
   return {
@@ -183,6 +188,7 @@ const ghgInsights = (s) => {
       format: (v) => fmt.tonnes(v),
       unit: 'tCO₂e',
       allCount: all.initiatives,
+      plan: lowestCostPlan(s.year, s.location, s.scenario, s.planGoal),
     }),
   ];
 };
@@ -327,14 +333,20 @@ const safetyInsights = (s) => {
 // What a planned initiative does to a cost. `there` names the initiative
 // without its location, when the sentence has just named it.
 const leverText = (s, risk, part, there = false) => {
-  const levers = INITIATIVES.filter((i) => part.initiatives.includes(i.id) && (s.location === 'all' || i.locations.includes(s.location)));
+  const levers = INITIATIVES.filter((i) => part.initiatives.includes(i.id) && appliesAt(i, s.location));
   if (!levers.length) return ' No planned initiative reduces it.';
   const phrase = (id) => (there ? INITIATIVE_SHORT : INITIATIVE_PHRASES)[id];
-  const on = levers.find((i) => s.initiatives.includes(i.id));
-  if (on) return ` ${capitalise(phrase(on.id))} lowers it by ${Math.round(risk.lower * 100)}%.`;
-  const lever = levers[0];
-  const withLever = climateOutlook(s.year, s.location, [...s.initiatives, lever.id], s.scenario).risks.find((r) => r.id === risk.id);
-  return ` Adding ${phrase(lever.id)} would lower it by ${Math.round((1 - withLever.planned / risk.planned) * 100)}%.`;
+  const on = levers.filter((i) => s.initiatives.includes(i.id));
+  const pct = Math.round(Math.abs(risk.lower) * 100);
+  if (on.length === 1) return ` ${capitalise(phrase(on[0].id))} ${risk.lower >= 0 ? 'lowers' : 'raises'} it by ${pct}%.`;
+  if (on.length > 1) return ` The ${NUMBER_WORDS[on.length]} selected initiatives that change it ${risk.lower >= 0 ? 'lower' : 'raise'} it by ${pct}% together.`;
+  // None selected: the one that would lower it most
+  const options = levers.map((lever) => {
+    const withLever = climateOutlook(s.year, s.location, [...s.initiatives, lever.id], s.scenario).risks.find((r) => r.id === risk.id);
+    return { lever, lower: 1 - withLever.planned / risk.planned };
+  });
+  const best = argmax(options, (o) => o.lower);
+  return best.lower > 0.005 ? ` Adding ${phrase(best.lever.id)} would lower it by ${Math.round(best.lower * 100)}%.` : ' No planned initiative reduces it.';
 };
 
 const financeInsights = (s) => {
@@ -586,7 +598,76 @@ const cashInsights = (s) => {
   ];
 };
 
-export const businessInsights = (tab, s) => (tab === 'cash' ? cashInsights(s) : overviewInsights(s));
+// Decisions & Forecast: the best option, the cash it gives up on the way, and
+// another decision worth a look. `s` holds decisionId, decisionValues and focus.
+const decisionInsights = (s) => {
+  const o = decisionOutcome(s.decisionId, s.decisionValues[s.decisionId]);
+  const signed = (v) => fmt.signed(v, (x) => fmt.rand(x));
+
+  const best =
+    o.best.id === 'none'
+      ? {
+          id: 'best',
+          figure: o.none.name,
+          text: 'Neither option adds profit over 2026 and 2027 while keeping cash above one month’s costs.',
+          action: { type: 'option', value: 'none' },
+          actionLabel: `Focus on “${o.none.name}”`,
+        }
+      : {
+          id: 'best',
+          figure: signed(o.best.profitChange),
+          tone: 'good',
+          text: `More profit over 2026 and 2027 ${ifYou(o.best.name)} than ${ifYou(o.none.name)}: the best of the three.`,
+          action: { type: 'option', value: o.best.id },
+          actionLabel: 'Focus on it',
+        };
+
+  // The option that falls furthest behind on cash for a while, and when it catches up
+  const held = argmax(o.options, (x) => x.tied.value);
+  const richer = argmax(o.options, (x) => x.cashChange);
+  const cash =
+    held.tied.value >= 1000
+      ? {
+          id: 'cash',
+          figure: fmt.rand(held.tied.value),
+          tone: held.below !== null ? 'bad' : null,
+          text: `Cash is up to this much lower in ${o.when(held.tied.t)} ${ifYou(held.name)} than ${ifYou(o.none.name)}. ${
+            held.ahead === null ? 'It stays behind to the end of 2027.' : `It pulls ahead from ${o.when(held.ahead)}.`
+          }${held.below !== null ? ` It falls below one month’s costs in ${o.when(held.below)}.` : ''}`,
+          action: { type: 'option', value: held.id },
+          actionLabel: 'Focus on it',
+        }
+      : {
+          id: 'cash',
+          figure: signed(richer.cashChange),
+          tone: 'good',
+          text: `More cash by December 2027 ${ifYou(richer.name)}, and never less on the way.`,
+          action: { type: 'option', value: richer.id },
+          actionLabel: 'Focus on it',
+        };
+
+  // Another decision, with what its best option adds at the numbers set there
+  const others = DECISIONS.filter((d) => d.id !== s.decisionId).map((d) => ({ d, out: decisionOutcome(d.id, s.decisionValues[d.id]) }));
+  const next = argmax(others, (x) => x.out.best.profitChange);
+  const other = {
+    id: 'other',
+    figure: next.out.best.id === 'none' ? next.out.none.name : signed(next.out.best.profitChange),
+    tone: next.out.best.id === 'none' ? null : 'good',
+    text:
+      next.out.best.id === 'none'
+        ? `${next.d.label}: “${next.out.none.name}” comes out best with the numbers set there.`
+        : `${next.d.label}: this much more profit over two years ${ifYou(next.out.best.name)}.`,
+    action: { type: 'decision', value: next.d.id },
+    actionLabel: `Open ${next.d.label.toLowerCase()}`,
+  };
+
+  return [best, cash, other].map((i) => ({ ...i, undoLabel: i.action.type === 'decision' ? i.actionLabel : 'Clear the focus' }));
+};
+
+export const businessInsights = (tab, s) => {
+  if (tab === 'decisions') return decisionInsights(s);
+  return tab === 'cash' ? cashInsights(s) : overviewInsights(s);
+};
 
 // ---------------------------------------------------------------------------
 // Whether an insight's interaction is the one currently applied
@@ -608,6 +689,10 @@ export const isApplied = (action, s) => {
       return s.clientId === action.value;
     case 'expense':
       return s.expenseId === action.value;
+    case 'option':
+      return s.focus === action.value;
+    case 'decision':
+      return s.decisionId === action.value;
     default:
       return false;
   }

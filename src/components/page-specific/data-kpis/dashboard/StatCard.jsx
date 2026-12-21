@@ -65,6 +65,8 @@ const Status = ({ status, dark }) => (
  */
 const StatCard = ({ label, value, format = (v) => String(v), text, context, change, status, hero = false, spark, color, onSelect, selected = false }) => {
   const Root = onSelect ? 'button' : 'div';
+  // A name rather than a figure, e.g. an option, wraps in a smaller size
+  const long = typeof text === 'string' && text.length > 14;
   return (
     <Root
       type={onSelect ? 'button' : undefined}
@@ -84,8 +86,10 @@ const StatCard = ({ label, value, format = (v) => String(v), text, context, chan
         {hero && spark && <Spark values={spark.values} selected={spark.selected} label={spark.label} />}
       </span>
       <span
-        className={`block whitespace-nowrap leading-none tabular-nums ${
-          hero ? `font-display text-[2.6rem] text-cream ${spark ? 'mt-0.5' : 'mt-1'}` : 'mt-1 text-2xl font-semibold text-forest-deep'
+        className={`block tabular-nums ${long ? 'leading-[1.1]' : 'whitespace-nowrap leading-none'} ${
+          hero
+            ? `font-display text-cream ${long ? 'text-[1.75rem]' : 'text-[2.6rem]'} ${spark ? 'mt-0.5' : 'mt-1'}`
+            : `mt-1 font-semibold text-forest-deep ${long ? 'text-lg' : 'text-2xl'}`
         }`}
       >
         {text ?? <AnimatedNumber value={value} format={format} />}

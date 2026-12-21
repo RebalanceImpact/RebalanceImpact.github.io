@@ -274,7 +274,6 @@ const STORY_EVENTS = [
     label: 'Marula contract',
     detail: 'Marula Bend Freight moved to a larger two-year contract in July 2024, nearly doubling its monthly fees.',
     charts: ['revenue'],
-    effect: 1,
   },
   {
     id: 'fees-2024',
@@ -283,7 +282,6 @@ const STORY_EVENTS = [
     label: 'Fees up 5%',
     detail: 'The annual fee increase of 5% took effect in March 2024.',
     charts: ['revenue'],
-    effect: 1,
   },
   {
     id: 'fees-2025',
@@ -292,7 +290,6 @@ const STORY_EVENTS = [
     label: 'Fees up 8%',
     detail: 'The annual fee increase of 8% took effect in March 2025, with no matching rise in costs.',
     charts: ['revenue'],
-    effect: 1,
   },
   {
     id: 'hires',
@@ -301,7 +298,6 @@ const STORY_EVENTS = [
     label: 'Two hires',
     detail: 'Two consultants joined in September 2025, adding about 12% to salaries.',
     charts: ['revenue'],
-    effect: -1,
   },
   {
     id: 'quillstone',
@@ -310,17 +306,61 @@ const STORY_EVENTS = [
     label: 'Quillstone slows',
     detail: 'Quillstone Retail began paying later from June 2025. Its balance over 60 days grew each month.',
     charts: ['cash', 'bank'],
-    effect: -1,
   },
 ];
 
-/** Events for one chart and year, as chart annotations (index = month). */
+const average = (rows, fn) => (rows.length ? sum(rows, fn) / rows.length : 0);
+const changeText = (now, before) => `${now >= before ? 'up' : 'down'} ${Math.abs(((now - before) / before) * 100).toFixed(0)}%`;
+
+// What each event did, from the records: `rows` are its year's months.
+const STORY_IMPACTS = {
+  marula: (rows, e) => {
+    const fees = (r) => r.clientRevenue.marula;
+    return `Marula Bend Freight's fees averaged ${fmt.rand(average(rows.filter((r) => r.month >= e.month), fees))} a month from July, against ${fmt.rand(
+      average(rows.filter((r) => r.month < e.month), fees)
+    )} before.`;
+  },
+  // Marula Bend Freight's contract changed in July 2024, so it is left out
+  fees: (rows, e) => {
+    const others = (r) => r.revenue - r.clientRevenue.marula;
+    const after = sum(rows.filter((r) => r.month >= e.month), others);
+    const before = sum(selectBusiness(e.year - 1).filter((r) => r.month >= e.month), others);
+    return `Fees from every client but Marula Bend Freight, whose contract changed in July 2024, were ${changeText(
+      after,
+      before
+    )} from March to December on the same months a year earlier.`;
+  },
+  hires: (rows, e) => {
+    const pay = (r) => r.expenses.salaries;
+    return `Salaries averaged ${fmt.rand(average(rows.filter((r) => r.month >= e.month), pay))} a month from September, against ${fmt.rand(
+      average(rows.filter((r) => r.month < e.month), pay)
+    )} before.`;
+  },
+  quillstone: (rows, e) => {
+    const before = rows[e.month - 1].clientDebtors.quillstone;
+    const end = rows[rows.length - 1].clientDebtors.quillstone;
+    return `It took ${Math.round(before.days)} days to pay in May and ${Math.round(end.days)} by December. Its balance over 60 days grew from ${fmt.rand(
+      before.late
+    )} to ${fmt.rand(end.late)}.`;
+  },
+};
+const impactOf = (e) => {
+  const rows = selectBusiness(e.year);
+  const fn = STORY_IMPACTS[e.id.startsWith('fees') ? 'fees' : e.id];
+  return fn ? fn(rows, e) : null;
+};
+
+/**
+ * Events for one chart and year, as chart annotations (index = month), with
+ * what each did (`impact`). They are notes on the timeline and never filter.
+ */
 export const businessEventsFor = (chart, year) => {
   const story = STORY_EVENTS.filter((e) => e.year === year && e.charts.includes(chart)).map((e) => ({
     ...e,
     index: e.month,
     end: null,
-    when: `${MONTH_NAMES[e.month]} ${e.year}`,
+    when: `From ${MONTH_NAMES[e.month]} ${e.year}`,
+    impact: impactOf(e),
   }));
   if (chart !== 'cash' && chart !== 'bank') return story;
   // Tax and the dividend recur each year; their amounts come from the records.
@@ -337,7 +377,7 @@ export const businessEventsFor = (chart, year) => {
         ? `Annual dividend of ${fmt.rand(r.dividend)} paid to shareholders.`
         : `Provisional tax of ${fmt.rand(r.tax)} paid to SARS.`,
       when: `${MONTH_NAMES[r.month]} ${year}`,
-      effect: -1,
+      impact: `The bank balance ended ${MONTH_NAMES[r.month]} at ${fmt.rand(r.cashBalance)}, after ${fmt.rand(r.cashOut)} paid out that month.`,
     }));
   return [...payments, ...story].sort((a, b) => a.index - b.index);
 };

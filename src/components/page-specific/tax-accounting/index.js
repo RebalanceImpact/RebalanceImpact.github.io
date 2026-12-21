@@ -1,6 +1,8 @@
 export { default as AccountingAndTax } from './AccountingAndTax';
 export { default as PartnerSection } from './PartnerSection';
-export { default as AudienceToggle } from './AudienceToggle';
+export { default as AudienceLinks } from './AudienceLinks';
+export { default as TaxPageOpener } from './TaxPageOpener';
+export { FaqSection, OtherPagePrompt } from './FaqSection';
 export { default as MoneyFlow } from './MoneyFlow';
 export { default as ProcessSteps } from './ProcessSteps';
 export { default as KeyDates } from './KeyDates';

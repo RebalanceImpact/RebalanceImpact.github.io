@@ -16,10 +16,13 @@ const coreRoutes = [
   '/news-media/',
   '/new-to-esg-reporting/',
   '/rebalance-reporting/',
-  // Tax & Accounting (its Data Solutions and About Us pages are copies of the ones above,
-  // with canonical links to them, so they stay out of the sitemap)
+  // Tax & Accounting (its Data Solutions page is a copy of /data-kpis/, with a canonical link
+  // to it, so it stays out of the sitemap)
   '/tax-accounting/',
   '/tax-accounting/services/',
+  '/tax-accounting/businesses/',
+  '/tax-accounting/freelancers/',
+  '/tax-accounting/about-us/',
 ];
 
 // Article routes come from the data file so new articles are picked up automatically.

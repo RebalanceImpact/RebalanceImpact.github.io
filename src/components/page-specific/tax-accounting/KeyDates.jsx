@@ -7,6 +7,7 @@ import { Container, SectionHeading } from '../../ui';
  * twelve months, with today marked. Each date has a numbered marker on the ruler and a note
  * below; pointing at either lights up the other. On phones, a plain list.
  * dates: individualKeyDates in src/data/taxAccounting.js (CHECK EACH YEAR).
+ * tone: the section's paper, 'cream' or 'sand' (the markers are filled with it, to sit on the ruler).
  */
 const MONTHS = ['March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'January', 'February'];
 
@@ -24,7 +25,8 @@ const todayPosition = (date) => {
   return index + (date.getDate() - 1) / days;
 };
 
-const KeyDates = ({ dates }) => {
+const KeyDates = ({ dates, tone = 'cream' }) => {
+  const paper = tone === 'sand' ? 'bg-sand-light' : 'bg-cream';
   const [active, setActive] = useState(null);
   const [today, setToday] = useState(null);
 
@@ -36,7 +38,7 @@ const KeyDates = ({ dates }) => {
   }, []);
 
   return (
-    <section id="key-dates" className="py-24 md:py-32 bg-cream">
+    <section id="key-dates" className={`py-24 md:py-32 ${paper}`}>
       <Container>
         <SectionHeading
           title="Your tax year at a glance"
@@ -81,7 +83,7 @@ const KeyDates = ({ dates }) => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
                   className={`absolute bottom-[1.1rem] -translate-x-1/2 w-6 h-6 flex items-center justify-center text-[0.7rem] font-semibold border transition-colors duration-300 ${
-                    on ? 'bg-accent border-accent text-white' : 'bg-cream border-accent text-accent'
+                    on ? 'bg-accent border-accent text-white' : `${paper} border-accent text-accent`
                   }`}
                   style={{ left: `${(at / 12) * 100}%` }}
                 >

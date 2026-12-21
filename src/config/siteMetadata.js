@@ -20,7 +20,7 @@ export const pageMetadata = {
   },
   about: {
     title: 'About Us | Rebalance Impact',
-    description: 'Meet our team of Chartered Accountants, registered tax practitioners and Environmental Scientists, working on sustainability reporting, accounting and tax.',
+    description: 'Meet our team of Chartered Accountants and Environmental Scientists, working on sustainability reporting, climate risk and data.',
   },
   esgServices: {
     title: 'Core Services | Rebalance Impact',
@@ -41,12 +41,26 @@ export const pageMetadata = {
   // Tax & Accounting section
   taxHome: {
     title: 'Accounting, Tax & CFO Services | Rebalance Impact',
-    description: 'Tax, structuring, valuations and finance support for growing South African businesses, led by a Chartered Accountant and registered tax practitioner, with personal tax for freelancers and individuals.',
+    description: 'Tax, structuring, valuations and finance support for growing South African businesses from Chartered Accountants and registered tax practitioners, with personal tax for freelancers and individuals.',
   },
-  // Tax & Accounting Services (/tax-accounting/services/), for businesses and for freelancers and individuals
+  // About Us on Tax & Accounting (/tax-accounting/about-us/), written for that section
+  taxAbout: {
+    title: 'About Us | Tax & Accounting | Rebalance Impact',
+    description: 'Meet our Chartered Accountants, registered tax practitioners and data analysts, working on accounting, tax and finance for South African businesses, freelancers and individuals.',
+  },
+  // Tax & Accounting Services (/tax-accounting/services/): accounting and tax side by side, then
+  // links to the pages for businesses and for freelancers and individuals
   taxServices: {
-    title: 'Tax, Accounting & Fractional CFO Services | Rebalance Impact',
-    description: 'Tax and compliance, structuring and advisory, and accounting and fractional CFO services for South African businesses, plus personal tax for freelancers and individuals.',
+    title: 'Accounting & Tax Services | Rebalance Impact',
+    description: 'How accounting and tax fit together, and how we help South African businesses, freelancers and individuals get both right, from the monthly books to the annual return.',
+  },
+  taxBusinesses: {
+    title: 'Business Tax, Accounting & Fractional CFO Services | Rebalance Impact',
+    description: 'Tax and compliance, structuring and advisory, and accounting and fractional CFO services for growing South African businesses: twelve services in three practice areas.',
+  },
+  taxFreelancers: {
+    title: 'Tax for Freelancers & Individuals | Rebalance Impact',
+    description: 'Personal tax returns, provisional tax and SARS queries for South African freelancers, sole proprietors and people who earn more than a salary, with every deadline and claim covered.',
   },
   rebalanceReporting: {
     title: 'RebalanceReporting | Annual & Impact Reporting | Rebalance Impact',

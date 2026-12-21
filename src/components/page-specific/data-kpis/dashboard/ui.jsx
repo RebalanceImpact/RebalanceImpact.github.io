@@ -74,6 +74,24 @@ export const Segmented = ({ label, options, value, onChange, size = 'default' })
   </div>
 );
 
+/** A small on/off switch with its label, e.g. to add previous years to a chart. */
+export const Toggle = ({ label, on, onChange }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={on}
+    onClick={() => onChange(!on)}
+    className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+      on ? 'border-forest-deep/30 bg-sand-light text-forest-deep' : 'border-forest-deep/15 bg-white text-charcoal-light hover:text-forest-deep'
+    }`}
+  >
+    <span className={`relative h-3.5 w-6 flex-shrink-0 rounded-full transition-colors ${on ? 'bg-forest' : 'bg-forest-deep/20'}`} aria-hidden="true">
+      <span className={`absolute top-0.5 h-2.5 w-2.5 rounded-full bg-white transition-transform duration-200 ${on ? 'translate-x-3' : 'translate-x-0.5'}`} />
+    </span>
+    {label}
+  </button>
+);
+
 /** A removable chip showing an active cross-filter (e.g. a client or scope). */
 export const FilterChip = ({ label, onClear }) => (
   <button

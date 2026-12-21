@@ -9,3 +9,4 @@ export { default as FeatureExplorer } from './FeatureExplorer';
 export { default as IndexList } from './IndexList';
 export { default as ParallaxImage } from './ParallaxImage';
 export { default as ScreenshotFrame } from './ScreenshotFrame';
+export { default as JumpLinks } from './JumpLinks';

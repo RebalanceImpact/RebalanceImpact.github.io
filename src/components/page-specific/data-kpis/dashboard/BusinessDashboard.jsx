@@ -12,12 +12,15 @@ import {
   clientTotals,
   businessEventsFor,
 } from '../../../../data/businessDashboard';
+import { DECISION_DEFAULTS, decisionOutcome } from '../../../../data/businessDecisions';
 import TrendChart from './TrendChart';
 import ColumnChart from './ColumnChart';
 import Donut from './Donut';
 import LocationBars from './LocationBars';
 import Gauge from './Gauge';
 import AccountSummary from './AccountSummary';
+import DecisionPlanner from './DecisionPlanner';
+import EventNote from './EventNote';
 import LedgerTable from './LedgerTable';
 import InsightStrip from './InsightStrip';
 import PlayBar from './PlayBar';
@@ -34,7 +37,7 @@ const clientOfParty = (party) => CLIENTS.find((c) => partiesOf(c).includes(party
 const expenseOfAccount = (account) => EXPENSES.find((e) => e.name === account);
 const costOf = (id) => (r) => r.expenses[id];
 const pctChange = (now, before) => (before ? ((now - before) / before) * 100 : 0);
-const TAB_EVENTS = { overview: ['revenue'], cash: ['cash'] };
+const TAB_EVENTS = { overview: ['revenue'], cash: ['cash', 'bank'], decisions: [] };
 
 /**
  * Business view: profit, cash and receivables from the general ledger, bank
@@ -48,6 +51,10 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
   const [month, setMonth] = useState('all');
   const [clientId, setClientIdState] = useState(null);
   const [expenseId, setExpenseIdState] = useState(null);
+  const [openNote, setOpenNote] = useState(null); // the event note open under a chart: { panel, id }
+  const [decisionId, setDecisionIdState] = useState('client');
+  const [decisionValues, setDecisionValues] = useState(DECISION_DEFAULTS);
+  const [focusOption, setFocusOptionState] = useState(null);
   const player = usePlayer({ month, onStep: setMonth });
 
   const selectMonth = (i, track = true) => {
@@ -78,13 +85,54 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
   const client = CLIENTS.find((c) => c.id === clientId) || null;
   const expense = EXPENSES.find((e) => e.id === expenseId) || null;
 
-  const state = { year, month, clientId, expenseId };
+  // Decisions & Forecast: the decision, its numbers and the option in focus
+  const setDecisionId = (id, track = true) => {
+    setDecisionIdState(id);
+    setFocusOptionState(null);
+    if (track) onAction('decide');
+  };
+  const setDecisionValue = (key, value) => {
+    setDecisionValues((v) => ({ ...v, [decisionId]: { ...v[decisionId], [key]: value } }));
+    onAction('decide');
+  };
+  const setFocusOption = (id, track = true) => {
+    setFocusOptionState(id);
+    if (id && track) onAction('decide');
+  };
+  const outcome = tab === 'decisions' ? decisionOutcome(decisionId, decisionValues[decisionId]) : null;
+
+  // Event markers open a note under their chart; clicking the same one again closes it.
+  const openEvent = (panel) => (e) => {
+    setOpenNote((n) => (n && n.panel === panel && n.id === e.id ? null : { panel, id: e.id }));
+    onAction('month');
+  };
+  const activeEvent = (panel) => (openNote && openNote.panel === panel ? openNote.id : null);
+  const eventNote = (panel, events) => {
+    const e = openNote && openNote.panel === panel ? events.find((x) => x.id === openNote.id) : null;
+    if (!e) return null;
+    return (
+      <EventNote
+        event={e}
+        playing={player.playing}
+        onClose={() => setOpenNote(null)}
+        onPlay={() => {
+          onAction('play');
+          player.play(e.index, e.end ?? MONTH_LABELS.length - 1);
+        }}
+        onShow={() => selectMonth(e.index)}
+      />
+    );
+  };
+
+  const state = { year, month, clientId, expenseId, decisionId, decisionValues, focus: focusOption };
   const insights = businessInsights(tab, state).map((i) => ({ ...i, active: isApplied(i.action, state) }));
   const applyInsight = (action) => {
     const on = isApplied(action, state);
     if (action.type === 'client') setClientId(on ? null : action.value, false);
     else if (action.type === 'expense') setExpenseId(on ? null : action.value, false);
     else if (action.type === 'month') selectMonth(on ? null : action.value, false);
+    else if (action.type === 'option') setFocusOption(on ? null : action.value, false);
+    else if (action.type === 'decision') setDecisionId(action.value, false);
     onAction('insight');
   };
 
@@ -197,9 +245,14 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
                   selected={selectedMonth}
                   onSelect={selectMonth}
                   events={businessEventsFor('revenue', year)}
+                  onEvent={openEvent('trend')}
+                  activeEvent={activeEvent('trend')}
                   ariaLabel={`Revenue and operating expenses by month, ${year}`}
                 />
-                <p className="mt-2 text-xs text-charcoal-light">Hover a red marker to see what happened. Click a month to see it across the dashboard.</p>
+                {eventNote('trend', businessEventsFor('revenue', year))}
+                <p className="mt-2 text-xs text-charcoal-light">
+                  Red markers are notes on what happened: click one to read it. Click a month to see it across the dashboard.
+                </p>
               </>
             ),
           },
@@ -335,8 +388,11 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
                   selected={selectedMonth}
                   onSelect={selectMonth}
                   events={businessEventsFor('cash', year)}
+                  onEvent={openEvent('flows')}
+                  activeEvent={activeEvent('flows')}
                   ariaLabel={`Cash in and cash out by month, ${year}`}
                 />
+                {eventNote('flows', businessEventsFor('cash', year))}
               </>
             ),
           },
@@ -385,8 +441,11 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
                   selected={selectedMonth}
                   onSelect={selectMonth}
                   events={businessEventsFor('bank', year)}
+                  onEvent={openEvent('bank')}
+                  activeEvent={activeEvent('bank')}
                   ariaLabel={`Month-end bank balance, ${year} against ${year - 1}`}
                 />
+                {eventNote('bank', businessEventsFor('bank', year))}
               </>
             ),
           },
@@ -395,20 +454,27 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
     );
   };
 
-  const views = { overview: renderOverview, cash: renderCash };
+  const renderDecisions = () => (
+    <DecisionPlanner outcome={outcome} onDecision={setDecisionId} onInput={setDecisionValue} focus={focusOption} onFocus={setFocusOption} />
+  );
+
+  const views = { overview: renderOverview, cash: renderCash, decisions: renderDecisions };
   const marks = [...new Set(TAB_EVENTS[tab].flatMap((chart) => businessEventsFor(chart, year)).map((e) => e.index))];
 
   return (
     <div className="@container space-y-5">
       <InsightStrip insights={insights} onApply={applyInsight} quiet={player.playing} />
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Segmented label="Year" value={year} onChange={setYear} options={BUSINESS_YEARS.map((y) => ({ value: y, label: String(y) }))} />
-          {client && <FilterChip label={`Client: ${client.name}`} onClear={() => setClientId(null)} />}
-          {expense && tab === 'overview' && <FilterChip label={`Expense: ${expense.name}`} onClear={() => setExpenseId(null)} />}
+      {/* The forecast starts after the records, so the year and months don't apply to it */}
+      {tab !== 'decisions' && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Segmented label="Year" value={year} onChange={setYear} options={BUSINESS_YEARS.map((y) => ({ value: y, label: String(y) }))} />
+            {client && <FilterChip label={`Client: ${client.name}`} onClear={() => setClientId(null)} />}
+            {expense && tab === 'overview' && <FilterChip label={`Expense: ${expense.name}`} onClear={() => setExpenseId(null)} />}
+          </div>
+          <PlayBar year={year} month={month} onSelect={selectMonth} playing={player.playing} onToggle={togglePlay} marks={marks} />
         </div>
-        <PlayBar year={year} month={month} onSelect={selectMonth} playing={player.playing} onToggle={togglePlay} marks={marks} />
-      </div>
+      )}
       <div key={tab} className="animate-fade-in">
         {views[tab]()}
       </div>

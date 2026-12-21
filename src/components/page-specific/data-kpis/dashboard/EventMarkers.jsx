@@ -28,18 +28,29 @@ const dimmed = (e, highlight) => Boolean(highlight && e.series && !e.series.incl
  * Event shading inside a chart's plot: a pale band for a span of months, a
  * dotted hairline for a single month. Coordinates are the plot's own.
  */
-export const EventBands = ({ events, xOf, half, width, height, highlight = null }) => (
+export const EventBands = ({ events, xOf, half, width, height, highlight = null, active = null }) => (
   <g aria-hidden="true">
     {events.map((e) => {
-      const dim = dimmed(e, highlight);
+      const dim = active ? active !== e.id : dimmed(e, highlight);
       if (e.end != null) {
         const x1 = Math.max(0, xOf(e.index) - half);
         const x2 = Math.min(width, xOf(e.end) + half);
-        return <rect key={e.id} x={x1} width={Math.max(0, x2 - x1)} height={height} fill={SPAN_FILL} opacity={dim ? 0.3 : 0.7} className="transition-opacity" />;
+        return (
+          <rect key={e.id} x={x1} width={Math.max(0, x2 - x1)} height={height} fill={SPAN_FILL} opacity={dim ? 0.3 : active === e.id ? 1 : 0.7} className="transition-opacity" />
+        );
       }
       const x = xOf(e.index);
       return (
-        <line key={e.id} x1={x} x2={x} y2={height} stroke={LINE} strokeOpacity={dim ? 0.15 : 0.5} strokeDasharray="2 3" className="transition-opacity" />
+        <line
+          key={e.id}
+          x1={x}
+          x2={x}
+          y2={height}
+          stroke={active === e.id ? '#B64925' : LINE}
+          strokeOpacity={dim ? 0.15 : active === e.id ? 0.9 : 0.5}
+          strokeDasharray="2 3"
+          className="transition-opacity"
+        />
       );
     })}
   </g>
@@ -48,9 +59,10 @@ export const EventBands = ({ events, xOf, half, width, height, highlight = null 
 /**
  * Event markers in a row above a chart: a small kaba-red square, the site's
  * seal mark, with a short label where there is room. Hover or focus shows the
- * full note; with `onSelect`, clicking selects that month.
+ * note; with `onOpen`, clicking opens the full note (with what the event did)
+ * under the chart, and `active` marks the open one. Markers never filter.
  */
-export const EventMarkers = ({ events, xOf, offsetX, top, width, plotWidth, highlight = null, onSelect, selectHint }) => {
+export const EventMarkers = ({ events, xOf, offsetX, top, width, plotWidth, highlight = null, onOpen, active = null }) => {
   const [open, setOpen] = useState(null);
   if (!events.length) return null;
   const placed = layout(events, xOf, plotWidth, offsetX);
@@ -67,7 +79,8 @@ export const EventMarkers = ({ events, xOf, offsetX, top, width, plotWidth, high
             key={e.id}
             type="button"
             style={style}
-            onClick={onSelect ? () => onSelect(e.index) : undefined}
+            onClick={onOpen ? () => onOpen(e) : undefined}
+            aria-pressed={onOpen ? active === e.id : undefined}
             onPointerEnter={() => setOpen(e.id)}
             onPointerLeave={() => close(e.id)}
             onFocus={() => setOpen(e.id)}
@@ -75,11 +88,14 @@ export const EventMarkers = ({ events, xOf, offsetX, top, width, plotWidth, high
             aria-label={`${e.label}, ${e.when}. ${e.detail}`}
             className={`absolute z-[5] flex h-5 items-center gap-1.5 rounded-sm px-0.5 text-[11px] font-medium leading-none text-charcoal transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               e.side === 'left' ? 'flex-row-reverse' : ''
-            } ${dimmed(e, highlight) ? 'opacity-40' : ''} ${onSelect ? 'cursor-pointer hover:text-forest-deep' : 'cursor-default'}`}
+            } ${dimmed(e, highlight) && active !== e.id ? 'opacity-40' : ''} ${onOpen ? 'cursor-pointer hover:text-forest-deep' : 'cursor-default'}`}
           >
-            <span className="h-2 w-2 flex-shrink-0 bg-accent" aria-hidden="true" />
+            <span
+              className={`h-2 w-2 flex-shrink-0 bg-accent transition-shadow ${active === e.id ? 'shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#B64925]' : ''}`}
+              aria-hidden="true"
+            />
             {e.side && (
-              <span className="whitespace-nowrap" aria-hidden="true">
+              <span className={`whitespace-nowrap ${active === e.id ? 'font-bold text-forest-deep' : ''}`} aria-hidden="true">
                 {e.label}
               </span>
             )}
@@ -98,7 +114,11 @@ export const EventMarkers = ({ events, xOf, offsetX, top, width, plotWidth, high
           </div>
           <div className="mt-0.5 text-charcoal-light">{shown.when}</div>
           <p className="mt-1 leading-snug text-charcoal">{shown.detail}</p>
-          {onSelect && selectHint && <p className="mt-1.5 border-t border-forest-deep/10 pt-1.5 text-[11px] text-charcoal-light">{selectHint(shown)}</p>}
+          {onOpen && (
+            <p className="mt-1.5 border-t border-forest-deep/10 pt-1.5 text-[11px] text-charcoal-light">
+              {active === shown.id ? 'Its note is open under the chart' : 'Click for what it did. It doesn’t filter anything.'}
+            </p>
+          )}
         </div>
       )}
     </>

@@ -19,6 +19,8 @@ import NotFoundPage from './pages/NotFoundPage';
 import ArticlePage from './pages/ArticlePage';
 import TaxHomePage from './pages/tax-accounting/TaxHomePage';
 import TaxServicesPage from './pages/tax-accounting/TaxServicesPage';
+import TaxBusinessPage from './pages/tax-accounting/TaxBusinessPage';
+import TaxFreelancersPage from './pages/tax-accounting/TaxFreelancersPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -100,6 +102,8 @@ function App() {
             {/* Tax & Accounting. Data Solutions and About Us are the same pages as in Sustainability. */}
             <Route path="/tax-accounting/" element={<TaxHomePage />} />
             <Route path="/tax-accounting/services/" element={<TaxServicesPage />} />
+            <Route path="/tax-accounting/businesses/" element={<TaxBusinessPage />} />
+            <Route path="/tax-accounting/freelancers/" element={<TaxFreelancersPage />} />
             <Route path="/tax-accounting/data-solutions/" element={<DataKPIsPage />} />
             <Route path="/tax-accounting/about-us/" element={<AboutPage />} />
 

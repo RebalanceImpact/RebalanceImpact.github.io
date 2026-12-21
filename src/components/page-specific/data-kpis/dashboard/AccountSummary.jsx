@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 
 /**
- * Statement summary with expandable groups (e.g. Profit & Loss, Balance Sheet).
- * Each group's header carries its bottom line; lines marked `subtotal` are bold.
- * A line with `onSelect` is clickable, and `active` marks it as selected.
+ * Statement summary with expandable groups (e.g. Profit & Loss, Balance Sheet),
+ * all collapsed at first. Each group's header carries its bottom line; lines
+ * marked `subtotal` are bold. A line with `onSelect` is clickable, and
+ * `active` marks it as selected.
  */
 const AccountSummary = ({ groups, format, onToggle }) => {
-  const [open, setOpen] = useState(() => groups.map((g) => g.id));
+  const [open, setOpen] = useState([]);
   const toggle = (id) => {
     setOpen((prev) => (prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]));
     if (onToggle) onToggle(id);

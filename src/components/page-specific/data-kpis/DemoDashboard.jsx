@@ -18,10 +18,18 @@ const VIEWS = {
     steps: [
       { id: 'insight', title: 'Click an insight at the top', detail: 'It applies the filter or highlight that shows the evidence. Click again to undo.' },
       { id: 'play', title: 'Press Play months', detail: 'Step through the year and watch every card and chart follow.' },
-      { id: 'month', title: 'Click a month or a red marker', detail: 'Markers note what happened, such as load-shedding or new solar.' },
+      {
+        id: 'month',
+        title: 'Click a month or a red marker',
+        detail: 'A month filters the whole dashboard. A marker opens a note on what happened and what it did; it never filters.',
+      },
       { id: 'location', title: 'Click a location bar', detail: 'The whole dashboard filters to that site.' },
       { id: 'highlight', title: 'Click a scope card, segment or legend item', detail: 'That series stands out and the trend axis fits it.' },
-      { id: 'initiative', title: 'Change the planned initiatives', detail: 'Forecasts, costs and risks shift on every tab.' },
+      {
+        id: 'initiative',
+        title: 'Change the planned initiatives',
+        detail: 'Each moves only the scopes it acts on. Try the cheapest plan to the target, under the forecast.',
+      },
       { id: 'carbonPrice', title: 'Move the carbon price slider', detail: 'On Climate & Financial Risk, costs and exposure update as you move it.' },
     ],
   },
@@ -30,17 +38,27 @@ const VIEWS = {
     tabs: [
       { id: 'overview', label: 'Executive Overview' },
       { id: 'cash', label: 'Cash & Debtors' },
+      { id: 'decisions', label: 'Decisions & Forecast' },
     ],
     switchTo: 'sustainability',
     switchLabel: 'View Sustainability Dashboard',
     steps: [
       { id: 'insight', title: 'Click an insight at the top', detail: 'It applies the filter or month that shows the evidence. Click again to undo.' },
       { id: 'play', title: 'Press Play months', detail: 'Step through the year and watch the cards, doughnuts and ledger follow.' },
-      { id: 'month', title: 'Click a month or a red marker', detail: 'Markers note what happened, such as a fee rise or new hires.' },
+      {
+        id: 'month',
+        title: 'Click a month or a red marker',
+        detail: 'A month filters the dashboard. A marker opens a note on what happened, such as a fee rise; it never filters.',
+      },
       { id: 'client', title: 'Click a client', detail: 'In the doughnut or ledger, to filter to that client.' },
       { id: 'expense', title: 'Click an expense type', detail: 'Its trend shows on the chart and the ledger filters to it.' },
-      { id: 'account', title: 'Expand or collapse the Account Summary', detail: 'Drill from the bottom line into each account.' },
+      { id: 'account', title: 'Open the Account Summary', detail: 'Profit & Loss and the Balance Sheet start closed. Open one to see each account.' },
       { id: 'cash', title: 'Open Cash & Debtors', detail: 'See collections, ageing and the bank balance.' },
+      {
+        id: 'decide',
+        title: 'Test a decision',
+        detail: 'On Decisions & Forecast, change the numbers of a decision, such as a new client on long terms, and compare the options.',
+      },
     ],
   },
 };

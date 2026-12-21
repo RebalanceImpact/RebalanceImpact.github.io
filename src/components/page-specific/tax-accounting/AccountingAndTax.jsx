@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { Container } from '../../ui';
+import { JumpLinks } from '../../shared';
 
 /**
  * The opening of the Services page (it has no banner, so the page's h1 is here): accounting and
  * tax side by side. Each row pairs an accounting habit with the tax result it makes possible.
+ * Beside the heading, `links` lead on to the page for businesses and the one for freelancers.
  * content: accountingAndTax in src/data/taxAccounting.js.
  */
 const SIDES = {
@@ -57,29 +59,32 @@ const Item = ({ item, kind, name }) => (
   </div>
 );
 
-const AccountingAndTax = ({ content }) => (
+const AccountingAndTax = ({ content, links = [] }) => (
   <section
     id="accounting-and-tax"
     className="bg-cream pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+4.5rem)] pb-20 md:pb-28"
   >
     <Container>
-      <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 lg:items-end mb-12 md:mb-16">
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="lg:col-span-7 font-display text-4xl md:text-5xl lg:text-6xl text-forest-deep leading-[1.1]"
-        >
-          {content.title}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="lg:col-span-5 text-lg text-charcoal-light leading-relaxed"
-        >
-          {content.intro}
-        </motion.p>
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-12 md:mb-16">
+        <div className="lg:col-span-7">
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="font-display text-4xl md:text-5xl lg:text-6xl text-forest-deep leading-[1.1]"
+          >
+            {content.title}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mt-6 text-lg text-charcoal-light leading-relaxed"
+          >
+            {content.intro}
+          </motion.p>
+        </div>
+        {links.length > 0 && <JumpLinks items={links} fill label="Services for" className="lg:col-span-5" />}
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-[1fr_3rem_1fr] gap-4 mb-4">

@@ -66,7 +66,7 @@ export const coreServices = [
     title: "Data Management & Analytics",
     image: "/assets/images/dashboard-climate-risk.jpg",
     imageWidth: 1360,
-    imageHeight: 1408,
+    imageHeight: 1405,
     // A screenshot of the demo dashboard on Data Solutions, shown in a window frame and linked to it
     screenshot: true,
     imageAlt: "The climate risk view of our demo sustainability dashboard, rating each site for drought, water stress, heat, flooding and storms",
