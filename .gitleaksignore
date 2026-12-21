@@ -1,0 +1,6 @@
+# False alarms only. These are old Power BI "publish to web" links in
+# src/data/kpis.js, which are public by design; the scanner mistakes them for
+# Grafana keys. They are no longer in the code. Format: commit:file:rule:line
+51973d127806e021c72a9ba2425358f90bb7c3aa:src/data/kpis.js:grafana-api-key:36
+44f582c552a65dc10fe23a333af9f08d529bc18f:src/data/kpis.js:grafana-api-key:36
+292f77ea01811c89c362d1ae05d9f46f16bfda20:src/data/kpis.js:grafana-api-key:36

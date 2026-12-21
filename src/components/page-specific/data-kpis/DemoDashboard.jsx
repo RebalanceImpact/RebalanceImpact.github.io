@@ -38,7 +38,6 @@ const VIEWS = {
     tabs: [
       { id: 'overview', label: 'Executive Overview' },
       { id: 'cash', label: 'Cash & Debtors' },
-      { id: 'decisions', label: 'Decisions & Forecast' },
     ],
     switchTo: 'sustainability',
     switchLabel: 'View Sustainability Dashboard',
@@ -54,11 +53,6 @@ const VIEWS = {
       { id: 'expense', title: 'Click an expense type', detail: 'Its trend shows on the chart and the ledger filters to it.' },
       { id: 'account', title: 'Open the Account Summary', detail: 'Profit & Loss and the Balance Sheet start closed. Open one to see each account.' },
       { id: 'cash', title: 'Open Cash & Debtors', detail: 'See collections, ageing and the bank balance.' },
-      {
-        id: 'decide',
-        title: 'Test a decision',
-        detail: 'On Decisions & Forecast, change the numbers of a decision, such as a new client on long terms, and compare the options.',
-      },
     ],
   },
 };

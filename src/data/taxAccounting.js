@@ -107,7 +107,11 @@ export const practiceAreas = [
       { title: 'Group Structure Design', description: 'Holding, operating and trust structures that separate risk, prepare for investment or sale and limit tax leakage.' },
       { title: 'Company Valuations', description: 'Documented valuations for share sales, shareholder exits, restructures, estate planning and funding rounds.' },
       { title: 'Business Advice', description: 'Practical advice on pricing, cash flow, growth and major decisions, grounded in your own numbers.' },
-      { title: 'Budgets, Forecasts & Financial Models', description: 'Budgets, rolling cash-flow forecasts and scenario models that show the effect of a decision before you make it.' },
+      {
+        title: 'Budgets, Forecasts & Financial Models',
+        description:
+          'Budgets, rolling cash-flow forecasts and scenario models that show what a decision does to your profit, tax and cash before you make it. For example: hiring, raising your fees, buying or leasing equipment and vehicles, or funding through a loan, overdraft or invoice finance.',
+      },
     ],
   },
   {
@@ -340,7 +344,11 @@ export const individualServices = [
   'Record-keeping and claimable expenses',
   'Rental and investment income, including capital gains',
   'SARS queries, verifications and objections',
-  'Planning ahead: your rates, a cash buffer and big decisions',
+  'Working out what each job really pays, once fuel, tolls and travel time are counted',
+  'Setting rates that cover your costs, tax and time off',
+  'Whether to register for VAT before you have to',
+  'Buying or leasing a car or equipment',
+  'Staying in your own name or forming a company',
 ];
 
 // Beside the list of services: what people usually send for their return

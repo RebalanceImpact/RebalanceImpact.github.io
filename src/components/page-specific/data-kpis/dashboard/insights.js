@@ -35,7 +35,6 @@ import {
   fmt,
 } from '../../../../data/demoDashboard';
 import { CLIENTS, EXPENSES, BUSINESS_TARGETS, BUSINESS_STORY, selectBusiness, periodEnd, debtorDays, clientTotals } from '../../../../data/businessDashboard';
-import { DECISIONS, decisionOutcome, ifYou } from '../../../../data/businessDecisions';
 import { SCOPES, SOURCES, INCIDENT_TYPES, COST_PARTS, INITIATIVE_PHRASES, INITIATIVE_SHORT, INITIATIVE_BRIEF, inSentence } from './series';
 
 const ALL_INITIATIVES = INITIATIVES.map((i) => i.id);
@@ -598,74 +597,7 @@ const cashInsights = (s) => {
   ];
 };
 
-// Decisions & Forecast: the best option, the cash it gives up on the way, and
-// another decision worth a look. `s` holds decisionId, decisionValues and focus.
-const decisionInsights = (s) => {
-  const o = decisionOutcome(s.decisionId, s.decisionValues[s.decisionId]);
-  const signed = (v) => fmt.signed(v, (x) => fmt.rand(x));
-
-  const best =
-    o.best.id === 'none'
-      ? {
-          id: 'best',
-          figure: o.none.name,
-          text: 'Neither option adds profit over 2026 and 2027 while keeping cash above one month’s costs.',
-          action: { type: 'option', value: 'none' },
-          actionLabel: `Focus on “${o.none.name}”`,
-        }
-      : {
-          id: 'best',
-          figure: signed(o.best.profitChange),
-          tone: 'good',
-          text: `More profit over 2026 and 2027 ${ifYou(o.best.name)} than ${ifYou(o.none.name)}: the best of the three.`,
-          action: { type: 'option', value: o.best.id },
-          actionLabel: 'Focus on it',
-        };
-
-  // The option that falls furthest behind on cash for a while, and when it catches up
-  const held = argmax(o.options, (x) => x.tied.value);
-  const richer = argmax(o.options, (x) => x.cashChange);
-  const cash =
-    held.tied.value >= 1000
-      ? {
-          id: 'cash',
-          figure: fmt.rand(held.tied.value),
-          tone: held.below !== null ? 'bad' : null,
-          text: `Cash is up to this much lower in ${o.when(held.tied.t)} ${ifYou(held.name)} than ${ifYou(o.none.name)}. ${
-            held.ahead === null ? 'It stays behind to the end of 2027.' : `It pulls ahead from ${o.when(held.ahead)}.`
-          }${held.below !== null ? ` It falls below one month’s costs in ${o.when(held.below)}.` : ''}`,
-          action: { type: 'option', value: held.id },
-          actionLabel: 'Focus on it',
-        }
-      : {
-          id: 'cash',
-          figure: signed(richer.cashChange),
-          tone: 'good',
-          text: `More cash by December 2027 ${ifYou(richer.name)}, and never less on the way.`,
-          action: { type: 'option', value: richer.id },
-          actionLabel: 'Focus on it',
-        };
-
-  // Another decision, with what its best option adds at the numbers set there
-  const others = DECISIONS.filter((d) => d.id !== s.decisionId).map((d) => ({ d, out: decisionOutcome(d.id, s.decisionValues[d.id]) }));
-  const next = argmax(others, (x) => x.out.best.profitChange);
-  const other = {
-    id: 'other',
-    figure: next.out.best.id === 'none' ? next.out.none.name : signed(next.out.best.profitChange),
-    tone: next.out.best.id === 'none' ? null : 'good',
-    text:
-      next.out.best.id === 'none'
-        ? `${next.d.label}: “${next.out.none.name}” comes out best with the numbers set there.`
-        : `${next.d.label}: this much more profit over two years ${ifYou(next.out.best.name)}.`,
-    action: { type: 'decision', value: next.d.id },
-    actionLabel: `Open ${next.d.label.toLowerCase()}`,
-  };
-
-  return [best, cash, other].map((i) => ({ ...i, undoLabel: i.action.type === 'decision' ? i.actionLabel : 'Clear the focus' }));
-};
-
 export const businessInsights = (tab, s) => {
-  if (tab === 'decisions') return decisionInsights(s);
   return tab === 'cash' ? cashInsights(s) : overviewInsights(s);
 };
 
@@ -689,10 +621,6 @@ export const isApplied = (action, s) => {
       return s.clientId === action.value;
     case 'expense':
       return s.expenseId === action.value;
-    case 'option':
-      return s.focus === action.value;
-    case 'decision':
-      return s.decisionId === action.value;
     default:
       return false;
   }

@@ -109,7 +109,7 @@ const TaxFreelancersPage = () => (
       <Container>
         <SectionHeading
           title="What we do for you"
-          subtitle="Everything SARS needs from you, prepared, checked and submitted, with your approval at every step."
+          subtitle="Everything SARS needs from you, prepared, checked and submitted with your approval, and help with the decisions that come with working for yourself."
           layout="split"
           className="mb-14 md:mb-16"
         />

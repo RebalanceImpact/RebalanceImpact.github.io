@@ -12,14 +12,12 @@ import {
   clientTotals,
   businessEventsFor,
 } from '../../../../data/businessDashboard';
-import { DECISION_DEFAULTS, decisionOutcome } from '../../../../data/businessDecisions';
 import TrendChart from './TrendChart';
 import ColumnChart from './ColumnChart';
 import Donut from './Donut';
 import LocationBars from './LocationBars';
 import Gauge from './Gauge';
 import AccountSummary from './AccountSummary';
-import DecisionPlanner from './DecisionPlanner';
 import EventNote from './EventNote';
 import LedgerTable from './LedgerTable';
 import InsightStrip from './InsightStrip';
@@ -37,7 +35,7 @@ const clientOfParty = (party) => CLIENTS.find((c) => partiesOf(c).includes(party
 const expenseOfAccount = (account) => EXPENSES.find((e) => e.name === account);
 const costOf = (id) => (r) => r.expenses[id];
 const pctChange = (now, before) => (before ? ((now - before) / before) * 100 : 0);
-const TAB_EVENTS = { overview: ['revenue'], cash: ['cash', 'bank'], decisions: [] };
+const TAB_EVENTS = { overview: ['revenue'], cash: ['cash', 'bank'] };
 
 /**
  * Business view: profit, cash and receivables from the general ledger, bank
@@ -52,9 +50,6 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
   const [clientId, setClientIdState] = useState(null);
   const [expenseId, setExpenseIdState] = useState(null);
   const [openNote, setOpenNote] = useState(null); // the event note open under a chart: { panel, id }
-  const [decisionId, setDecisionIdState] = useState('client');
-  const [decisionValues, setDecisionValues] = useState(DECISION_DEFAULTS);
-  const [focusOption, setFocusOptionState] = useState(null);
   const player = usePlayer({ month, onStep: setMonth });
 
   const selectMonth = (i, track = true) => {
@@ -85,22 +80,6 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
   const client = CLIENTS.find((c) => c.id === clientId) || null;
   const expense = EXPENSES.find((e) => e.id === expenseId) || null;
 
-  // Decisions & Forecast: the decision, its numbers and the option in focus
-  const setDecisionId = (id, track = true) => {
-    setDecisionIdState(id);
-    setFocusOptionState(null);
-    if (track) onAction('decide');
-  };
-  const setDecisionValue = (key, value) => {
-    setDecisionValues((v) => ({ ...v, [decisionId]: { ...v[decisionId], [key]: value } }));
-    onAction('decide');
-  };
-  const setFocusOption = (id, track = true) => {
-    setFocusOptionState(id);
-    if (id && track) onAction('decide');
-  };
-  const outcome = tab === 'decisions' ? decisionOutcome(decisionId, decisionValues[decisionId]) : null;
-
   // Event markers open a note under their chart; clicking the same one again closes it.
   const openEvent = (panel) => (e) => {
     setOpenNote((n) => (n && n.panel === panel && n.id === e.id ? null : { panel, id: e.id }));
@@ -124,15 +103,13 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
     );
   };
 
-  const state = { year, month, clientId, expenseId, decisionId, decisionValues, focus: focusOption };
+  const state = { year, month, clientId, expenseId };
   const insights = businessInsights(tab, state).map((i) => ({ ...i, active: isApplied(i.action, state) }));
   const applyInsight = (action) => {
     const on = isApplied(action, state);
     if (action.type === 'client') setClientId(on ? null : action.value, false);
     else if (action.type === 'expense') setExpenseId(on ? null : action.value, false);
     else if (action.type === 'month') selectMonth(on ? null : action.value, false);
-    else if (action.type === 'option') setFocusOption(on ? null : action.value, false);
-    else if (action.type === 'decision') setDecisionId(action.value, false);
     onAction('insight');
   };
 
@@ -454,27 +431,20 @@ const BusinessDashboard = ({ tab, onAction = () => {} }) => {
     );
   };
 
-  const renderDecisions = () => (
-    <DecisionPlanner outcome={outcome} onDecision={setDecisionId} onInput={setDecisionValue} focus={focusOption} onFocus={setFocusOption} />
-  );
-
-  const views = { overview: renderOverview, cash: renderCash, decisions: renderDecisions };
+  const views = { overview: renderOverview, cash: renderCash };
   const marks = [...new Set(TAB_EVENTS[tab].flatMap((chart) => businessEventsFor(chart, year)).map((e) => e.index))];
 
   return (
     <div className="@container space-y-5">
       <InsightStrip insights={insights} onApply={applyInsight} quiet={player.playing} />
-      {/* The forecast starts after the records, so the year and months don't apply to it */}
-      {tab !== 'decisions' && (
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Segmented label="Year" value={year} onChange={setYear} options={BUSINESS_YEARS.map((y) => ({ value: y, label: String(y) }))} />
-            {client && <FilterChip label={`Client: ${client.name}`} onClear={() => setClientId(null)} />}
-            {expense && tab === 'overview' && <FilterChip label={`Expense: ${expense.name}`} onClear={() => setExpenseId(null)} />}
-          </div>
-          <PlayBar year={year} month={month} onSelect={selectMonth} playing={player.playing} onToggle={togglePlay} marks={marks} />
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <Segmented label="Year" value={year} onChange={setYear} options={BUSINESS_YEARS.map((y) => ({ value: y, label: String(y) }))} />
+          {client && <FilterChip label={`Client: ${client.name}`} onClear={() => setClientId(null)} />}
+          {expense && tab === 'overview' && <FilterChip label={`Expense: ${expense.name}`} onClear={() => setExpenseId(null)} />}
         </div>
-      )}
+        <PlayBar year={year} month={month} onSelect={selectMonth} playing={player.playing} onToggle={togglePlay} marks={marks} />
+      </div>
       <div key={tab} className="animate-fade-in">
         {views[tab]()}
       </div>
