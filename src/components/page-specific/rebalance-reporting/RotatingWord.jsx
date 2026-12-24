@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { isPrerender } from '../../../hooks/useLanding';
 
 /**
  * RotatingWord - shows each word for `interval` ms, then rolls to the next, in a loop.
@@ -11,6 +12,9 @@ const RotatingWord = ({ words, interval = 1000, className = '' }) => {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    // Not while react-snap saves the page: the saved HTML has to match the browser's first render,
+    // which has the first word, or React throws a hydration error and draws the page again
+    if (isPrerender) return undefined;
     const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => clearInterval(timer);
   }, [words.length, interval]);

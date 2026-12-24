@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { isPrerender } from '../../hooks/useLanding';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -71,8 +72,9 @@ const FeatureExplorer = ({ items, id = 'explorer', interval = 6000 }) => {
   const [touched, setTouched] = useState(false);
   const playing = inView && !paused && !touched && !reduceMotion;
 
+  // Not while react-snap saves the page, which has to hold the first item
   useEffect(() => {
-    if (!playing) return undefined;
+    if (!playing || isPrerender) return undefined;
     const timer = setTimeout(() => setActive((i) => (i + 1) % items.length), interval);
     return () => clearTimeout(timer);
   }, [playing, active, interval, items.length]);
