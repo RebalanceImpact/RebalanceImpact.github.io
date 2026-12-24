@@ -10,6 +10,7 @@ import { pageMetadata } from '../config/siteMetadata';
 import { articleCategories, getArticlesByCategory, getAllArticles } from '../data/esgArticles';
 // Pull the original articles directly from Markdown data store
 import { getRebalanceArticlesList } from '../data/articleContent';
+import { useLanding } from '../hooks/useLanding';
 
 // News & Media page schemas
 const newsMediaBreadcrumb = generateBreadcrumbSchema([
@@ -73,13 +74,15 @@ const CategoryFilter = ({ categories, activeCategory, onCategoryChange }) => {
   );
 };
 
-// Our own articles: the newest large on pine green, the rest as a ruled list beside it
+// Our own articles: the newest large on pine green, the rest as a ruled list beside it. The newest is
+// on the first screen, so on the landing page it is in view from the start.
 const TeamArticles = ({ articles }) => {
   const [first, ...rest] = articles;
+  const landing = useLanding();
   return (
     <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={landing ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -164,6 +167,7 @@ const NewsMediaPage = () => {
         <section className="py-20 md:py-28 bg-cream">
           <Container>
             <SectionHeading
+              opening
               title="From Our Team"
               subtitle="Articles by our team on reporting standards, regulation and what they mean in practice."
               layout="split"

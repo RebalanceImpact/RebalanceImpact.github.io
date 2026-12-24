@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import { Container } from '../../ui';
+import { Container, Rise } from '../../ui';
 import { JumpLinks } from '../../shared';
 
 /**
@@ -67,22 +67,21 @@ const AccountingAndTax = ({ content, links = [] }) => (
     <Container>
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-12 md:mb-16">
         <div className="lg:col-span-7">
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <Rise
+            as="h1"
+            y={12}
             className="font-display text-4xl md:text-5xl lg:text-6xl text-forest-deep leading-[1.1]"
           >
             {content.title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+          </Rise>
+          <Rise
+            as="p"
+            y={12}
+            delay={0.1}
             className="mt-6 text-lg text-charcoal-light leading-relaxed"
           >
             {content.intro}
-          </motion.p>
+          </Rise>
         </div>
         {links.length > 0 && <JumpLinks items={links} fill label="Services for" className="lg:col-span-5" />}
       </div>

@@ -6,6 +6,7 @@ import { Play, Maximize } from 'lucide-react';
  * and swaps to the video (with controls) once clicked.
  * A ref exposes playFrom(seconds), used for chapter links.
  * lightPoster: for pale posters, drops the dark gradient and sets the label in a dark pill.
+ * priority: for a player on the first screen, loads the poster straight away.
  */
 const VideoPlayer = forwardRef(({
   src,
@@ -13,6 +14,7 @@ const VideoPlayer = forwardRef(({
   title,
   duration,
   lightPoster = false,
+  priority = false,
   className = '',
 }, ref) => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -89,7 +91,7 @@ const VideoPlayer = forwardRef(({
           <img
             src={poster}
             alt={title}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           {!lightPoster && (

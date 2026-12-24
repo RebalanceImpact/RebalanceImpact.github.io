@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useSection } from '../../hooks/useSection';
+import { isPrerender } from '../../hooks/useLanding';
 import { SPROUT, LETTER_R, BOOK } from './logoPaths';
 
 const SHAPES = { leaf: SPROUT, r: LETTER_R };
@@ -34,7 +35,7 @@ const OpeningBook = ({ className, inView, delay, reduceMotion }) => (
     strokeLinejoin="round"
     className={`pointer-events-none absolute ${className}`}
     initial={reduceMotion ? false : 'closed'}
-    {...(inView ? { whileInView: 'open', viewport: { once: true, amount: 0.3 } } : { animate: 'open' })}
+    {...(!isPrerender && (inView ? { whileInView: 'open', viewport: { once: true, amount: 0.3 } } : { animate: 'open' }))}
   >
     {BOOK.pages.map((p) => (
       <motion.path
@@ -71,9 +72,9 @@ const LogoLine = ({ shape, className = '', inView = false, delay = 0.3 }) => {
 
   const draw = (extraDelay, duration) => ({
     initial: reduceMotion ? false : { pathLength: 0 },
-    ...(inView
+    ...(!isPrerender && (inView
       ? { whileInView: { pathLength: 1 }, viewport: { once: true, amount: 0.2 } }
-      : { animate: { pathLength: 1 } }),
+      : { animate: { pathLength: 1 } })),
     transition: { duration, ease: EASE, delay: delay + extraDelay },
   });
 

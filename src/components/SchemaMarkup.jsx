@@ -57,14 +57,6 @@ export const websiteSchema = {
   "publisher": {
     "@type": "Organization",
     "name": "Rebalance Impact"
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://www.rebalanceimpact.com/?search={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
   }
 };
 

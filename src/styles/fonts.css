@@ -9,3 +9,33 @@
 @import '@fontsource/plus-jakarta-sans/500.css';
 @import '@fontsource/plus-jakarta-sans/600.css';
 @import '@fontsource/plus-jakarta-sans/700.css';
+
+/* Stand-ins for the moment before these fonts arrive: ones the device already has, scaled to take up
+   the same space, so a title doesn't move onto another line and push the page down when the real font
+   loads. size-adjust compares the widths of this site's own headings and paragraphs in the two fonts;
+   the overrides are the real font's height above and below the line, divided by size-adjust. */
+@font-face {
+  font-family: 'DM Serif Display Stand-in';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
+  size-adjust: 107.06%;
+  ascent-override: 96.77%;
+  descent-override: 31.29%;
+  line-gap-override: 0%;
+}
+/* Android phones have Noto Serif instead of Times */
+@font-face {
+  font-family: 'DM Serif Display Stand-in Android';
+  src: local('Noto Serif'), local('NotoSerif');
+  size-adjust: 92.24%;
+  ascent-override: 112.32%;
+  descent-override: 36.32%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans Stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 105.09%;
+  ascent-override: 98.77%;
+  descent-override: 21.12%;
+  line-gap-override: 0%;
+}

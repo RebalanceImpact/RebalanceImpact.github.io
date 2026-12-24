@@ -6,6 +6,7 @@ import { HeroSection, CTABanner, Accordion, IndexList } from '../components/shar
 import SchemaMarkup, { newToESGFaqSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
 import { variants, transitions } from '../config/motion';
+import { useLanding } from '../hooks/useLanding';
 
 // New to ESG page schemas
 const newToESGBreadcrumb = generateBreadcrumbSchema([
@@ -80,6 +81,8 @@ const EsgPanels = ({ pillars }) => {
 };
 
 const NewToESGPage = () => {
+  const landing = useLanding();
+
   const esgPillars = [
     {
       title: 'Environmental',
@@ -161,12 +164,12 @@ const NewToESGPage = () => {
         breadcrumb={[{ label: 'New to ESG?' }]}
       />
 
-      {/* What is ESG Section */}
+      {/* What is ESG Section: on the first screen, so in view from the start on the landing page */}
       <section className="py-20 md:py-28 bg-cream">
         <Container>
           <motion.div
             variants={variants.fadeUp}
-            initial="hidden"
+            initial={landing ? false : 'hidden'}
             whileInView="visible"
             viewport={{ once: true }}
             transition={transitions.default}

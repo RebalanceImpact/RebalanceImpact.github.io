@@ -94,7 +94,7 @@ const DataKPIsPage = () => {
           {/* The links line up with the statement's frame, top and bottom (the frame sits below a
               margin that leaves room for its leaf, hence lg:mt-6) */}
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-            <AccentStatement className="lg:col-span-7 lg:flex lg:flex-col lg:justify-center">
+            <AccentStatement opening className="lg:col-span-7 lg:flex lg:flex-col lg:justify-center">
               We bring your financial and non-financial data together in one place, monitor it through
               interactive dashboards, and automate the routine work around it.
             </AccentStatement>

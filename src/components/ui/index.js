@@ -7,3 +7,4 @@ export { default as Card } from './Card';
 export { default as InkRule } from './InkRule';
 export { default as LogoLine, Sprout } from './LogoLine';
 export { default as AccentStatement } from './AccentStatement';
+export { default as Rise } from './Rise';
