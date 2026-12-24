@@ -145,6 +145,51 @@ function preloadFontsPlugin() {
   };
 }
 
+// The saved pages are complete without their scripts, but a browser that gets the scripts quickly runs
+// them before it draws anything, which keeps a phone waiting for a page it already has. This starts
+// them right after the first paint, and fetches them behind the stylesheet and the fonts.
+function scriptsAfterPaintPlugin() {
+  const loader = entry => `
+      (function () {
+        var started = false;
+        function start() {
+          if (!started) {
+            started = true;
+            import('${entry}');
+          }
+        }
+        // Nothing to look at yet: this is the empty page react-snap fills in and saves
+        if (!document.getElementById('root').hasChildNodes() || navigator.userAgent === 'ReactSnap') return start();
+        try {
+          new PerformanceObserver(function (list) {
+            if (list.getEntriesByName('first-contentful-paint').length) start();
+          }).observe({ type: 'paint', buffered: true });
+        } catch (e) { /* an older browser: the page load below starts them */ }
+        // A tab opened in the background isn't painted until it is looked at
+        window.addEventListener('load', function () {
+          setTimeout(start, document.hidden ? 0 : 1000);
+        });
+      }());
+    `;
+  return {
+    name: 'rebalance-scripts-after-paint',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        if (!bundle) return html; // the dev server
+        const [tag, entry] = html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/) || [];
+        if (!entry) throw new Error("The app's script tag was not found in the built page");
+        return {
+          html: html
+            .replace(tag, `<link rel="modulepreload" crossorigin href="${entry}">`)
+            .replaceAll('<link rel="modulepreload"', '<link rel="modulepreload" fetchpriority="low"'),
+          tags: [{ tag: 'script', children: loader(entry), injectTo: 'body' }],
+        };
+      },
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -153,6 +198,7 @@ export default defineConfig({
     sitemapPlugin(),
     movedPagesPlugin(),
     preloadFontsPlugin(),
+    scriptsAfterPaintPlugin(),
   ],
   build: {
     outDir: 'dist',
