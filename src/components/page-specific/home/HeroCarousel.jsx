@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Container, Button, LogoLine, Rise } from '../../ui';
 import { useSection } from '../../../hooks/useSection';
-import { useLanding } from '../../../hooks/useLanding';
+import { useLanding, isPrerender } from '../../../hooks/useLanding';
 
 const SLIDE_MS = 6500;
 const EASE = [0.16, 1, 0.3, 1];
@@ -93,9 +93,10 @@ const HeroCarousel = ({ slides }) => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
-  // Auto-advance; restarts whenever the slide changes, so a click gives the new slide its full time
+  // Auto-advance; restarts whenever the slide changes, so a click gives the new slide its full time.
+  // Not while react-snap saves the page, which has to hold the first slide.
   useEffect(() => {
-    if (!playing) return undefined;
+    if (!playing || isPrerender) return undefined;
     const timer = setTimeout(nextSlide, SLIDE_MS);
     return () => clearTimeout(timer);
   }, [playing, nextSlide, currentSlide]);
