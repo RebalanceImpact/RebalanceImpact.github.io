@@ -6,6 +6,7 @@ import { LogoLine } from '../components/ui';
 import SchemaMarkup, { organizationSchema, websiteSchema, generateWebPageSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
 import { sections } from '../config/sections';
+import { useLanding } from '../hooks/useLanding';
 
 /**
  * The front door (/): a choice between the two sections, shown on every visit. Only the two
@@ -62,6 +63,9 @@ const panels = [
 ];
 
 const ChoicePage = () => {
+  // On the landing page the panels are there from the first paint and their text rises into place
+  const landing = useLanding();
+
   return (
     <PageWrapper>
       <SEOHead
@@ -82,7 +86,7 @@ const ChoicePage = () => {
             return (
               <motion.div
                 key={panel.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={landing ? false : { opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + index * 0.15, duration: 0.6 }}
                 className={`
@@ -100,7 +104,10 @@ const ChoicePage = () => {
                 <Link to={home} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-10" />
 
                 <div className="relative z-20 pointer-events-none w-full flex items-center px-6 sm:px-10 lg:px-14 xl:px-20 pt-14 pb-36">
-                  <div className="max-w-lg">
+                  <div
+                    className={`max-w-lg ${landing ? 'rise-in' : ''}`}
+                    style={landing ? { '--rise-y': '24px', animationDuration: '0.8s', animationDelay: `${index * 0.12}s` } : undefined}
+                  >
                     <h2 className="font-display text-5xl md:text-6xl leading-none">
                       {panel.label}
                     </h2>

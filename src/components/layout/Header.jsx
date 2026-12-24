@@ -105,7 +105,9 @@ const Header = () => {
                 className="flex items-center gap-3 group"
               >
                 <img
-                  src={isScrolled ? "/assets/images/small_white.png" : "/assets/images/small_transparent.png"}
+                  src={isScrolled ? "/assets/images/logo-white.png" : "/assets/images/logo-green.png"}
+                  width="189"
+                  height="160"
                   alt="Rebalance Impact"
                   className="h-10 w-auto rounded-md transition-transform duration-300 group-hover:scale-105"
                   onError={(e) => {

@@ -5,6 +5,7 @@ import { IndexList, JumpLinks } from '../../components/shared';
 import { TaxPageOpener, ProcessSteps, FaqSection, OtherPagePrompt } from '../../components/page-specific/tax-accounting';
 import SchemaMarkup, { accountingServiceSchema, generateWebPageSchema, generateBreadcrumbSchema, generateFaqSchema } from '../../components/SchemaMarkup';
 import { pageMetadata } from '../../config/siteMetadata';
+import { useLanding } from '../../hooks/useLanding';
 import { BUSINESS_PATH, FREELANCERS_PATH, businessPage, practiceAreas, cfoEngagement, businessFaqs } from '../../data/taxAccounting';
 
 /**
@@ -36,19 +37,24 @@ const fadeUp = {
 };
 
 // One practice area: its name and what it covers on the left, held in view on wide screens, and
-// its four services on the right, numbered on from the area before (01 to 12 in all)
-const PracticeArea = ({ area, start }) => (
-  <section id={area.id} className="grid lg:grid-cols-12 gap-x-12 gap-y-8 scroll-mt-8">
-    <motion.div {...fadeUp} className="lg:col-span-4 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] self-start">
-      <h2 className="font-display font-normal text-3xl md:text-4xl text-forest-deep leading-tight text-balance">{area.title}</h2>
-      <p className="mt-4 text-charcoal-light leading-relaxed">{area.intro}</p>
-    </motion.div>
-    <div className="lg:col-span-8">
-      <IndexList items={area.services} start={start} titleAs="h3" className="border-b border-forest-deep/15" />
-      {area.also && <p className="mt-6 text-charcoal-light leading-relaxed">{area.also}</p>}
-    </div>
-  </section>
-);
+// its four services on the right, numbered on from the area before (01 to 12 in all). The first
+// area's name is on the first screen, so on the landing page it is in view from the start.
+const PracticeArea = ({ area, start }) => {
+  const opening = useLanding() && start === 1;
+
+  return (
+    <section id={area.id} className="grid lg:grid-cols-12 gap-x-12 gap-y-8 scroll-mt-8">
+      <motion.div {...fadeUp} {...(opening && { initial: false })} className="lg:col-span-4 lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] self-start">
+        <h2 className="font-display font-normal text-3xl md:text-4xl text-forest-deep leading-tight text-balance">{area.title}</h2>
+        <p className="mt-4 text-charcoal-light leading-relaxed">{area.intro}</p>
+      </motion.div>
+      <div className="lg:col-span-8">
+        <IndexList items={area.services} start={start} titleAs="h3" className="border-b border-forest-deep/15" />
+        {area.also && <p className="mt-6 text-charcoal-light leading-relaxed">{area.also}</p>}
+      </div>
+    </section>
+  );
+};
 
 // Where each area's numbering starts: 1, 5, 9
 const areaStarts = practiceAreas.reduce((starts, area, i) => [...starts, i ? starts[i - 1] + practiceAreas[i - 1].services.length : 1], []);

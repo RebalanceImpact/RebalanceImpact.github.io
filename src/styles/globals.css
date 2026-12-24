@@ -39,9 +39,9 @@
   /* Easing used across the site: a slow, even ink-stroke rather than a bounce */
   --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Fonts */
-  --font-display: 'DM Serif Display', serif;
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  /* Fonts, each with its stand-ins (fonts.css) */
+  --font-display: 'DM Serif Display', 'DM Serif Display Stand-in', 'DM Serif Display Stand-in Android', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Stand-in', sans-serif;
 
   /* Animations */
   --animate-fade-up: fadeUp 0.6s ease-out forwards;
@@ -223,6 +223,19 @@
     background-clip: text;
     color: transparent;
   }
+}
+
+/* The top of the landing page rising into place (Rise, HeroCarousel, ChoicePage). It runs from the
+   first paint, without waiting for scripts, and only moves: text that starts see-through counts as
+   missing until it has faded in. "backwards" holds it at its starting point during the delay, then
+   lets go, so framer-motion can move it later on. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+@keyframes rise-in {
+  from { transform: translateY(var(--rise-y, 16px)); }
 }
 
 /* A small square travelling along a line, in the automation diagrams (FeatureExplorer) */

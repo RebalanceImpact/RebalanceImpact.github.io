@@ -34,8 +34,9 @@ const ArticlePage = () => {
   return (
     <PageWrapper>
       <SEOHead
-        title={`${article.title} | Rebalance Impact`}
-        description={article.blurb}
+        title={`${article.seoTitle || article.title} | Rebalance Impact`}
+        description={article.seoDescription || article.blurb}
+        ogTitle={article.title}
         canonicalPath={`/insights/${slug}/`}
       />
       <SchemaMarkup schemas={[articleSchema]} />

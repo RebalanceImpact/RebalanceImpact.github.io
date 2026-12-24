@@ -4,6 +4,7 @@ export const articles = [
   {
     slug: 'navigating-new-scope-2-guidance',
     title: 'Navigating the New Scope 2 Guidance',
+    seoDescription: "How the GHG Protocol's shift to hourly matching and geographic deliverability closes greenwashing loopholes, and what it means for your energy strategy.",
     category: 'Original Insight',
     datePublished: '2026-03-20',
     author: 'Rebalance Impact',
@@ -99,6 +100,7 @@ The Greenhouse Gas Protocol aims to finalize these standards by 2027 with the ea
   {
     slug: 'private-non-listed-companies-and-ISSB',
     title: 'Private Companies and ISSB: How IFRS Impacts ESG in SA',
+    seoTitle: 'ISSB & Private Companies in South Africa',
     category: 'Original Insight',
     datePublished: '2026-04-15',
     author: 'Rebalance Impact',
@@ -311,6 +313,8 @@ The Greenhouse Gas Protocol aims to finalize these standards by 2027 with the ea
   {
     slug: 'issb-compliance-private-schools-south-africa',
     title: 'Is Your School Compliant with ISSB? Sustainability Reporting for Private Education Institutions',
+    seoTitle: 'ISSB for Private Schools in South Africa',
+    seoDescription: 'How ISSB standards (IFRS S1 and S2) affect private schools in South Africa, and how ESG reporting can help secure green finance and build trust.',
     category: 'Original Insight',
     datePublished: '2026-04-28',
     author: 'Rebalance Impact',
@@ -460,6 +464,8 @@ The Greenhouse Gas Protocol aims to finalize these standards by 2027 with the ea
   {
     slug: 'ghg-protocol-2026-scope-3-updates-guide',
     title: 'Navigating the GHG Protocol 2026 Scope 3 Updates',
+    seoTitle: 'GHG Protocol Scope 3 Updates for 2026',
+    seoDescription: 'The GHG Protocol is moving to an auditable, financial-grade system. A guide to the four main 2026 Scope 3 changes, including the new Category 16.',
     category: 'Original Insight',
     datePublished: '2026-05-15',
     author: 'Rebalance Impact',
@@ -640,6 +646,8 @@ The Greenhouse Gas Protocol aims to finalize these standards by 2027 with the ea
   {
     slug: 'it-systems-sustainability-assurance-issa-5000',
     title: 'IT Systems & Sustainability Assurance: Getting Audit-Ready for ISSA 5000',
+    seoTitle: 'Audit-Ready IT Systems for ISSA 5000',
+    seoDescription: 'Why a calibrated meter is no longer enough evidence under ISSA 5000, and how to make automated ESG data systems audit-ready before December 2027 year-ends.',
     category: 'Original Insight',
     datePublished: '2026-09-29',
     author: 'Rebalance Impact',

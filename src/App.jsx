@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 
 import { Header, Footer } from './components/layout';
 import { trackPageView } from './config/analytics';
+import { endLanding } from './hooks/useLanding';
 
 // Pages
 import ChoicePage from './pages/ChoicePage';
@@ -63,7 +64,7 @@ function ScrollToTop() {
 }
 
 // A retired page forwards to its replacement, keeping any #section in the link.
-// (Hard loads of /sustainable-reporting/ are forwarded by public/sustainable-reporting/index.html.)
+// (Hard loads of /sustainable-reporting/ are forwarded by a small page: movedPages in vite.config.js.)
 function Forward({ to }) {
   const { hash } = useLocation();
   return <Navigate to={`${to}${hash}`} replace />;
@@ -71,6 +72,11 @@ function Forward({ to }) {
 
 function App() {
   const location = useLocation();
+
+  // The first page is on screen: pages from here on make their entrance with framer-motion
+  useEffect(() => {
+    endLanding();
+  }, []);
 
   // Track page views for SPA navigation
   useEffect(() => {

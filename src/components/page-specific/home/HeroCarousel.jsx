@@ -1,40 +1,82 @@
 import { Fragment, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { Container, Button, LogoLine } from '../../ui';
+import { Container, Button, LogoLine, Rise } from '../../ui';
 import { useSection } from '../../../hooks/useSection';
+import { useLanding } from '../../../hooks/useLanding';
 
 const SLIDE_MS = 6500;
 const EASE = [0.16, 1, 0.3, 1];
+const TITLE = 'font-display text-4xl md:text-6xl xl:text-7xl text-white leading-[1.05] max-w-4xl text-balance';
+const WORD = 'inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]';
+const LINE = 'mt-8 flex gap-5 max-w-2xl';
+const LINE_TEXT = 'text-lg md:text-xl text-sand-light/90 leading-relaxed';
+const COPY = 'before:content-[attr(data-text)]';
 
-/** A title whose words rise into place one after another, each from behind its own mask. */
-const RisingTitle = ({ text, reduceMotion }) => (
-  <h1
-    aria-label={text}
-    className="font-display text-4xl md:text-6xl xl:text-7xl text-white leading-[1.05] max-w-4xl text-balance"
-  >
-    {text.split(' ').map((word, i) => (
-      <Fragment key={`${word}-${i}`}>
-        <span aria-hidden="true" className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
-          <motion.span
-            className="inline-block"
-            initial={reduceMotion ? false : { y: '110%' }}
-            animate={{ y: '0%' }}
-            exit={reduceMotion ? undefined : { y: '-110%', transition: { duration: 0.35, ease: [0.65, 0, 0.35, 1] } }}
-            transition={{ delay: 0.15 + i * 0.06, duration: 0.8, ease: EASE }}
-          >
-            {word}
-          </motion.span>
-        </span>{' '}
-      </Fragment>
-    ))}
-  </h1>
+/**
+ * One slide: a title whose words rise into place one after another, each from behind its own mask,
+ * then a line of text and a button. The slide the visitor lands on comes with the page, so its words
+ * rise with CSS from the first paint and its text and button are in view all along (see useLanding).
+ */
+const Slide = ({ slide, reduceMotion }) => {
+  const landing = useLanding();
+
+  return (
+    <>
+      <h1 aria-label={slide.title} className={TITLE}>
+        {slide.title.split(' ').map((word, i) => (
+          <Fragment key={`${word}-${i}`}>
+            <span aria-hidden="true" className={WORD}>
+              <motion.span
+                className={`inline-block ${landing ? 'rise-in' : ''}`}
+                style={landing ? { '--rise-y': '110%', animationDuration: '0.8s', animationDelay: `${i * 0.06}s` } : undefined}
+                initial={landing || reduceMotion ? false : { y: '110%' }}
+                animate={{ y: '0%' }}
+                exit={reduceMotion ? undefined : { y: '-110%', transition: { duration: 0.35, ease: [0.65, 0, 0.35, 1] } }}
+                transition={{ delay: 0.15 + i * 0.06, duration: 0.8, ease: EASE }}
+              >
+                {word}
+              </motion.span>
+            </span>{' '}
+          </Fragment>
+        ))}
+      </h1>
+      <Rise delay={landing ? 0.1 : 0.55} duration={0.7} exit={{ opacity: 0, transition: { duration: 0.25 } }} className={LINE}>
+        <span aria-hidden="true" className="mt-3.5 w-8 h-px bg-accent-soft flex-shrink-0" />
+        <p className={LINE_TEXT}>{slide.subtitle}</p>
+      </Rise>
+      <Rise delay={landing ? 0.2 : 0.7} duration={0.7} exit={{ opacity: 0, transition: { duration: 0.2 } }} className="mt-10">
+        <Button href={slide.ctaHref} variant="primary" size="large" icon={ArrowRight}>
+          {slide.ctaText}
+        </Button>
+      </Rise>
+    </>
+  );
+};
+
+/** The space a slide takes up, with nothing to see. Its words are attributes, so the page's text isn't repeated. */
+const SlideSpace = ({ slide }) => (
+  <div aria-hidden="true" className="invisible col-start-1 row-start-1">
+    <p className={TITLE}>
+      {slide.title.split(' ').map((word, i) => (
+        <Fragment key={`${word}-${i}`}><span data-text={word} className={`${WORD} ${COPY}`} />{' '}</Fragment>
+      ))}
+    </p>
+    <div className={LINE}>
+      <span className="w-8 flex-shrink-0" />
+      <p data-text={slide.subtitle} className={`${LINE_TEXT} ${COPY}`} />
+    </div>
+    <div className="mt-10">
+      <Button tabIndex={-1} size="large" icon={ArrowRight}><span data-text={slide.ctaText} className={COPY} /></Button>
+    </div>
+  </div>
 );
 
 /**
  * Full-width hero carousel for the section home pages.
  * slides: [{ title, subtitle, ctaText, ctaHref }]. Numbered tabs along the bottom fill as each
  * slide plays; hovering or focusing the hero pauses it, and with reduced motion it stays still.
+ * The hero is always as tall as its tallest slide, so the page below stays put as they change.
  */
 const HeroCarousel = ({ slides }) => {
   const reduceMotion = useReducedMotion();
@@ -79,37 +121,21 @@ const HeroCarousel = ({ slides }) => {
       <div className="relative z-10 min-h-[80vh] md:min-h-[86vh] flex flex-col">
         <div className="flex-1 flex items-center pt-[var(--header-h)]">
           <Container className="w-full py-16">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentSlide}
-                initial={{ opacity: 1 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 1, transition: { duration: 0.45 } }}
-              >
-                <RisingTitle text={slide.title} reduceMotion={reduceMotion} />
-                <motion.div
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, transition: { duration: 0.25 } }}
-                  transition={{ delay: 0.55, duration: 0.7, ease: EASE }}
-                  className="mt-8 flex gap-5 max-w-2xl"
-                >
-                  <span aria-hidden="true" className="mt-3.5 w-8 h-px bg-accent-soft flex-shrink-0" />
-                  <p className="text-lg md:text-xl text-sand-light/90 leading-relaxed">{slide.subtitle}</p>
-                </motion.div>
-                <motion.div
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                  transition={{ delay: 0.7, duration: 0.7, ease: EASE }}
-                  className="mt-10"
-                >
-                  <Button href={slide.ctaHref} variant="primary" size="large" icon={ArrowRight}>
-                    {slide.ctaText}
-                  </Button>
-                </motion.div>
-              </motion.div>
-            </AnimatePresence>
+            <div className="grid grid-cols-1">
+              {slides.map((s) => <SlideSpace key={s.title} slide={s} />)}
+              <div className="col-start-1 row-start-1 self-center">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentSlide}
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 1, transition: { duration: 0.45 } }}
+                  >
+                    <Slide slide={slide} reduceMotion={reduceMotion} />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
           </Container>
         </div>
 

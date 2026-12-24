@@ -1,10 +1,9 @@
-import { motion } from 'framer-motion';
 import { ChevronRight, Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Container from '../ui/Container';
 import LogoLine from '../ui/LogoLine';
 import Button from '../ui/Button';
-import { variants, transitions } from '../../config/motion';
+import Rise from '../ui/Rise';
 import { useSection } from '../../hooks/useSection';
 
 /**
@@ -52,11 +51,12 @@ const HeroSection = ({
       >
         {/* Breadcrumb for inner pages */}
         {!isHome && breadcrumb && (
-          <motion.nav
+          <Rise
+            as="nav"
             aria-label="Breadcrumb"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
+            y={-10}
+            delay={0.2}
+            duration={0.4}
             className="mb-8"
           >
             <ol className="flex flex-wrap items-center gap-2 text-sand-light/75 text-sm">
@@ -85,15 +85,12 @@ const HeroSection = ({
                 </li>
               ))}
             </ol>
-          </motion.nav>
+          </Rise>
         )}
 
         {/* Title */}
-        <motion.h1
-          variants={variants.fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={transitions.default}
+        <Rise
+          as="h1"
           className={`
             font-display text-white leading-[1.08] text-balance
             ${isHome ? 'text-4xl md:text-5xl lg:text-6xl xl:text-7xl' : 'text-4xl md:text-5xl lg:text-6xl'}
@@ -101,17 +98,11 @@ const HeroSection = ({
           `}
         >
           {title}
-        </motion.h1>
+        </Rise>
 
         {/* Subtitle, set off by a short kaba rule */}
         {subtitle && (
-          <motion.div
-            variants={variants.fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ ...transitions.default, delay: 0.1 }}
-            className="mt-8 flex gap-5 max-w-2xl"
-          >
+          <Rise delay={0.1} className="mt-8 flex gap-5 max-w-2xl">
             <span aria-hidden="true" className="mt-3.5 w-8 h-px bg-accent-soft flex-shrink-0" />
             <p
               className={`
@@ -121,22 +112,16 @@ const HeroSection = ({
             >
               {subtitle}
             </p>
-          </motion.div>
+          </Rise>
         )}
 
         {/* CTA Button */}
         {ctaText && ctaHref && (
-          <motion.div
-            variants={variants.fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ ...transitions.default, delay: 0.2 }}
-            className="mt-10"
-          >
+          <Rise delay={0.2} className="mt-10">
             <Button href={ctaHref} variant="primary" size={isHome ? 'large' : 'default'}>
               {ctaText}
             </Button>
-          </motion.div>
+          </Rise>
         )}
 
         {/* Custom children content */}

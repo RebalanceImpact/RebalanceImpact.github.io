@@ -56,7 +56,7 @@ const AboutPage = () => {
       {/* Mission Statement */}
       <section className="py-20 md:py-28 bg-cream">
         <Container>
-          <AccentStatement size="large" className="max-w-4xl">
+          <AccentStatement opening size="large" className="max-w-4xl">
             {content.mission}
           </AccentStatement>
         </Container>

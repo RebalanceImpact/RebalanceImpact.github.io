@@ -7,6 +7,7 @@ import {
 } from '../../components/page-specific/tax-accounting';
 import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema, generateFaqSchema } from '../../components/SchemaMarkup';
 import { pageMetadata } from '../../config/siteMetadata';
+import { useLanding } from '../../hooks/useLanding';
 import {
   FREELANCERS_PATH, BUSINESS_PATH, freelancersPage,
   ownYourMoney, whoItsFor, individualServices, whatToSend, individualProcess, individualKeyDates, individualFaqs,
@@ -41,28 +42,20 @@ const fadeUp = (index = 0) => ({
   transition: { delay: index * 0.08, duration: 0.45 },
 });
 
-const TaxFreelancersPage = () => (
-  <PageWrapper>
-    <SEOHead
-      title={pageMetadata.taxFreelancers.title}
-      description={pageMetadata.taxFreelancers.description}
-      canonicalPath={FREELANCERS_PATH}
-    />
-    <SchemaMarkup schemas={[pageSchema, faqSchema]} />
+// "Your work, your money" starts on the first screen of wider devices, so on the landing page it is in
+// view from the start (see useLanding)
+const YourMoney = () => {
+  const landing = useLanding();
 
-    <TaxPageOpener id="freelancers-and-individuals" title={freelancersPage.title} intro={freelancersPage.intro}>
-      <JumpLinks items={freelancersPage.jumps} layout="row" label="On this page" />
-    </TaxPageOpener>
-
-    {/* Your work, your money */}
+  return (
     <section id="your-money" className="py-20 md:py-28 bg-sand-light">
       <Container>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-            <SectionHeading title={ownYourMoney.title} subtitle={ownYourMoney.intro} align="left" className="mb-10" />
+            <SectionHeading opening title={ownYourMoney.title} subtitle={ownYourMoney.intro} align="left" className="mb-10" />
             <ol className="space-y-6">
               {ownYourMoney.points.map((point, index) => (
-                <motion.li key={point.title} {...fadeUp(index * 0.5)} className="flex gap-4">
+                <motion.li key={point.title} {...fadeUp(index * 0.5)} {...(landing && { initial: false })} className="flex gap-4">
                   <span className="w-9 h-9 border border-accent text-accent font-semibold text-sm flex items-center justify-center flex-shrink-0">
                     {index + 1}
                   </span>
@@ -78,6 +71,23 @@ const TaxFreelancersPage = () => (
         </div>
       </Container>
     </section>
+  );
+};
+
+const TaxFreelancersPage = () => (
+  <PageWrapper>
+    <SEOHead
+      title={pageMetadata.taxFreelancers.title}
+      description={pageMetadata.taxFreelancers.description}
+      canonicalPath={FREELANCERS_PATH}
+    />
+    <SchemaMarkup schemas={[pageSchema, faqSchema]} />
+
+    <TaxPageOpener id="freelancers-and-individuals" title={freelancersPage.title} intro={freelancersPage.intro}>
+      <JumpLinks items={freelancersPage.jumps} layout="row" label="On this page" />
+    </TaxPageOpener>
+
+    <YourMoney />
 
     {/* Who we work with */}
     <section id="who-its-for" className="py-20 md:py-28 bg-cream">

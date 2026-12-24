@@ -47,7 +47,9 @@ const Footer = () => {
           <motion.div variants={itemVariants} className="lg:col-span-1">
             <Link to={section ? section.home : '/'} className="flex items-center gap-3 mb-6">
               <img
-                src="/assets/images/small_white.png"
+                src="/assets/images/logo-white.png"
+                width="189"
+                height="160"
                 alt="Rebalance Impact"
                 className="h-10 w-auto"
                 onError={(e) => {

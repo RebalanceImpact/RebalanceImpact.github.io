@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { Rise } from '../ui';
 
 const COLUMNS = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4' };
 
@@ -44,12 +44,12 @@ const JumpLinks = ({ items, layout = 'stack', fill = false, label, className = '
             </span>
           );
           return (
-            <motion.li
+            <Rise
+              as="li"
               key={item.href}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
+              inView
+              y={14}
+              delay={index * 0.1}
               className={`flex border-b border-forest-deep/15 ${row ? 'md:border-t' : ''} ${fill ? 'flex-1' : ''}`}
             >
               {onPage ? (
@@ -61,7 +61,7 @@ const JumpLinks = ({ items, layout = 'stack', fill = false, label, className = '
                   {content}
                 </Link>
               )}
-            </motion.li>
+            </Rise>
           );
         })}
       </ul>

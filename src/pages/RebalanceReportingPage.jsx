@@ -7,7 +7,7 @@ import {
   Shield, Globe, FileCheck,
 } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card, Button, InkRule, LogoLine, AccentStatement } from '../components/ui';
+import { Container, SectionHeading, Card, Button, InkRule, LogoLine, AccentStatement, Rise } from '../components/ui';
 import CTABanner from '../components/shared/CTABanner';
 import IndexList from '../components/shared/IndexList';
 import VideoPlayer from '../components/shared/VideoPlayer';
@@ -16,7 +16,6 @@ import StepViewer from '../components/page-specific/rebalance-reporting/StepView
 import RotatingWord from '../components/page-specific/rebalance-reporting/RotatingWord';
 import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
-import { variants, transitions } from '../config/motion';
 import {
   rebalanceReportingImages,
   reportTypes,
@@ -287,12 +286,7 @@ const RebalanceReportingPage = () => {
         <LogoLine shape="r" delay={0.8} className="hidden lg:block text-white/[0.08] w-[24rem] -left-12 top-36" />
 
         <Container className="relative z-10 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)] pb-44 md:pb-64 text-center">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={variants.fadeUp}
-            transition={transitions.default}
-          >
+          <Rise>
             <div className={`w-20 h-20 md:w-24 md:h-24 mx-auto mb-8 rounded-md ${ICON_TILE} shadow-lg flex items-center justify-center`}>
               <img
                 src={rebalanceReportingImages.logoMark}
@@ -344,19 +338,14 @@ const RebalanceReportingPage = () => {
                 );
               })}
             </div>
-          </motion.div>
+          </Rise>
         </Container>
       </section>
 
       {/* Video, overlapping the hero */}
       <section id="video" className="relative z-10 -mt-32 md:-mt-48 pb-16 md:pb-20 bg-transparent scroll-mt-28">
         <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...transitions.default, delay: 0.2 }}
-            className="max-w-5xl mx-auto"
-          >
+          <Rise y={40} delay={0.2} className="max-w-5xl mx-auto">
             {/* Keyed so a switch stops the other video and shows the new poster */}
             <VideoPlayer
               key={reportType}
@@ -366,6 +355,7 @@ const RebalanceReportingPage = () => {
               title={video.title}
               duration={video.duration}
               lightPoster
+              priority
               className="shadow-2xl ring-1 ring-black/5"
             />
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
@@ -385,7 +375,7 @@ const RebalanceReportingPage = () => {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </Rise>
         </Container>
       </section>
 

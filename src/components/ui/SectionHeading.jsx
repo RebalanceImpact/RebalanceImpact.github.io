@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { variants, transitions } from '../../config/motion';
 import InkRule from './InkRule';
 import { Sprout } from './LogoLine';
+import { useLanding } from '../../hooks/useLanding';
 
 /**
  * SectionHeading component: consistent section title treatment.
@@ -11,6 +12,8 @@ import { Sprout } from './LogoLine';
  * (mark={false} to drop it).
  * layout="split": the title on the left and the subtitle on the right, under a full-width rule,
  * for an asymmetric, editorial start to a section.
+ * opening: for the first heading under a page's header. On the landing page it is in view from the
+ * first paint instead of fading in (see useLanding).
  */
 const SectionHeading = ({
   title,
@@ -22,8 +25,12 @@ const SectionHeading = ({
   layout = 'stack',
   mark = true,
   animate = true,
+  opening = false,
   className = '',
 }) => {
+  const landing = useLanding();
+  const moves = animate && !(opening && landing);
+
   const alignments = {
     left: 'text-left',
     center: 'text-center mx-auto',
@@ -68,8 +75,8 @@ const SectionHeading = ({
     },
   };
 
-  const Wrapper = animate ? motion.div : 'div';
-  const wrapperProps = animate
+  const Wrapper = moves ? motion.div : 'div';
+  const wrapperProps = moves
     ? {
         initial: 'hidden',
         whileInView: 'visible',

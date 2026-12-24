@@ -1,5 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Sprout } from './LogoLine';
+import Rise from './Rise';
+import { useLanding, isPrerender } from '../../hooks/useLanding';
 
 const EASE = [0.65, 0, 0.35, 1];
 
@@ -34,16 +36,29 @@ const rise = {
  * draws itself in when it is scrolled to. The rules run a little past each corner, like drafting
  * lines, and the leaf from the logo grows out of the top rule.
  * size: 'small', 'medium' or 'large'. theme: 'light' (on paper) or 'dark' (on pine green).
- * note: a smaller line under the statement. Not a blockquote: the site's global styles turn a
- * blockquote's parent into a grid (see the prose styles in globals.css).
+ * note: a smaller line under the statement.
+ * opening: for a statement right under a page's title. On the landing page its text is in view from
+ * the first paint (see useLanding), and only the frame draws itself in.
+ * Not a blockquote: the site's global styles turn a blockquote's parent into a grid (see the prose
+ * styles in globals.css).
  */
-const AccentStatement = ({ children, note, size = 'medium', theme = 'light', className = '' }) => {
+const AccentStatement = ({ children, note, size = 'medium', theme = 'light', opening = false, className = '' }) => {
   const reduceMotion = useReducedMotion();
+  const landing = useLanding();
   const t = THEMES[theme];
   const s = SIZES[size];
-  const play = reduceMotion
-    ? {}
-    : { initial: 'hidden', whileInView: 'visible', viewport: { once: true, amount: 0.4 } };
+  // With reduced motion it still has to be told to show: the page was saved with it hidden
+  const play = {
+    initial: reduceMotion ? false : 'hidden',
+    whileInView: isPrerender ? undefined : 'visible',
+    viewport: { once: true, amount: 0.4 },
+  };
+  const text = (
+    <>
+      <p className={`font-sans font-light tracking-[-0.01em] text-balance ${s.text} ${t.text}`}>{children}</p>
+      {note && <p className={`mt-5 text-base md:text-lg leading-relaxed ${t.note}`}>{note}</p>}
+    </>
+  );
 
   return (
     <motion.div {...play} className={`relative mt-6 ${className}`}>
@@ -57,10 +72,9 @@ const AccentStatement = ({ children, note, size = 'medium', theme = 'light', cla
           <Sprout className={`block w-full ${t.leaf}`} />
         </motion.span>
       </div>
-      <motion.div variants={rise} className={`relative ${s.pad}`}>
-        <p className={`font-sans font-light tracking-[-0.01em] text-balance ${s.text} ${t.text}`}>{children}</p>
-        {note && <p className={`mt-5 text-base md:text-lg leading-relaxed ${t.note}`}>{note}</p>}
-      </motion.div>
+      {opening && landing
+        ? <Rise delay={0.2} duration={0.8} className={`relative ${s.pad}`}>{text}</Rise>
+        : <motion.div variants={rise} className={`relative ${s.pad}`}>{text}</motion.div>}
     </motion.div>
   );
 };

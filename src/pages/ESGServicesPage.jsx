@@ -7,6 +7,7 @@ import SchemaMarkup, { esgServicesSchema, professionalServiceSchema, generateWeb
 import { pageMetadata } from '../config/siteMetadata';
 import { sections } from '../config/sections';
 import { variants, transitions } from '../config/motion';
+import { useLanding } from '../hooks/useLanding';
 import { coreServices } from '../data/services';
 import { motion } from 'framer-motion';
 
@@ -26,13 +27,15 @@ const reasons = [
   { title: 'Support that continues after the first report' },
 ];
 
-// One service: the text on one side, the picture on the other, swapping sides down the page
+// One service: the text on one side, the picture on the other, swapping sides down the page.
+// The first one's text is on the first screen, so on the landing page it is in view from the start.
 const ServiceRow = ({ service, index }) => {
   const flip = index % 2 !== 0;
+  const opening = useLanding() && index === 0;
   return (
     <article className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={opening ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.7, ease: EASE }}
@@ -132,7 +135,7 @@ const ESGServicesPage = () => {
       {/* Core Services Section */}
       <section className="py-24 md:py-32 bg-cream overflow-x-clip">
         <Container>
-          <SectionHeading title="What We Offer" layout="split" className="mb-16 md:mb-24" />
+          <SectionHeading opening title="What We Offer" layout="split" className="mb-16 md:mb-24" />
 
           <div className="space-y-24 md:space-y-32">
             {coreServices.map((service, index) => (

@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { isPrerender } from '../../hooks/useLanding';
 
 /**
  * A hairline that draws itself in from the left when it scrolls into view, with a small
@@ -15,7 +16,7 @@ const InkRule = ({ theme = 'light', mark = true, className = '' }) => {
       <motion.span
         className={`absolute inset-0 origin-left ${line}`}
         initial={reduceMotion ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
+        whileInView={isPrerender ? undefined : { scaleX: 1 }}
         viewport={{ once: true, amount: 1 }}
         transition={{ duration: 1.2, ease: [0.65, 0, 0.35, 1] }}
       />
