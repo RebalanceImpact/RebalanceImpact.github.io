@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { practiceAreas } from '../data/taxAccounting';
 
 // Organization schema - used site-wide
 export const organizationSchema = {
@@ -8,7 +9,7 @@ export const organizationSchema = {
   "alternateName": "Rebalance Impact Consulting",
   "url": "https://www.rebalanceimpact.com",
   "logo": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
-  "description": "Expert ESG consulting services combining climate research, financial expertise, and environmental data to deliver practical sustainable solutions for businesses.",
+  "description": "Chartered Accountants, registered tax practitioners and Environmental Scientists: sustainability reporting, data and strategy, and accounting, tax and CFO services for growing businesses, freelancers and individuals in South Africa.",
   "sameAs": [
     "https://www.linkedin.com/company/rebalance-impact"
   ],
@@ -18,26 +19,31 @@ export const organizationSchema = {
     "email": "info@rebalanceimpact.com",
     "availableLanguage": ["English"]
   },
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "ZA"
-  },
-  "areaServed": {
-    "@type": "GeoCircle",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": -33.9249,
-      "longitude": 18.4241
-    },
-    "geoRadius": "5000"
-  },
+  "address": [
+    { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+    { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA" }
+  ],
+  "areaServed": [
+    { "@type": "City", "name": "Cape Town" },
+    { "@type": "City", "name": "Johannesburg" }
+  ],
   "knowsAbout": [
     "ESG Consulting",
+    "Annual & Integrated Reporting",
     "Sustainability Reporting",
     "Climate Risk Assessment",
     "Environmental Data Analytics",
     "Carbon Footprint Analysis",
-    "Sustainable Finance"
+    "Sustainable Finance",
+    "Accounting",
+    "Bookkeeping",
+    "Annual Financial Statements",
+    "South African Tax",
+    "Tax Advisory",
+    "Company Valuations",
+    "Fractional CFO",
+    "Payroll",
+    "Company Secretarial Services"
   ]
 };
 
@@ -47,7 +53,7 @@ export const websiteSchema = {
   "@type": "WebSite",
   "name": "Rebalance Impact",
   "url": "https://www.rebalanceimpact.com",
-  "description": "ESG Consulting & Sustainable Solutions",
+  "description": "Sustainability, Tax & Accounting",
   "publisher": {
     "@type": "Organization",
     "name": "Rebalance Impact"
@@ -72,7 +78,7 @@ export const esgServicesSchema = {
     "name": "Rebalance Impact"
   },
   "name": "ESG Consulting Services",
-  "description": "Comprehensive Environmental, Social, and Governance consulting services including sustainability reporting, climate risk assessment, and ESG data analytics.",
+  "description": "Environmental, Social and Governance consulting services, including sustainability reporting, climate risk assessment and ESG data analytics.",
   "areaServed": {
     "@type": "Country",
     "name": "South Africa"
@@ -85,8 +91,8 @@ export const esgServicesSchema = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Sustainability Reporting",
-          "description": "Expert guidance on ESG reporting frameworks including GRI, SASB, and TCFD compliance."
+          "name": "Annual & Integrated Reporting",
+          "description": "Expert guidance on integrated, annual and sustainability reporting, including GRI, ISSB, SASB and TCFD compliance."
         }
       },
       {
@@ -94,7 +100,7 @@ export const esgServicesSchema = {
         "itemOffered": {
           "@type": "Service",
           "name": "Climate Risk Assessment",
-          "description": "Comprehensive analysis of climate-related risks and opportunities for your business."
+          "description": "Analysis of the climate-related risks and opportunities for your business."
         }
       },
       {
@@ -124,13 +130,59 @@ export const professionalServiceSchema = {
   "name": "Rebalance Impact",
   "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
   "url": "https://www.rebalanceimpact.com",
-  "description": "Expert ESG consulting services for businesses seeking sustainable solutions.",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "ZA"
+  "description": "Sustainability reporting, data and strategy, and accounting, tax and CFO services for growing businesses, freelancers and individuals.",
+  "priceRange": "$",
+  "address": [
+    { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+    { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA" }
+  ]
+};
+
+// Accounting and tax services (Tax & Accounting section)
+export const accountingServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": "Rebalance Impact",
+  "image": "https://www.rebalanceimpact.com/assets/images/rebalance-logo.png",
+  "url": "https://www.rebalanceimpact.com/tax-accounting/",
+  "description": "Tax, structuring, valuations and finance support for growing businesses from Chartered Accountants and registered tax practitioners: tax advice and SARS submissions, group structures and company valuations, bookkeeping, management accounts and fractional CFO support, with personal tax for freelancers and individuals in South Africa.",
+  "email": "info@rebalanceimpact.com",
+  "address": [
+    { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressRegion": "Western Cape", "addressCountry": "ZA" },
+    { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA" }
+  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "South Africa"
+  },
+  // The twelve services, grouped by practice area as on the page for businesses
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Accounting, tax and CFO services",
+    "itemListElement": practiceAreas.map((area) => ({
+      "@type": "OfferCatalog",
+      "name": area.title,
+      "itemListElement": area.services.map((service) => ({
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": service.title, "description": service.description }
+      }))
+    }))
   }
 };
+
+// Generate FAQ schema from [{ question, answer }]
+export const generateFaqSchema = (faqs) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+});
 
 // Generate breadcrumb schema
 export const generateBreadcrumbSchema = (items) => ({

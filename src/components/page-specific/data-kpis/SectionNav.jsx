@@ -71,7 +71,7 @@ const SectionNav = ({ sections }) => {
 
   return (
     <>
-      <div className="xl:hidden sticky top-[72px] md:top-20 z-30 bg-white/95 backdrop-blur-sm border-b border-forest/10 shadow-sm">
+      <div className="xl:hidden sticky top-[var(--header-h)] z-30 bg-white/95 backdrop-blur-sm border-b border-forest/10 shadow-sm">
         <Container>
           <div className="relative">
             <button
@@ -81,13 +81,13 @@ const SectionNav = ({ sections }) => {
               aria-expanded={menuOpen}
             >
               <span className="text-sm">
-                <span className="font-semibold text-accent-hover uppercase tracking-wider text-xs mr-2">On this page</span>
+                <span className="font-semibold text-charcoal-light mr-2">On this page:</span>
                 <span className="text-forest-deep font-medium">{items.find((i) => i.id === activeId)?.label}</span>
               </span>
               <ChevronDown className={`w-5 h-5 text-forest flex-shrink-0 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
             </button>
             {menuOpen && (
-              <div className="absolute left-0 right-0 top-full bg-white border border-forest/10 rounded-b-xl shadow-lg p-4 max-h-[60vh] overflow-y-auto">
+              <div className="absolute left-0 right-0 top-full bg-white border border-forest/10 rounded-b-md shadow-lg p-4 max-h-[60vh] overflow-y-auto">
                 {list}
               </div>
             )}
@@ -96,8 +96,11 @@ const SectionNav = ({ sections }) => {
       </div>
 
       <aside className="hidden xl:block bg-cream border-r border-forest/10">
-        <nav aria-label="On this page" className="sticky top-28 px-6 py-10">
-          <p className="text-xs font-semibold text-accent-hover uppercase tracking-wider mb-4">On this page</p>
+        <nav aria-label="On this page" className="sticky top-[calc(var(--header-h)+2rem)] px-6 py-10">
+          <p className="flex items-center gap-2.5 text-sm font-semibold text-charcoal-light mb-4">
+            <span aria-hidden="true" className="w-2 h-2 bg-accent" />
+            On this page
+          </p>
           {list}
         </nav>
       </aside>

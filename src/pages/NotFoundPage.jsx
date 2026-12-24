@@ -3,9 +3,18 @@ import { Home, ArrowLeft } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PageWrapper, SEOHead } from '../components/layout';
 import { Container, Button } from '../components/ui';
+import { sections } from '../config/sections';
+import { useSection } from '../hooks/useSection';
 
 const NotFoundPage = () => {
   const navigate = useNavigate();
+  const section = useSection() || sections.sustainability;
+  const helpfulLinks = [
+    { label: 'Sustainability', href: sections.sustainability.home },
+    { label: 'Tax & Accounting', href: sections.taxAccounting.home },
+    { label: 'About Us', href: '/about-us/' },
+    { label: 'Contact', href: section.contactHref },
+  ];
 
   return (
     <PageWrapper>
@@ -65,30 +74,15 @@ const NotFoundPage = () => {
                 Looking for something specific?
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Link
-                  to="/esg-services/"
-                  className="text-forest hover:text-accent transition-colors text-sm"
-                >
-                  Our Services
-                </Link>
-                <Link
-                  to="/about-us/"
-                  className="text-forest hover:text-accent transition-colors text-sm"
-                >
-                  About Us
-                </Link>
-                <Link
-                  to="/news-media/"
-                  className="text-forest hover:text-accent transition-colors text-sm"
-                >
-                  Industry Insights
-                </Link>
-                <Link
-                  to="/#contact-and-quote"
-                  className="text-forest hover:text-accent transition-colors text-sm"
-                >
-                  Contact
-                </Link>
+                {helpfulLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    className="text-forest hover:text-accent transition-colors text-sm"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
               </div>
             </div>
           </motion.div>

@@ -1,24 +1,24 @@
 export const heroSlides = [
   {
     id: 1,
-    title: "Sustainable Solutions for Business Growth",
-    subtitle: "Expert integrated consulting combining climate research, financial expertise, and non-financial data to deliver practical, sustainable solutions.",
-    ctaText: "Get Started",
-    ctaHref: "/#contact-and-quote",
+    title: "Sustainability Reporting, Data and Strategy",
+    subtitle: "Chartered Accountants and Environmental Scientists helping organisations report on sustainability, manage climate risk and make better use of their data.",
+    ctaText: "Get a Quote",
+    ctaHref: "/sustainability/#contact-and-quote",
   },
   {
     id: 2,
-    title: "Transform Your Data into Action",
-    subtitle: "We help businesses centralize, analyze, and visualize financial and non-financial metrics for informed decision-making and stakeholder trust.",
+    title: "Your Sustainability Data in One Place",
+    subtitle: "We bring financial and non-financial data together, check it, and turn it into dashboards your team and stakeholders can rely on.",
     ctaText: "Explore Data Solutions",
     ctaHref: "/data-kpis/",
   },
   {
     id: 3,
-    title: "Navigate Annual Reporting with Confidence",
-    subtitle: "From understanding the fundamentals to implementing comprehensive reporting frameworks, we guide you every step of the way.",
-    ctaText: "Learn More",
-    ctaHref: "/new-to-reporting/",
+    title: "New to Sustainability Reporting?",
+    subtitle: "Start with the basics: what ESG covers, which frameworks apply to you and what a first report involves.",
+    ctaText: "Start with the Basics",
+    ctaHref: "/new-to-esg-reporting/",
   },
 ];
 

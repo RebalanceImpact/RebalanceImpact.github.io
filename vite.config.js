@@ -8,13 +8,21 @@ const SITE_URL = 'https://www.rebalanceimpact.com';
 
 const coreRoutes = [
   '/',
+  // Sustainability
+  '/sustainability/',
   '/about-us/',
   '/esg-services/',
-  '/sustainable-reporting/',
   '/data-kpis/',
   '/news-media/',
   '/new-to-esg-reporting/',
-  // '/rebalance-reporting/' is unlisted (shared by link only), so it stays out of the sitemap.
+  '/rebalance-reporting/',
+  // Tax & Accounting (its Data Solutions page is a copy of /data-kpis/, with a canonical link
+  // to it, so it stays out of the sitemap)
+  '/tax-accounting/',
+  '/tax-accounting/services/',
+  '/tax-accounting/businesses/',
+  '/tax-accounting/freelancers/',
+  '/tax-accounting/about-us/',
 ];
 
 // Article routes come from the data file so new articles are picked up automatically.
@@ -82,5 +90,10 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true,
+  },
+  // Previews of the built site (vite preview), including any shared through a tunnel, ask search
+  // engines not to index them. The live site on GitHub Pages is not served by this.
+  preview: {
+    headers: { 'X-Robots-Tag': 'noindex, nofollow' },
   },
 })

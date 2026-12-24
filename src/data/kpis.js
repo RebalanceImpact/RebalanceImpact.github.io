@@ -1,34 +1,23 @@
-export const stats = [
-  { value: 10, suffix: '+', label: 'Years Experience' },
-  { value: 10, suffix: '+', label: 'Industry Sectors' },
-  { value: 100, suffix: '%', label: 'Client Satisfaction' },
-  { value: 20, suffix: '+', label: 'Countries' },
-];
-
 export const dataProcess = [
   {
     id: 1,
     title: "Data Collection",
-    description: "At Rebalance Impact, we begin by centralizing and collecting non-financial and financial data into a unified platform. This consolidation eliminates silos and ensures data integrity to support accurate tracking and informed, integrated decision-making.",
-    highlight: "accurate tracking and informed, integrated decision-making",
+    description: "We start by bringing your financial and non-financial data into one place. With everything in one system, figures stop disagreeing between spreadsheets and progress can be tracked accurately.",
   },
   {
     id: 2,
     title: "Target Setting",
-    description: "We help you establish transparent, measurable target setting processes that build stakeholder trust and enable clear tracking of your financial and non-financial performance progress.",
-    highlight: "build stakeholder trust",
+    description: "We help you set targets that are clear and measurable, so you, your board and your stakeholders can follow progress on financial and non-financial performance.",
   },
   {
     id: 3,
     title: "Forecasting",
-    description: "Model the impact of any operational changes or desired targets to analyze potential impacts on financial and non-financial KPIs. Our scenario analysis provides insights into cost-effectiveness and helps align sustainability goals for long-term business performance.",
-    highlight: "align sustainability goals for long-term business performance",
+    description: "We model the effect of operational changes or new targets on your financial and non-financial KPIs, so you can compare the cost of each option before you commit.",
   },
   {
     id: 4,
     title: "Shared Accountability",
-    description: "We promote collaborative data governance by aligning internal teams and suppliers around shared accountability for data quality, driving continuous improvements and strengthening financial and sustainable performance across your entire value chain.",
-    highlight: "strengthening financial and sustainable performance across your entire value chain",
+    description: "We agree who owns each figure, in your teams and with your suppliers, so data quality improves year on year across your value chain.",
   },
 ];
 
@@ -52,36 +41,43 @@ export const automationTasks = [
     id: 'utilities',
     title: 'Utility & Fuel Data Capture',
     description: 'Electricity, water and fuel figures are captured from bills and fuel cards each month and converted to emissions, ready for reporting.',
+    flow: { from: 'Utility bills and fuel-card statements', step: 'Figures read each month and converted to emissions', to: 'Energy, water and emissions data, ready to report' },
   },
   {
     id: 'suppliers',
     title: 'Supplier Data Requests',
     description: 'Supplier questionnaires are issued, followed up and collected on a schedule, with responses checked as they arrive.',
+    flow: { from: 'Your supplier list and questionnaire', step: 'Requests sent, reminders followed up, answers checked', to: 'Complete supplier responses in one place' },
   },
   {
     id: 'reconciliations',
     title: 'Reconciliations',
     description: 'Bank and ledger lines are matched automatically, leaving your team to review only the exceptions.',
+    flow: { from: 'Bank statements and ledger entries', step: 'Lines matched automatically', to: 'Only the exceptions, for your team to review' },
   },
   {
     id: 'documents',
     title: 'Invoice & Document Capture',
     description: 'Invoices and supporting documents are read, validated and coded automatically, with duplicates flagged before they post.',
+    flow: { from: 'Invoices and supporting documents', step: 'Read, validated and coded', to: 'Entries ready to post, with duplicates flagged' },
   },
   {
     id: 'expenses',
     title: 'Expense Claims & Approvals',
     description: 'Receipts are captured from email or a phone photo, checked against policy and routed for approval before they post to the ledger.',
+    flow: { from: 'Receipts by email or phone photo', step: 'Checked against policy and sent for approval', to: 'Approved claims posted to the ledger' },
   },
   {
     id: 'stock',
     title: 'Inventory & Reordering',
     description: 'Stock on hand is matched against upcoming jobs and orders, and reorders are raised in time, so you never over-order or run short.',
+    flow: { from: 'Stock on hand, upcoming jobs and orders', step: 'Stock matched against what is needed', to: 'Reorders raised in time' },
   },
   {
     id: 'checks',
     title: 'Data Checks & Alerts',
     description: 'Missing, late or unusual figures are flagged as they arrive, so issues are resolved before they reach a report.',
+    flow: { from: 'Figures as they arrive', step: 'Checked for gaps, delays and unusual values', to: 'Alerts, before issues reach a report' },
   },
 ];
 
@@ -92,7 +88,7 @@ export const capabilities = [
   },
   {
     title: 'Custom Dashboards',
-    description: 'Tailored visualizations that highlight the metrics most important to your stakeholders, accessible anytime, from any device.',
+    description: 'Visualisations of the metrics that matter most to your stakeholders, available any time, on any device.',
   },
   {
     title: 'Target Tracking',
@@ -111,5 +107,3 @@ export const capabilities = [
     description: 'Dashboards and automations built for you to own, without ongoing licence commitments.',
   },
 ];
-
-export default stats;

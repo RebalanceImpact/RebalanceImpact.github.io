@@ -11,7 +11,8 @@ const StepViewer = ({ groups }) => {
   const [activeNumber, setActiveNumber] = useState(steps[0]?.number);
 
   const groupLabel = (label) => (
-    <p className="text-xs font-semibold text-accent-hover uppercase tracking-wider mb-3">
+    <p className="flex items-center gap-2.5 text-sm font-semibold text-charcoal-light mb-3">
+      <span aria-hidden="true" className="w-2 h-2 bg-accent" />
       {label}
     </p>
   );
@@ -24,19 +25,22 @@ const StepViewer = ({ groups }) => {
           {groups.map((group) => (
             <div key={group.group}>
               {groupLabel(group.group)}
-              <ul className="space-y-2">
+              <ul className="border-t border-forest-deep/10">
                 {group.steps.map((step) => {
                   const isActive = step.number === activeNumber;
                   return (
-                    <li key={step.number}>
+                    <li key={step.number} className="relative border-b border-forest-deep/10">
+                      {/* A short kaba bar marks the open step */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute left-0 top-0 bottom-0 w-0.5 bg-accent origin-top transition-transform duration-500 ${isActive ? 'scale-y-100' : 'scale-y-0'}`}
+                      />
                       <button
                         type="button"
                         onClick={() => setActiveNumber(step.number)}
                         aria-pressed={isActive}
-                        className={`w-full text-left rounded-xl px-5 py-4 border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                          isActive
-                            ? 'bg-white border-forest/10 shadow-md'
-                            : 'border-transparent hover:bg-white/60'
+                        className={`w-full text-left px-5 py-4 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                          isActive ? 'bg-white' : 'hover:bg-white/60'
                         }`}
                       >
                         <span className="flex items-baseline gap-4">
@@ -82,7 +86,7 @@ const StepViewer = ({ groups }) => {
                 width={step.width}
                 height={step.height}
                 loading="lazy"
-                className={`col-start-1 row-start-1 w-full h-auto rounded-xl shadow-xl transition-opacity duration-500 ${
+                className={`col-start-1 row-start-1 w-full h-auto rounded-md border border-forest-deep/10 shadow-xl transition-opacity duration-500 ${
                   isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
               />
@@ -110,7 +114,7 @@ const StepViewer = ({ groups }) => {
                     width={step.width}
                     height={step.height}
                     loading="lazy"
-                    className="w-full h-auto rounded-xl shadow-lg"
+                    className="w-full h-auto rounded-md border border-forest-deep/10 shadow-lg"
                   />
                 </li>
               ))}

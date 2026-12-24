@@ -1,101 +1,78 @@
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card } from '../components/ui';
-import { HeroSection, CTABanner } from '../components/shared';
+import { Container, SectionHeading, AccentStatement } from '../components/ui';
+import { HeroSection, CTABanner, IndexList } from '../components/shared';
 import SchemaMarkup, { organizationSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import VennDiagram from '../components/page-specific/about/VennDiagram';
 import { pageMetadata } from '../config/siteMetadata';
-import { variants, transitions } from '../config/motion';
-import { teamExperience } from '../data/team';
-import { motion } from 'framer-motion';
+import { useSection } from '../hooks/useSection';
+import { aboutContent } from '../data/team';
 
-// About page schemas
-const aboutBreadcrumb = generateBreadcrumbSchema([
-  { name: 'Home', url: 'https://www.rebalanceimpact.com' },
-  { name: 'About Us', url: 'https://www.rebalanceimpact.com/about-us/' }
-]);
+const SITE = 'https://www.rebalanceimpact.com';
 
-const aboutPageSchema = generateWebPageSchema({
-  name: 'About Rebalance Impact | Sustainability Consulting Experts',
-  description: 'Learn about Rebalance Impact - where financial expertise meets environmental science. Our team of Chartered Accountants and Environmental Scientists deliver practical integrated solutions.',
-  url: 'https://www.rebalanceimpact.com/about-us/',
-  breadcrumb: aboutBreadcrumb
-});
+// Each section has its own About Us, written for the work done there, at its own address.
+const pages = {
+  sustainability: {
+    path: '/about-us/',
+    meta: pageMetadata.about,
+    trail: [],
+    schemaName: 'About Rebalance Impact | Sustainability',
+  },
+  taxAccounting: {
+    path: '/tax-accounting/about-us/',
+    meta: pageMetadata.taxAbout,
+    trail: [{ name: 'Tax & Accounting', url: `${SITE}/tax-accounting/` }],
+    schemaName: 'About Rebalance Impact | Tax & Accounting',
+  },
+};
 
 const AboutPage = () => {
+  const sectionId = useSection()?.id === 'taxAccounting' ? 'taxAccounting' : 'sustainability';
+  const page = pages[sectionId];
+  const content = aboutContent[sectionId];
+  const pageSchema = generateWebPageSchema({
+    name: page.schemaName,
+    description: page.meta.description,
+    url: `${SITE}${page.path}`,
+    breadcrumb: generateBreadcrumbSchema([
+      { name: 'Home', url: SITE },
+      ...page.trail,
+      { name: 'About Us', url: `${SITE}${page.path}` },
+    ]),
+  });
+
   return (
     <PageWrapper>
-      <SEOHead
-        title={pageMetadata.about.title}
-        description={pageMetadata.about.description}
-        canonicalPath="/about-us/"
-      />
-      <SchemaMarkup schemas={[organizationSchema, aboutPageSchema]} />
+      <SEOHead title={page.meta.title} description={page.meta.description} canonicalPath={page.path} />
+      <SchemaMarkup schemas={[organizationSchema, pageSchema]} />
 
       {/* Hero Section */}
       <HeroSection
         variant="inner"
         title="About Rebalance Impact"
-        subtitle="Where financial expertise meets environmental science."
+        subtitle={content.subtitle}
         breadcrumb={[{ label: 'About Us' }]}
       />
 
       {/* Mission Statement */}
       <section className="py-20 md:py-28 bg-cream">
-        <Container size="narrow">
-          <motion.blockquote
-            variants={variants.fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            transition={transitions.default}
-            className="text-center"
-          >
-            <p className="font-display text-3xl md:text-4xl lg:text-5xl text-forest-deep leading-tight">
-              &ldquo;Delivering practical sustainable solutions that connect technical insights with strategic business goals.&rdquo;
-            </p>
-          </motion.blockquote>
+        <Container>
+          <AccentStatement size="large" className="max-w-4xl">
+            {content.mission}
+          </AccentStatement>
         </Container>
       </section>
 
       {/* Our Experience Section */}
       <section className="py-20 md:py-28 bg-sand-light">
         <Container>
-          <SectionHeading
-            label="Our Expertise"
-            title={teamExperience.headline}
-            subtitle={teamExperience.description}
-            className="mb-16"
-          />
+          <SectionHeading title="Our Experience" layout="split" className="mb-16" />
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Text Content */}
-            <motion.div
-              variants={variants.fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={transitions.default}
-              className="space-y-8"
-            >
-              {teamExperience.pillars.map((pillar, index) => (
-                <Card
-                  key={pillar.id}
-                  variant="default"
-                  padding="default"
-                  className="border-l-4 border-forest"
-                >
-                  <h3 className="font-sans font-bold text-xl text-forest-deep mb-2">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-charcoal-light leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </Card>
-              ))}
-            </motion.div>
+            <IndexList items={content.pillars} className="border-b border-forest-deep/15" />
 
             {/* Venn Diagram */}
-            <VennDiagram />
+            <VennDiagram data={content.venn} />
           </div>
         </Container>
       </section>
@@ -103,74 +80,25 @@ const AboutPage = () => {
       {/* Team Section */}
       <section className="py-20 md:py-28 bg-cream">
         <Container>
-          <SectionHeading
-            label="Our Approach"
-            title="Built on Strong Foundations"
-            subtitle="Our unique combination of skills ensures comprehensive, practical, sustainable and financially sound solutions."
-            className="mb-16"
-          />
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
+            <SectionHeading
+              title="What We Bring"
+              subtitle="The skills in our team, and what each one brings to your work."
+              align="left"
+            />
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: 'Chartered Accountants',
-                description: 'Bringing financial rigor, reporting expertise, and investor communication skills to sustainability initiatives.',
-              },
-              {
-                title: 'Environmental Scientists',
-                description: 'Providing technical depth in climate research, climate modeling, emissions accounting, and sustainability impact analysis.',
-              },
-              {
-                title: 'Industry Specialists',
-                description: 'Deep sector knowledge across mining, financial services, manufacturing, retail, and technology.',
-              },
-              {
-                title: 'Data Analysts',
-                description: 'Transforming complex data into clear, actionable insights through advanced analytics.',
-              },
-              {
-                title: 'Strategy Consultants',
-                description: 'Aligning sustainability initiatives with business strategy for sustainable competitive advantage.',
-              },
-              {
-                title: 'Compliance Experts',
-                description: 'Navigating regulatory requirements and ensuring adherence to reporting standards.',
-              },
-            ].map((member, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: index * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <Card
-                  variant="default"
-                  padding="default"
-                  hover
-                  className="h-full"
-                >
-                  <div className="w-full h-1 bg-gradient-to-r from-forest to-accent mb-4 rounded-full" />
-                  <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
-                    {member.title}
-                  </h3>
-                  <p className="text-charcoal-light text-sm leading-relaxed">
-                    {member.description}
-                  </p>
-                </Card>
-              </motion.div>
-            ))}
+          <IndexList className="lg:col-span-7 border-b border-forest-deep/15" items={content.team} />
           </div>
         </Container>
       </section>
 
       {/* CTA Banner */}
       <CTABanner
-        title="Let's work together"
-        subtitle="Partner with our expert team to achieve your sustainability and financial goals."
+        title="Work with us"
+        subtitle={content.ctaSubtitle}
         ctaText="Get in Touch"
-        ctaHref="/#contact-and-quote"
-        variant="forest"
       />
     </PageWrapper>
   );

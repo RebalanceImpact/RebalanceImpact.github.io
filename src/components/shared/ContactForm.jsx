@@ -3,17 +3,23 @@ import { motion } from 'framer-motion';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 import Button from '../ui/Button';
 import { variants, transitions } from '../../config/motion';
+import { sections, contactTopics } from '../../config/sections';
+import { useSection } from '../../hooks/useSection';
 
 /**
- * ContactForm component - Form with validation
+ * ContactForm component - Form with validation.
+ * "What can we help with?" starts on the section on screen and goes in the email subject.
  */
 const ContactForm = ({ className = '' }) => {
-  const [formData, setFormData] = useState({
+  const section = useSection() || sections.sustainability;
+  const emptyForm = {
     name: '',
     email: '',
     company: '',
+    topic: section.contactTopic,
     message: '',
-  });
+  };
+  const [formData, setFormData] = useState(emptyForm);
 
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle, loading, success, error
@@ -77,14 +83,15 @@ const ContactForm = ({ className = '' }) => {
           name: formData.name,
           email: formData.email,
           company: formData.company || 'Not provided',
+          topic: formData.topic,
           message: formData.message,
-          _subject: `New Contact from ${formData.name} - Rebalance Impact Website`,
+          _subject: `New enquiry (${formData.topic}) from ${formData.name} - Rebalance Impact Website`,
         }),
       });
 
       if (response.ok) {
         setStatus('success');
-        setFormData({ name: '', email: '', company: '', message: '' });
+        setFormData(emptyForm);
         setTouched({});
       } else {
         throw new Error('Form submission failed');
@@ -96,14 +103,14 @@ const ContactForm = ({ className = '' }) => {
 
   const inputClasses = (name) => `
     w-full px-4 py-3
-    bg-white border-2 rounded-lg
-    font-sans text-charcoal placeholder:text-charcoal-light/50
-    transition-all duration-300
-    focus:outline-none focus:ring-0
+    bg-cream/70 border rounded-sm
+    font-sans text-charcoal placeholder:text-charcoal-light/60
+    transition-colors duration-300
+    focus:outline-none focus:ring-0 focus:bg-white
     ${
       errors[name] && touched[name]
-        ? 'border-red-400 focus:border-red-500'
-        : 'border-sage/30 focus:border-accent'
+        ? 'border-accent focus:border-accent-hover'
+        : 'border-forest-deep/15 hover:border-forest-deep/30 focus:border-accent'
     }
   `;
 
@@ -132,7 +139,7 @@ const ContactForm = ({ className = '' }) => {
           className={inputClasses('name')}
         />
         {errors.name && touched.name && (
-          <p className="mt-1 text-sm text-red-500 flex items-center gap-1">
+          <p className="mt-1 text-sm text-accent-hover flex items-center gap-1">
             <AlertCircle className="w-4 h-4" />
             {errors.name}
           </p>
@@ -155,7 +162,7 @@ const ContactForm = ({ className = '' }) => {
           className={inputClasses('email')}
         />
         {errors.email && touched.email && (
-          <p className="mt-1 text-sm text-red-500 flex items-center gap-1">
+          <p className="mt-1 text-sm text-accent-hover flex items-center gap-1">
             <AlertCircle className="w-4 h-4" />
             {errors.email}
           </p>
@@ -179,6 +186,26 @@ const ContactForm = ({ className = '' }) => {
         />
       </motion.div>
 
+      {/* Topic Field */}
+      <motion.div variants={variants.fadeUp} transition={transitions.default}>
+        <label htmlFor="topic" className="block text-sm font-semibold text-charcoal mb-2">
+          What can we help with?
+        </label>
+        <select
+          id="topic"
+          name="topic"
+          value={formData.topic}
+          onChange={handleChange}
+          className={`${inputClasses('topic')} cursor-pointer`}
+        >
+          {contactTopics.map((topic) => (
+            <option key={topic} value={topic}>
+              {topic}
+            </option>
+          ))}
+        </select>
+      </motion.div>
+
       {/* Message Field */}
       <motion.div variants={variants.fadeUp} transition={transitions.default}>
         <label htmlFor="message" className="block text-sm font-semibold text-charcoal mb-2">
@@ -191,11 +218,11 @@ const ContactForm = ({ className = '' }) => {
           value={formData.message}
           onChange={handleChange}
           onBlur={handleBlur}
-          placeholder="How can we help you with your ESG journey?"
+          placeholder={section.messagePlaceholder}
           className={`${inputClasses('message')} resize-none`}
         />
         {errors.message && touched.message && (
-          <p className="mt-1 text-sm text-red-500 flex items-center gap-1">
+          <p className="mt-1 text-sm text-accent-hover flex items-center gap-1">
             <AlertCircle className="w-4 h-4" />
             {errors.message}
           </p>
@@ -223,7 +250,7 @@ const ContactForm = ({ className = '' }) => {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm flex items-center gap-2"
+          className="p-4 bg-forest/5 border border-forest/20 rounded-sm text-forest text-sm flex items-center gap-2"
         >
           <CheckCircle className="w-5 h-5" />
           Thank you! We&apos;ll be in touch soon.
@@ -234,7 +261,7 @@ const ContactForm = ({ className = '' }) => {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm flex items-center gap-2"
+          className="p-4 bg-accent/5 border border-accent/30 rounded-sm text-accent-hover text-sm flex items-center gap-2"
         >
           <AlertCircle className="w-5 h-5" />
           Something went wrong. Please try again.

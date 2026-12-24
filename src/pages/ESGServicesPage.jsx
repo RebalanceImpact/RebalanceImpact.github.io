@@ -1,12 +1,102 @@
-import { CheckCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card, Button } from '../components/ui';
-import { HeroSection, CTABanner } from '../components/shared';
+import { Container, SectionHeading, Button, AccentStatement } from '../components/ui';
+import { HeroSection, StepsTimeline, IndexList, ParallaxImage, ScreenshotFrame } from '../components/shared';
 import SchemaMarkup, { esgServicesSchema, professionalServiceSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
+import { sections } from '../config/sections';
 import { variants, transitions } from '../config/motion';
 import { coreServices } from '../data/services';
 import { motion } from 'framer-motion';
+
+const EASE = [0.16, 1, 0.3, 1];
+
+const workSteps = [
+  { title: 'Discovery', description: 'Your business, the challenges you face and what you want to achieve.' },
+  { title: 'Assessment', description: 'Where you stand today, and where the gaps and opportunities are.' },
+  { title: 'Strategy', description: 'A roadmap that fits your objectives and your resources.' },
+  { title: 'Implementation', description: 'Putting the plan into practice, with support and progress checks along the way.' },
+];
+
+const reasons = [
+  { title: 'Experience across many industry sectors' },
+  { title: 'Recommendations sized to your team, systems and budget' },
+  { title: 'Work grounded in your own data, with results you can measure' },
+  { title: 'Support that continues after the first report' },
+];
+
+// One service: the text on one side, the picture on the other, swapping sides down the page
+const ServiceRow = ({ service, index }) => {
+  const flip = index % 2 !== 0;
+  return (
+    <article className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.7, ease: EASE }}
+        className={`lg:col-span-5 ${flip ? 'lg:order-2 lg:col-start-8' : ''}`}
+      >
+        <span className="block font-display text-7xl leading-none text-byakuroku mb-6">
+          {String(service.id).padStart(2, '0')}
+        </span>
+        <h3 className="font-display font-normal text-3xl md:text-4xl text-forest-deep leading-tight mb-5 text-balance">
+          {service.title}
+        </h3>
+        <p className="text-charcoal-light text-lg leading-relaxed">
+          {service.description}
+        </p>
+        {service.note && (
+          <p className="mt-5 pl-5 border-l-2 border-accent text-charcoal leading-relaxed">
+            {service.note}
+          </p>
+        )}
+        <ul className="mt-8 border-t border-forest-deep/10">
+          {service.features.map((feature) => (
+            <li key={feature} className="flex items-baseline gap-4 py-3 border-b border-forest-deep/10 text-charcoal">
+              <span aria-hidden="true" className="w-3 h-px bg-accent flex-shrink-0 translate-y-[-0.3em]" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+        {service.link && (
+          <Link
+            to={service.link.href}
+            className="group mt-8 inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-hover transition-colors"
+          >
+            {service.link.label}
+            <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
+        )}
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
+        className={`lg:col-span-7 ${flip ? 'lg:order-1 lg:col-start-1 lg:row-start-1' : ''}`}
+      >
+        {service.screenshot ? (
+          <ScreenshotFrame
+            image={{ src: service.image, alt: service.imageAlt, width: service.imageWidth, height: service.imageHeight }}
+            label="Sustainability dashboard"
+            href={service.imageHref}
+            linkLabel="Open the demo dashboard on Data Solutions"
+          />
+        ) : (
+          <ParallaxImage
+            src={service.image}
+            alt={`${service.title} - Rebalance Impact Core Services`}
+            sheet={flip ? 'left' : 'right'}
+            className="aspect-[4/3]"
+          />
+        )}
+      </motion.div>
+    </article>
+  );
+};
 
 // ESG Services page schemas
 const servicesBreadcrumb = generateBreadcrumbSchema([
@@ -16,7 +106,7 @@ const servicesBreadcrumb = generateBreadcrumbSchema([
 
 const servicesPageSchema = generateWebPageSchema({
   name: 'Sustainability Consulting Services | Rebalance Impact',
-  description: 'Comprehensive consulting services including sustainability reporting, climate risk assessment, data analytics, and stakeholder engagement.',
+  description: 'Consulting services including annual and sustainability reporting, climate risk assessment, data analytics and stakeholder engagement.',
   url: 'https://www.rebalanceimpact.com/esg-services/',
   breadcrumb: servicesBreadcrumb
 });
@@ -34,179 +124,70 @@ const ESGServicesPage = () => {
       {/* Hero Section */}
       <HeroSection
         variant="inner"
-        title="Enhance Your Business Journey"
-        subtitle="Comprehensive consulting services that transform compliance and data challenges into business opportunities."
+        title="Core Services"
+        subtitle="Sustainability reporting, data and strategy, from a team that understands both the finance and the science."
         breadcrumb={[{ label: 'Core Services' }]}
       />
 
       {/* Core Services Section */}
-      <section className="py-20 md:py-28 bg-cream">
+      <section className="py-24 md:py-32 bg-cream overflow-x-clip">
         <Container>
-          <SectionHeading
-            label="Our Services"
-            title="What We Offer"
-            subtitle="Expert guidance across all aspects of strategy, data, reporting, and implementation."
-            className="mb-16"
-          />
+          <SectionHeading title="What We Offer" layout="split" className="mb-16 md:mb-24" />
 
-          <div className="space-y-16">
+          <div className="space-y-24 md:space-y-32">
             {coreServices.map((service, index) => (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className={`grid lg:grid-cols-2 gap-12 items-center ${
-                  index % 2 !== 0 ? 'lg:flex-row-reverse' : ''
-                }`}
-              >
-                <div className={index % 2 !== 0 ? 'lg:order-2' : ''}>
-                  <span className="inline-block font-display text-5xl text-sage/40 mb-4">
-                    0{service.id}
-                  </span>
-                  <h3 className="font-display text-3xl md:text-4xl text-forest-deep mb-4">
-                    {service.title}
-                  </h3>
-                  <p className="text-charcoal-light text-lg leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-                  <ul className="space-y-3">
-                    {service.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-charcoal">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                {/* Replace the old <Card> block with this: */}
-                <motion.div 
-                  className={`relative h-64 md:h-[400px] overflow-hidden rounded-2xl bg-sage/10 ${
-                    index % 2 !== 0 ? 'lg:order-1' : ''
-                  }`}
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <img 
-                    src={service.image} 
-                    alt={`${service.title} - Rebalance Impact Core Services`}
-                    className="w-full h-full object-cover shadow-xl"
-                    loading="lazy"
-                  />
-                  {/* A subtle overlay to ensure the brand's 'forest' tones feel integrated */}
-                  <div className="absolute inset-0 bg-forest-deep/5 mix-blend-multiply pointer-events-none" />
-                </motion.div>
-              </motion.div>
+              <ServiceRow key={service.id} service={service} index={index} />
             ))}
           </div>
         </Container>
       </section>
 
       {/* Process Section */}
-      <section className="py-20 md:py-28 bg-sand-light">
+      <section className="py-24 md:py-32 bg-sand-light">
         <Container>
           <SectionHeading
-            label="Our Process"
             title="How We Work"
-            subtitle="A structured approach to delivering measurable outcomes."
-            className="mb-16"
+            subtitle="Four stages, from understanding where you are to putting the plan into practice."
+            layout="split"
+            className="mb-16 md:mb-20"
           />
-
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-sage/30 -translate-y-1/2" />
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { step: 1, title: 'Discovery', description: 'Understanding your business, challenges, and goals.' },
-                { step: 2, title: 'Assessment', description: 'Analyzing current state and identifying opportunities.' },
-                { step: 3, title: 'Strategy', description: 'Developing tailored roadmaps aligned with your objectives.' },
-                { step: 4, title: 'Implementation', description: 'Executing plans with ongoing support and monitoring.' },
-              ].map((item, index) => (
-                <motion.div
-                  key={item.step}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15, duration: 0.5 }}
-                  className="relative"
-                >
-                  {/* Step number */}
-                  <div className="w-12 h-12 rounded-full bg-forest text-white font-bold flex items-center justify-center mx-auto mb-4 relative z-10">
-                    {item.step}
-                  </div>
-                  <Card variant="default" padding="default" className="text-center">
-                    <h4 className="font-sans font-bold text-lg text-forest-deep mb-2">
-                      {item.title}
-                    </h4>
-                    <p className="text-charcoal-light text-sm">
-                      {item.description}
-                    </p>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          <StepsTimeline steps={workSteps} />
         </Container>
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 md:py-28 bg-cream">
+      <section className="py-24 md:py-32 bg-cream">
         <Container>
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-12 gap-14 lg:gap-16">
             <motion.div
               variants={variants.fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               transition={transitions.default}
+              className="lg:col-span-6"
             >
               <SectionHeading
-                label="Why Rebalance Impact"
-                title="The Difference We Make"
+                title="Why Work With Us"
                 align="left"
                 animate={false}
               />
-              <div className="mt-8 space-y-4">
-                {[
-                  'Deep expertise across multiple industry sectors',
-                  'Chartered Accountants ensuring financial rigor',
-                  'Environmental Scientists providing technical depth',
-                  'Practical solutions aligned with business goals',
-                  'Data-driven approach with measurable outcomes',
-                  'Long-term partnership beyond initial engagement',
-                ].map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1, duration: 0.4 }}
-                    className="flex items-center gap-3"
-                  >
-                    <ArrowRight className="w-5 h-5 text-accent flex-shrink-0" />
-                    <span className="text-charcoal">{item}</span>
-                  </motion.div>
-                ))}
+              <IndexList items={reasons} className="mt-10 border-b border-forest-deep/15" />
+              <div className="mt-10">
+                <Button href={sections.sustainability.contactHref} variant="primary" size="large" icon={ArrowRight}>
+                  Get a Quote
+                </Button>
               </div>
             </motion.div>
-            <Card variant="filled" padding="large" className="text-center">
-              <p className="font-display text-2xl md:text-3xl text-forest-deep leading-relaxed">
-                &ldquo;We don&apos;t just advise — we partner with you to achieve lasting impact.&rdquo;
-              </p>
-            </Card>
+
+            {/* Kept in view beside the reasons on wide screens */}
+            <AccentStatement className="lg:col-span-5 lg:col-start-8 self-start lg:mt-28 lg:sticky lg:top-[calc(var(--header-h)+4rem)]">
+              Our Chartered Accountants and Environmental Scientists work on the same projects, so your
+              reporting holds up on the numbers and on the science.
+            </AccentStatement>
           </div>
         </Container>
       </section>
-
-      {/* CTA Banner */}
-      <CTABanner
-        title="Ready to elevate your ESG strategy?"
-        subtitle="Let's discuss how our services can help your organization."
-        ctaText="Get a Quote"
-        ctaHref="/#contact-and-quote"
-      />
     </PageWrapper>
   );
 };

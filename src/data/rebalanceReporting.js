@@ -1,12 +1,12 @@
-// RebalanceReporting (formerly ReportForge) product content, shared by the home page feature,
-// the Annual Reporting page and the unlisted /rebalance-reporting/ page.
-// The unlisted page has an Annual / Impact toggle: reportTypes (at the end) holds each version.
+// RebalanceReporting (formerly ReportForge) content, for the home page feature and the
+// /rebalance-reporting/ page. That page has an Annual / Impact toggle: reportTypes holds each
+// version, and the reporting* lists at the end are shared by both.
 // Steps, chapters and stills follow each version's product video.
 
 const IMAGES = '/assets/images/rebalance-reporting';
 
 export const rebalanceReportingVideos = {
-  // 65-second overview (impact reports), shown on all three pages
+  // 65-second overview (impact reports): the home page feature and the page's impact version
   overview: {
     src: '/assets/videos/rebalance-reporting.mp4',
     poster: `${IMAGES}/poster-logo.jpg`,
@@ -22,8 +22,7 @@ export const rebalanceReportingVideos = {
       { label: 'The finished report', time: 48.6 },
     ],
   },
-  // Detailed walkthrough for the Annual Reporting page.
-  // Until a walkthrough file is added, src stays null and the overview video is shown instead.
+  // Detailed 2-minute walkthrough, still to come. Not shown anywhere until src is set.
   walkthrough: {
     src: null,
     poster: `${IMAGES}/poster-logo.jpg`,
@@ -35,13 +34,6 @@ export const rebalanceReportingVideos = {
 export const rebalanceReportingImages = {
   logoMark: `${IMAGES}/logo-mark.png`,
   ogImage: `${IMAGES}/og-image.jpg`,
-  // "Every figure has a source" screen, used on the Annual Reporting page
-  sources: {
-    src: `${IMAGES}/step-03-sources.jpg`,
-    width: 1048,
-    height: 884,
-    alt: 'RebalanceReporting draft with each figure linked to its source file, and a missing figure marked "to come" and requested from the team',
-  },
 };
 
 // Pages from the sample impact report in the video
@@ -183,40 +175,6 @@ const impactReportCapabilities = {
   ],
 };
 
-// Annual Reporting page: how RebalanceReporting works for annual reports
-export const annualReportSteps = [
-  {
-    number: '01',
-    title: 'Share your past reports and data',
-    description: "Upload past reports, media and data, past and present. Narrative and structure are then set from your uploads, chosen standards and your team's answers to quick guided questions.",
-  },
-  {
-    number: '02',
-    title: 'Drafted and traced',
-    description: 'Your report is drafted in your voice, with every figure and statement linked to its source. Gaps are flagged, never estimated.',
-  },
-  {
-    number: '03',
-    title: 'Compliance checked',
-    description: 'The draft is checked against your chosen standards and relevant legal frameworks, with any missing disclosures flagged.',
-  },
-  {
-    number: '04',
-    title: 'Collaborate in the RebalanceReporting portal',
-    description: 'Your draft arrives in a secure, shared portal, with quality checks and initial reviews already complete.',
-  },
-  {
-    number: '05',
-    title: 'Edit with AI support',
-    description: 'Edit, suggest and change text, figures and images. AI assistance keeps metrics consistent across every page.',
-  },
-  {
-    number: '06',
-    title: 'Review and sign off',
-    description: 'Approve page by page, with expert review from our team, through to a finished report designed in your brand and ready to publish.',
-  },
-];
-
 export const annualReportCapabilities = {
   draft: [
     'Written in your voice, tone and structure, learned from past reports',
@@ -239,7 +197,7 @@ export const annualReportCapabilities = {
 };
 
 // ---------------------------------------------------------------------------
-// Annual reports version of the unlisted page, following the annual video.
+// Annual reports version of the page, following the annual video.
 // (65.5 seconds, WebM: VP9 video with Opus audio)
 
 const annualReportVideo = {
@@ -363,7 +321,7 @@ const annualReportSamples = [
 
 const annualReportChapters = ['Overview', 'Environment', 'People', 'Prosperity', 'Governance', 'Appendices'];
 
-// The two versions of the unlisted page, in toggle order. Impact is shown first.
+// The two versions of the page, in toggle order. Annual is shown first (defaultReportType).
 export const reportTypeOrder = ['annual', 'impact'];
 export const defaultReportType = 'annual';
 
@@ -425,3 +383,90 @@ export const reportTypes = {
     cta: "Let's talk about your annual report, and how RebalanceReporting can help.",
   },
 };
+
+// ---------------------------------------------------------------------------
+// Reporting sections shared by both report types, from the former Annual Reporting page.
+
+export const reportingBenefits = [
+  {
+    icon: 'TrendingUp',
+    title: 'Investor confidence',
+    description: 'Build trust with investors through transparent, standardised reporting.',
+  },
+  {
+    icon: 'Shield',
+    title: 'Risk mitigation',
+    description: 'Identify and address risks before they impact your business.',
+  },
+  {
+    icon: 'Globe',
+    title: 'Regulatory compliance',
+    description: 'Stay ahead of evolving disclosure requirements across jurisdictions.',
+  },
+  {
+    icon: 'FileCheck',
+    title: 'Stakeholder trust',
+    description: 'Demonstrate commitment to sustainability through credible reporting.',
+  },
+];
+
+export const reportingStandards = [
+  {
+    name: 'GRI',
+    fullName: 'Global Reporting Initiative',
+    description: 'The most widely used sustainability reporting standards globally.',
+  },
+  {
+    name: 'ISSB',
+    fullName: 'International Sustainability Standards Board',
+    description: 'IFRS S1 and S2 - New global baseline for sustainability disclosures.',
+  },
+  {
+    name: 'SASB',
+    fullName: 'Sustainability Accounting Standards Board',
+    description: 'Industry-specific standards focused on financial materiality.',
+  },
+  {
+    name: 'TNFD',
+    fullName: 'Task Force on Nature-related Financial Disclosures',
+    description: 'Framework for reporting on nature-related dependencies, impacts, risks and opportunities.',
+  },
+  {
+    name: 'CSRD',
+    fullName: 'Corporate Sustainability Reporting Directive',
+    description: 'EU directive requiring detailed sustainability reporting from companies.',
+  },
+  {
+    name: 'CSDDD',
+    fullName: 'Corporate Sustainability Due Diligence Directive',
+    description: 'EU directive on environmental and human rights due diligence.',
+  },
+  {
+    name: 'OECD',
+    fullName: 'OECD Guidelines for Multinational Enterprises',
+    description: 'International standards for responsible business conduct.',
+  },
+  {
+    name: 'CDP',
+    fullName: 'Carbon Disclosure Project',
+    description: 'Environmental disclosure system for companies and cities.',
+  },
+  {
+    name: 'UN SDGs',
+    fullName: 'UN Sustainable Development Goals',
+    description: 'Framework for aligning business impact with global goals.',
+  },
+];
+
+// How our team helps, beyond the drafting
+export const reportingApproach = [
+  'Gap assessment, framework selection and materiality',
+  'Climate modelling and scenario analysis',
+  'Data collection and quality assurance',
+  'Risk and opportunity quantification',
+  'Report drafting and review with RebalanceReporting',
+  'Stakeholder engagement and communication',
+  'Assurance preparation and continuous improvement',
+];
+
+export const reportTypesCovered = ['Integrated reports', 'Annual reports', 'Sustainability reports', 'Impact reports'];

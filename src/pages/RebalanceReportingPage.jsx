@@ -2,44 +2,95 @@ import { useRef, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  ArrowRight, CheckCircle, Clock, TrendingUp, Repeat, Users, ShieldCheck, History,
+  ArrowRight, Clock, TrendingUp, Repeat, Users, ShieldCheck, History,
   Quote, FileSearch, Sparkles, LayoutDashboard, PlayCircle, Sprout, BookOpen,
+  Shield, Globe, FileCheck,
 } from 'lucide-react';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card, Button } from '../components/ui';
+import { Container, SectionHeading, Card, Button, InkRule, LogoLine, AccentStatement } from '../components/ui';
 import CTABanner from '../components/shared/CTABanner';
+import IndexList from '../components/shared/IndexList';
 import VideoPlayer from '../components/shared/VideoPlayer';
 import PageContents from '../components/page-specific/reporting/PageContents';
 import StepViewer from '../components/page-specific/rebalance-reporting/StepViewer';
 import RotatingWord from '../components/page-specific/rebalance-reporting/RotatingWord';
+import SchemaMarkup, { generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
+import { pageMetadata } from '../config/siteMetadata';
 import { variants, transitions } from '../config/motion';
 import {
   rebalanceReportingImages,
   reportTypes,
   reportTypeOrder,
   defaultReportType,
+  reportingBenefits,
+  reportingStandards,
+  reportingApproach,
+  reportTypesCovered,
 } from '../data/rebalanceReporting';
 
 /**
- * RebalanceReporting page - unlisted.
- * Reached only by its link: it is kept out of the navigation, footer and sitemap,
- * and tells search engines not to index it (noIndex).
- * A toggle under the intro switches the whole page between impact reports (default)
- * and annual reports. /rebalance-reporting/?report=annual opens on annual reports.
+ * RebalanceReporting page: the product, and Rebalance Impact's reporting services.
+ * A toggle under the intro switches the product sections between annual reports (default)
+ * and impact reports; /rebalance-reporting/?report=impact opens on impact reports.
+ * The sections after "What you get" (why reporting matters, standards, our approach) are the
+ * same for both, and came from the former Annual Reporting page (/sustainable-reporting/).
  */
 const PAGE_PATH = '/rebalance-reporting/';
+const PAGE_URL = `https://www.rebalanceimpact.com${PAGE_PATH}`;
 const REPORT_PARAM = 'report';
+
+const pageSchema = generateWebPageSchema({
+  name: pageMetadata.rebalanceReporting.title,
+  description: pageMetadata.rebalanceReporting.description,
+  url: PAGE_URL,
+  breadcrumb: generateBreadcrumbSchema([
+    { name: 'Home', url: 'https://www.rebalanceimpact.com/' },
+    { name: 'RebalanceReporting', url: PAGE_URL },
+  ]),
+});
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RebalanceReporting",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "AI-driven drafting and workspace for integrated, annual, sustainability and impact reports, with every figure traced to its source, compliance checked against chosen standards, and expert review and sign-off.",
+  "url": PAGE_URL,
+  "creator": {
+    "@type": "Organization",
+    "name": "Rebalance Impact",
+    "url": "https://www.rebalanceimpact.com/"
+  }
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Create an Integrated Annual Report",
+  "description": "How we develop integrated reports that meet stakeholder expectations and regulatory requirements.",
+  "step": [
+    { "@type": "HowToStep", "name": "Framework Selection", "text": "Choose the appropriate reporting frameworks (GRI, SASB, ISSB, etc.) based on your industry, stakeholders, and regulatory requirements." },
+    { "@type": "HowToStep", "name": "Materiality Assessment", "text": "Identify the topics most relevant to your organization and stakeholders through a structured materiality assessment." },
+    { "@type": "HowToStep", "name": "Data Collection", "text": "Gather quantitative and qualitative data across environmental, social, and governance dimensions with quality assurance measures." },
+    { "@type": "HowToStep", "name": "Report Development", "text": "Structure and write the report content, ensuring compliance with chosen frameworks while telling a compelling story." },
+    { "@type": "HowToStep", "name": "Stakeholder Review", "text": "Engage key stakeholders in reviewing the report for accuracy, completeness, and alignment with expectations." },
+    { "@type": "HowToStep", "name": "Assurance & Publication", "text": "Obtain third-party assurance if required and publish the report through appropriate channels." }
+  ]
+};
 
 // "Reporting" and the looping tagline word use the site accent (the Get a Quote button colour);
 // the app icon tile colour comes from the product video
-const WORDMARK_ORANGE = 'text-accent';
-const ICON_TILE = 'bg-[#FCF8EF]';
+const WORDMARK_ORANGE = 'text-accent-soft';
+const ICON_TILE = 'bg-cream';
 
 // Words that loop, one a second, after "Your report. Your voice."
 const TAGLINE_WORDS = ['Sooner.', 'Clearer.', 'Credible.', 'Memorable.', 'Together.'];
 
 // Icons named in the data file
-const ICONS = { Sprout, BookOpen, ShieldCheck, History, Quote, FileSearch };
+const ICONS = {
+  Sprout, BookOpen, ShieldCheck, History, Quote, FileSearch, TrendingUp, Shield, Globe, FileCheck,
+};
 
 const valueProps = [
   {
@@ -79,7 +130,7 @@ const ImpactOverview = ({ overview }) => (
         align="left"
         className="mb-8"
       />
-      <div className="relative bg-white rounded-xl p-6 pl-7 shadow-sm overflow-hidden">
+      <div className="relative bg-white rounded-md p-6 pl-7 border border-forest-deep/10 overflow-hidden">
         <div className="absolute top-0 left-0 w-1.5 h-full bg-accent" />
         <p className="font-sans font-bold text-forest-deep mb-1">{overview.callout.title}</p>
         <p className="text-charcoal-light text-sm leading-relaxed">{overview.callout.text}</p>
@@ -97,6 +148,7 @@ const ImpactOverview = ({ overview }) => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
+            className={index % 2 === 1 ? 'sm:translate-y-10' : ''}
           >
             <Card
               variant={isFirst ? 'dark' : 'flat'}
@@ -104,7 +156,7 @@ const ImpactOverview = ({ overview }) => (
               className={`h-full ${isFirst ? '' : 'border border-forest/10'}`}
             >
               <span
-                className={`w-10 h-10 rounded-full flex items-center justify-center font-display text-lg mb-5 ${
+                className={`w-10 h-10 flex items-center justify-center font-display text-lg mb-5 ${
                   isFirst
                     ? 'bg-white text-forest-deep'
                     : isLast
@@ -136,41 +188,39 @@ const AnnualOverview = ({ overview }) => (
       subtitle={overview.subtitle}
       className="mb-16"
     />
-    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-10">
       {overview.features.map((feature, index) => {
         const Icon = ICONS[feature.icon];
         return (
           <motion.div
             key={feature.title}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.5 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ delay: index * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className={['', 'lg:mt-10', 'lg:mt-20', 'lg:mt-30'][index % 4]}
           >
-            <Card variant="flat" padding="default" className="h-full border border-forest/10">
-              <div className="w-12 h-12 rounded-full bg-forest-deep flex items-center justify-center mb-4">
-                <Icon className="w-6 h-6 text-white" aria-hidden="true" />
-              </div>
-              <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
-                {feature.title}
-              </h3>
-              <p className="text-charcoal-light text-sm leading-relaxed">
-                {feature.description}
-              </p>
-            </Card>
+            <Icon className="w-8 h-8 text-accent mb-6" strokeWidth={1.25} aria-hidden="true" />
+            <InkRule mark={false} className="mb-6" />
+            <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
+              {feature.title}
+            </h3>
+            <p className="text-charcoal-light leading-relaxed">
+              {feature.description}
+            </p>
           </motion.div>
         );
       })}
     </div>
-    <div className="mt-12 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3">
-      <span className="text-xs font-semibold text-accent-hover uppercase tracking-wider">
+    <div className="mt-16 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3">
+      <span className="text-sm font-semibold text-charcoal-light">
         Standards we work with
       </span>
       <ul className="flex flex-wrap justify-center gap-2">
         {overview.standards.map((standard) => (
           <li
             key={standard}
-            className="px-3 py-1 rounded-full bg-white text-sm font-medium text-forest"
+            className="px-3 py-1 rounded-sm border border-forest-deep/15 bg-white text-sm font-medium text-forest-deep"
           >
             {standard}
           </li>
@@ -214,34 +264,36 @@ const RebalanceReportingPage = () => {
     { id: 'finished-report', label: 'The finished report' },
     { id: 'why-rebalance-reporting', label: 'Why RebalanceReporting' },
     { id: 'what-you-get', label: 'What you get' },
+    { id: 'why-reporting-matters', label: 'Why reporting matters' },
+    { id: 'standards', label: 'Standards we work with' },
+    { id: 'our-approach', label: 'Our approach' },
   ];
 
   return (
     <PageWrapper>
       <SEOHead
-        title="RebalanceReporting | Rebalance Impact"
-        description="RebalanceReporting by Rebalance Impact: AI-driven drafting and a shared workspace for annual and impact reports, written in your voice, with every figure traced to its source."
+        title={pageMetadata.rebalanceReporting.title}
+        description={pageMetadata.rebalanceReporting.description}
         canonicalPath={PAGE_PATH}
         ogImage={rebalanceReportingImages.ogImage}
-        noIndex
       />
+      <SchemaMarkup schemas={[pageSchema, softwareSchema, howToSchema]} />
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-forest-deep noise-overlay">
         <div className="absolute inset-0 bg-gradient-to-br from-forest-deep/90 via-forest/80 to-forest-light/70" />
-        {/* Arcs, as in the video */}
-        <div aria-hidden="true" className="absolute -right-40 -bottom-56 w-[40rem] h-[40rem] rounded-full border border-white/10" />
-        <div aria-hidden="true" className="absolute -right-8 -bottom-80 w-[34rem] h-[34rem] rounded-full border border-white/10" />
-        <div aria-hidden="true" className="absolute -left-48 -top-40 w-[30rem] h-[30rem] rounded-full border border-white/5" />
+        {/* The logo's leaf, drawn in on the right, and its R, fainter, on the left */}
+        <LogoLine shape="leaf" className="text-white/15 w-[26rem] -right-48 top-40 md:w-[36rem] md:-right-36 md:top-44" />
+        <LogoLine shape="r" delay={0.8} className="hidden lg:block text-white/[0.08] w-[24rem] -left-12 top-36" />
 
-        <Container className="relative z-10 pt-32 md:pt-40 pb-44 md:pb-64 text-center">
+        <Container className="relative z-10 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)] pb-44 md:pb-64 text-center">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={variants.fadeUp}
             transition={transitions.default}
           >
-            <div className={`w-20 h-20 md:w-24 md:h-24 mx-auto mb-8 rounded-2xl ${ICON_TILE} shadow-lg flex items-center justify-center`}>
+            <div className={`w-20 h-20 md:w-24 md:h-24 mx-auto mb-8 rounded-md ${ICON_TILE} shadow-lg flex items-center justify-center`}>
               <img
                 src={rebalanceReportingImages.logoMark}
                 alt=""
@@ -269,7 +321,7 @@ const RebalanceReportingPage = () => {
             <div
               role="group"
               aria-label="Choose a report type"
-              className="mt-10 inline-flex p-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm shadow-lg"
+              className="mt-10 inline-flex p-1 rounded-md bg-white/10 border border-white/20 backdrop-blur-sm"
             >
               {reportTypeOrder.map((type) => {
                 const Icon = ICONS[reportTypes[type].icon];
@@ -280,9 +332,9 @@ const RebalanceReportingPage = () => {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => selectReportType(type)}
-                    className={`inline-flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    className={`inline-flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-sm text-sm sm:text-base font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       isActive
-                        ? 'bg-white text-forest-deep shadow-md'
+                        ? 'bg-white text-forest-deep'
                         : 'text-sand-light/80 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -325,7 +377,7 @@ const RebalanceReportingPage = () => {
                   key={chapter.label}
                   type="button"
                   onClick={() => videoRef.current?.playFrom(chapter.time)}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-forest/20 bg-white text-sm text-forest-deep hover:border-accent hover:text-accent-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm border border-forest/20 bg-white text-sm text-forest-deep hover:border-accent hover:text-accent-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <PlayCircle className="w-4 h-4" aria-hidden="true" />
                   {chapter.label}
@@ -340,17 +392,18 @@ const RebalanceReportingPage = () => {
       {/* Page contents: sticky dropdown on smaller screens, sidebar on large screens.
           Keyed by report type so they track the sections of the version on screen. */}
       <div className="xl:grid xl:grid-cols-[15rem_minmax(0,1fr)]">
-        <div className="xl:hidden sticky top-[72px] md:top-20 z-30 bg-white/95 backdrop-blur-sm border-y border-forest/10 shadow-sm">
+        <div className="xl:hidden sticky top-[var(--header-h)] z-30 bg-white/95 backdrop-blur-sm border-y border-forest/10 shadow-sm">
           <Container>
             <PageContents key={reportType} sections={pageSections} variant="dropdown" />
           </Container>
         </div>
         <aside className="hidden xl:block bg-cream border-r border-forest/10">
-          <div className="sticky top-28 px-6 py-10">
+          <div className="sticky top-[calc(var(--header-h)+2rem)] px-6 py-10">
             <PageContents key={reportType} sections={pageSections} />
           </div>
         </aside>
 
+        <div className="min-w-0">
         <motion.div
           key={reportType}
           initial={hasSwitched ? { opacity: 0 } : false}
@@ -370,7 +423,6 @@ const RebalanceReportingPage = () => {
           <section id="how-it-works" className="py-20 md:py-28 bg-cream scroll-mt-32 xl:scroll-mt-20">
             <Container>
               <SectionHeading
-                label="How it works"
                 title="From your files to a finished report"
                 subtitle={content.howItWorks.subtitle}
                 className="mb-16"
@@ -383,7 +435,6 @@ const RebalanceReportingPage = () => {
           <section id="finished-report" className="py-20 md:py-28 bg-sand-light scroll-mt-32 xl:scroll-mt-20">
             <Container>
               <SectionHeading
-                label="The finished report"
                 title="Every page designed in your brand"
                 subtitle={content.finished.subtitle}
                 className="mb-16"
@@ -411,21 +462,27 @@ const RebalanceReportingPage = () => {
                   </motion.figure>
                 ))}
               </div>
-              <div className="mt-12 max-w-5xl mx-auto text-center">
-                <p className="text-xs font-semibold text-accent-hover uppercase tracking-wider mb-4">
+              {/* The report's contents, like the contents page of the report itself */}
+              <div className="mt-16">
+                <p className="flex items-center gap-2.5 text-sm font-semibold text-charcoal-light mb-5">
+                  <span aria-hidden="true" className="w-2 h-2 bg-accent" />
                   {content.finished.chaptersLabel}
                 </p>
-                <ol className="flex flex-wrap justify-center gap-2">
+                <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-forest-deep/15">
                   {content.finished.chapters.map((chapter, index) => (
-                    <li
+                    <motion.li
                       key={chapter}
-                      className="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white border border-forest/10 text-sm text-forest-deep"
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.06, duration: 0.5 }}
+                      className="group py-5 pr-4 border-b border-forest-deep/15 lg:border-b-0"
                     >
-                      <span className="w-6 h-6 rounded-full bg-forest-deep text-white text-xs flex items-center justify-center tabular-nums">
-                        {index + 1}
+                      <span className="block font-display text-3xl leading-none text-sage transition-colors duration-300 group-hover:text-accent">
+                        {String(index + 1).padStart(2, '0')}
                       </span>
-                      {chapter}
-                    </li>
+                      <span className="block mt-3 font-semibold text-forest-deep leading-snug">{chapter}</span>
+                    </motion.li>
                   ))}
                 </ol>
               </div>
@@ -437,7 +494,6 @@ const RebalanceReportingPage = () => {
             <div className="absolute inset-0 noise-overlay" />
             <Container className="relative z-10">
               <SectionHeading
-                label="Why RebalanceReporting"
                 title="More time for review and impact"
                 subtitle="With the drafting taken care of, your team can focus on accuracy, insight and impact."
                 theme="dark"
@@ -452,9 +508,8 @@ const RebalanceReportingPage = () => {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.5 }}
                   >
-                    <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4">
-                      <item.icon className="w-6 h-6 text-accent" aria-hidden="true" />
-                    </div>
+                    <item.icon className="w-8 h-8 text-accent-soft mb-6" strokeWidth={1.25} aria-hidden="true" />
+                    <InkRule theme="dark" mark={false} className="mb-6" />
                     <h3 className="font-sans font-bold text-lg text-white mb-2">
                       {item.title}
                     </h3>
@@ -471,7 +526,6 @@ const RebalanceReportingPage = () => {
           <section id="what-you-get" className="py-20 md:py-28 bg-cream scroll-mt-32 xl:scroll-mt-20">
             <Container>
               <SectionHeading
-                label="What you get"
                 title="Smart drafting, one shared portal"
                 className="mb-16"
               />
@@ -489,17 +543,15 @@ const RebalanceReportingPage = () => {
                   >
                     <Card variant="default" padding="large" className="h-full">
                       <div className="flex items-center gap-4 mb-6">
-                        <div className="w-12 h-12 rounded-full bg-forest/10 flex items-center justify-center">
-                          <group.icon className="w-6 h-6 text-forest" aria-hidden="true" />
-                        </div>
-                        <h3 className="font-sans font-bold text-xl text-forest-deep">
+                        <group.icon className="w-7 h-7 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                        <h3 className="font-display font-normal text-2xl text-forest-deep">
                           {group.title}
                         </h3>
                       </div>
-                      <ul className="space-y-3">
+                      <ul className="border-t border-forest-deep/10">
                         {group.items.map((item) => (
-                          <li key={item} className="flex items-start gap-3 text-charcoal-light">
-                            <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
+                          <li key={item} className="flex items-baseline gap-4 py-3 border-b border-forest-deep/10 text-charcoal">
+                            <span aria-hidden="true" className="w-3 h-px bg-accent flex-shrink-0 translate-y-[-0.3em]" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -509,21 +561,110 @@ const RebalanceReportingPage = () => {
                 ))}
               </div>
               <div className="text-center mt-12">
-                <Button href="/#contact-and-quote" variant="primary" icon={ArrowRight}>
+                <Button href="/sustainability/#contact-and-quote" variant="primary" icon={ArrowRight}>
                   Request a Demo
                 </Button>
               </div>
             </Container>
           </section>
         </motion.div>
+
+        {/* The same for both report types from here on */}
+
+        {/* Why Reporting Matters */}
+        <section id="why-reporting-matters" className="py-20 md:py-28 bg-sand-light scroll-mt-32 xl:scroll-mt-20">
+          <Container>
+            <SectionHeading
+              title="Why reporting matters"
+              subtitle="A good report shows investors, regulators and your own people where the business stands and where it is going."
+              layout="split"
+              className="mb-12 md:mb-16"
+            />
+            <IndexList items={reportingBenefits} columns={2} />
+          </Container>
+        </section>
+
+        {/* Standards */}
+        <section id="standards" className="py-20 md:py-28 bg-cream scroll-mt-32 xl:scroll-mt-20">
+          <Container>
+            <SectionHeading
+              title="Reporting standards we work with"
+              subtitle="There are many frameworks, and they overlap. We help you work out which apply to you, and every RebalanceReporting draft is checked against the standards you report to."
+              layout="split"
+              className="mb-12 md:mb-16"
+            />
+            <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-14">
+              {reportingStandards.map((standard, index) => (
+                <motion.li
+                  key={standard.name}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ delay: (index % 3) * 0.08, duration: 0.5 }}
+                  className="group relative py-8 border-t border-forest-deep/15"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -top-px h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-x-100"
+                  />
+                  <p className="font-display text-5xl leading-none text-forest-deep transition-colors duration-300 group-hover:text-accent">
+                    {standard.name}
+                  </p>
+                  <p className="mt-4 text-sm font-semibold text-charcoal">
+                    {standard.fullName}
+                  </p>
+                  <p className="mt-2 text-charcoal-light text-sm leading-relaxed">
+                    {standard.description}
+                  </p>
+                </motion.li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+
+        {/* Our Approach */}
+        <section id="our-approach" className="py-20 md:py-28 bg-forest-deep text-white relative overflow-hidden scroll-mt-32 xl:scroll-mt-20">
+          <div className="absolute inset-0 noise-overlay" />
+          <Container className="relative z-10">
+            <SectionHeading
+              title="How we help"
+              subtitle="From first assessment to assurance, our Chartered Accountants and Environmental Scientists guide every report."
+              theme="dark"
+              className="mb-8"
+            />
+            <ul className="flex flex-wrap justify-center gap-2 mb-16" aria-label="Reports we cover">
+              {reportTypesCovered.map((type) => (
+                <li
+                  key={type}
+                  className="px-4 py-1.5 rounded-sm bg-white/5 border border-white/20 text-sm font-medium text-sand-light"
+                >
+                  {type}
+                </li>
+              ))}
+            </ul>
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <IndexList
+                items={reportingApproach.map((title) => ({ title }))}
+                theme="dark"
+                className="border-b border-white/15"
+              />
+              <AccentStatement
+                theme="dark"
+                note="Our reporting experts review each report before it reaches you, so your assurer can follow how every number was reached."
+              >
+                Every figure traced to its source, every claim checked against the standards.
+              </AccentStatement>
+            </div>
+          </Container>
+        </section>
+        </div>
       </div>
 
       <CTABanner
-        title="Ready for your next report?"
+        title="Talk to us about your next report"
         subtitle={content.cta}
         ctaText="Get in Touch"
-        ctaHref="/#contact-and-quote"
-        variant="accent"
+        ctaHref="/sustainability/#contact-and-quote"
       />
     </PageWrapper>
   );

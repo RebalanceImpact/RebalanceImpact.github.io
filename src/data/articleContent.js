@@ -452,7 +452,7 @@ The Greenhouse Gas Protocol aims to finalize these standards by 2027 with the ea
   and the first steps you should take, read the full insight and **FAQs** at 
   [Private Companies and ISSB](https://www.rebalanceimpact.com/insights/private-non-listed-companies-and-ISSB/)*.  
     
-  Click [here](/#contact-and-quote) to reach out to our team for any questions and to see how we can help your school.
+  Click [here](/sustainability/#contact-and-quote) to reach out to our team for any questions and to see how we can help your school.
 
   `
   },
@@ -631,7 +631,7 @@ The Greenhouse Gas Protocol aims to finalize these standards by 2027 with the ea
   The GHG Protocol team has been busy this year, to understand the new Scope 2 guidance and how to refine your internal energy reporting, 
   moving beyond basic compliance, read our perspective on [The New Scope 2 Guidance](https://www.rebalanceimpact.com/insights/navigating-new-scope-2-guidance/).*  
     
-  Click [here](/#contact-and-quote) to reach out to our strategy team to discuss your Scope 3 roadmap 
+  Click [here](/sustainability/#contact-and-quote) to reach out to our strategy team to discuss your Scope 3 roadmap 
   and see how we can transform your impact reporting into a powerful narrative for stakeholders.
 
   `
@@ -781,7 +781,7 @@ With the first ISSA 5000 reporting periods starting in 2027, the window to fix d
  
 *To explore how the wider reporting landscape affects private businesses, read our insight on [Private Companies and ISSB](https://www.rebalanceimpact.com/insights/private-non-listed-companies-and-ISSB).*
  
-If you are intending to digitise your business, or have already started the journey and are not sure whether your assurance provider will give you the green light, click [here](/#contact-and-quote) to reach out to our team to discuss your ESG data systems and see how we can help you get audit-ready.
+If you are intending to digitise your business, or have already started the journey and are not sure whether your assurance provider will give you the green light, click [here](/sustainability/#contact-and-quote) to reach out to our team to discuss your ESG data systems and see how we can help you get audit-ready.
  
 ## FAQ
 **Is sustainability assurance mandatory in South Africa?**
@@ -868,11 +868,14 @@ export const getArticleBySlug = (slug) => {
 };
 
 export const getRebalanceArticlesList = () => {
-  return articles.map(article => ({
-    title: article.title,
-    // Dynamically build the URL from the slug
-    url: `/insights/${article.slug}`,
-    blurb: article.blurb,
-    category: article.category
-  }));
+  return [...articles]
+    .sort((a, b) => new Date(b.datePublished) - new Date(a.datePublished))
+    .map(article => ({
+      title: article.title,
+      // Dynamically build the URL from the slug
+      url: `/insights/${article.slug}/`,
+      blurb: article.blurb,
+      category: article.category,
+      datePublished: article.datePublished,
+    }));
 };

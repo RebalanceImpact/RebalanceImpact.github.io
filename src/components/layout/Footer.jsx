@@ -1,11 +1,20 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Linkedin } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { footerLinks, contactInfo, socialLinks } from '../../config/navigation';
+import { contactInfo, socialLinks } from '../../config/navigation';
+import { sections, sectionOrder } from '../../config/sections';
+import { useSection } from '../../hooks/useSection';
 import Container from '../ui/Container';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  // About Us and Contact stay in the section on screen (Sustainability on the choice page)
+  const section = useSection();
+  const current = section || sections.sustainability;
+  const companyLinks = [
+    { label: 'About Us', href: current.id === 'taxAccounting' ? '/tax-accounting/about-us/' : '/about-us/' },
+    { label: 'Contact', href: current.contactHref },
+  ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -36,7 +45,7 @@ const Footer = () => {
         >
           {/* Brand Column */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3 mb-6">
+            <Link to={section ? section.home : '/'} className="flex items-center gap-3 mb-6">
               <img
                 src="/assets/images/small_white.png"
                 alt="Rebalance Impact"
@@ -49,16 +58,39 @@ const Footer = () => {
               <span className="text-xl font-display">Rebalance Impact</span>
             </Link>
             <p className="text-sand-light/80 text-sm leading-relaxed">
-              Expert integrated consulting combining climate research, financial expertise,
-              and environmental data to deliver practical sustainable solutions.
+              Helping people and businesses find a better balance, from their sustainability to
+              their finances, and make an impact they can measure.
             </p>
           </motion.div>
 
-          {/* Services Column */}
+          {/* One column per section */}
+          {sectionOrder.map((id) => (
+            <motion.div key={id} variants={itemVariants}>
+              <h4 className="font-sans font-semibold text-lg mb-4">
+                <Link to={sections[id].home} className="hover:text-sand-light transition-colors">
+                  {sections[id].label}
+                </Link>
+              </h4>
+              <ul className="space-y-3">
+                {sections[id].footerLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      to={link.href}
+                      className="text-sand-light/80 hover:text-white transition-colors text-sm"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+
+          {/* Company & Contact Column */}
           <motion.div variants={itemVariants}>
-            <h4 className="font-sans font-semibold text-lg mb-4">Services</h4>
+            <h4 className="font-sans font-semibold text-lg mb-4">Company</h4>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     to={link.href}
@@ -69,54 +101,20 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
 
-          {/* Resources Column */}
-          <motion.div variants={itemVariants}>
-            <h4 className="font-sans font-semibold text-lg mb-4">Resources</h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-sand-light/80 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <h4 className="font-sans font-semibold text-lg mb-4 mt-8">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-sand-light/80 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Contact Column */}
-          <motion.div variants={itemVariants}>
-            <h4 className="font-sans font-semibold text-lg mb-4">Contact</h4>
+            <h4 className="font-sans font-semibold text-lg mb-4 mt-8">Contact</h4>
             <ul className="space-y-4">
               <li>
                 <a
                   href={`mailto:${contactInfo.email}`}
                   className="flex items-center gap-3 text-sand-light/80 hover:text-white transition-colors text-sm"
                 >
-                  <Mail className="w-5 h-5 text-accent" />
+                  <Mail className="w-5 h-5 text-accent-soft" aria-hidden="true" />
                   {contactInfo.email}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-sand-light/80 text-sm">
-                <MapPin className="w-5 h-5 text-accent" />
+                <MapPin className="w-5 h-5 text-accent-soft" aria-hidden="true" />
                 {contactInfo.location}
               </li>
             </ul>
@@ -130,7 +128,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+                  className="inline-flex p-2 border border-white/20 rounded-sm hover:bg-white/10 hover:border-white/40 transition-colors"
                 >
                   <Linkedin className="w-5 h-5" />
                 </a>
@@ -139,6 +137,15 @@ const Footer = () => {
           </motion.div>
         </motion.div>
       </Container>
+
+      {/* The name, large and faint, across the foot of the page */}
+      <div aria-hidden="true" className="overflow-hidden select-none pointer-events-none">
+        <Container>
+          <p className="font-display whitespace-nowrap leading-[0.8] tracking-tight text-[11.5vw] xl:text-[9.5rem] text-white/[0.07] translate-y-[0.12em]">
+            Rebalance Impact
+          </p>
+        </Container>
+      </div>
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">

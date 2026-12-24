@@ -1,9 +1,8 @@
-import { Globe, TrendingUp, Shield, Users, ChevronDown } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { PageWrapper, SEOHead } from '../components/layout';
-import { Container, SectionHeading, Card, Button } from '../components/ui';
-import { HeroSection, CTABanner } from '../components/shared';
+import { Container, SectionHeading } from '../components/ui';
+import { HeroSection, CTABanner, Accordion, IndexList } from '../components/shared';
 import SchemaMarkup, { newToESGFaqSchema, generateWebPageSchema, generateBreadcrumbSchema } from '../components/SchemaMarkup';
 import { pageMetadata } from '../config/siteMetadata';
 import { variants, transitions } from '../config/motion';
@@ -21,50 +20,61 @@ const newToESGPageSchema = generateWebPageSchema({
   breadcrumb: newToESGBreadcrumb
 });
 
-// Accordion component for FAQ
-const Accordion = ({ items }) => {
-  const [openIndex, setOpenIndex] = useState(null);
+// E, S and G side by side: the panel you point at (or tap, or tab to) opens out, the others
+// fold to their letter, with the name set vertically. On phones all three are open, stacked.
+const PANEL_COLOURS = ['bg-forest-deep', 'bg-accent', 'bg-indigo'];
 
+const EsgPanels = ({ pillars }) => {
+  const [open, setOpen] = useState(0);
   return (
-    <div className="space-y-4">
-      {items.map((item, index) => (
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.1, duration: 0.4 }}
-        >
-          <Card variant="default" padding="none" className="overflow-hidden">
-            <button
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-sand-light/50 transition-colors"
-            >
-              <span className="font-sans font-semibold text-forest-deep">
-                {item.question}
+    <div className="flex flex-col lg:flex-row gap-3 lg:h-[30rem]">
+      {pillars.map((pillar, index) => {
+        const isOpen = open === index;
+        return (
+          <motion.div
+            key={pillar.title}
+            tabIndex={0}
+            role="group"
+            aria-label={pillar.title}
+            onMouseEnter={() => setOpen(index)}
+            onFocus={() => setOpen(index)}
+            onClick={() => setOpen(index)}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: index * 0.1 }}
+            className={`relative overflow-hidden rounded-md text-white noise-overlay ${PANEL_COLOURS[index]}
+              lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.65,0,0.35,1)]
+              ${isOpen ? 'lg:flex-[2.6]' : 'lg:flex-[1] cursor-pointer'}
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-sand-light`}
+          >
+            <div className="relative h-full p-8 lg:p-10 flex flex-col">
+              <span aria-hidden="true" className="font-display text-8xl lg:text-9xl leading-none text-white/90">
+                {pillar.title.charAt(0)}
               </span>
-              <ChevronDown
-                className={`w-5 h-5 text-charcoal-light transition-transform ${
-                  openIndex === index ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            <motion.div
-              initial={false}
-              animate={{
-                height: openIndex === index ? 'auto' : 0,
-                opacity: openIndex === index ? 1 : 0,
-              }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <div className="px-6 pb-4 text-charcoal-light leading-relaxed">
-                {item.answer}
+              {/* Folded: the name runs down the panel */}
+              <span
+                aria-hidden="true"
+                className={`hidden lg:block absolute right-8 bottom-10 font-sans font-semibold tracking-[0.3em] uppercase text-sm text-white/70 [writing-mode:vertical-rl] transition-opacity duration-300 ${isOpen ? 'opacity-0' : 'opacity-100'}`}
+              >
+                {pillar.title}
+              </span>
+              <div className={`mt-auto lg:w-[26rem] transition-opacity duration-500 ${isOpen ? 'lg:opacity-100 lg:delay-200' : 'lg:opacity-0'}`}>
+                <h3 className="font-display font-normal text-3xl mb-3">{pillar.title}</h3>
+                <p className="text-white/85 leading-relaxed mb-5">{pillar.description}</p>
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-2 border-t border-white/20 pt-4">
+                  {pillar.examples.map((example) => (
+                    <li key={example} className="text-sm text-white/85 flex items-center gap-2">
+                      <span aria-hidden="true" className="w-1.5 h-1.5 bg-white/70 flex-shrink-0" />
+                      {example}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.div>
-          </Card>
-        </motion.div>
-      ))}
+            </div>
+          </motion.div>
+        );
+      })}
     </div>
   );
 };
@@ -73,19 +83,16 @@ const NewToESGPage = () => {
   const esgPillars = [
     {
       title: 'Environmental',
-      icon: Globe,
       description: 'Climate impact, resource use, pollution, waste management, and biodiversity.',
       examples: ['Carbon emissions', 'Energy efficiency', 'Water usage', 'Waste reduction'],
     },
     {
       title: 'Social',
-      icon: Users,
       description: 'Employee relations, diversity, community impact, and human rights.',
       examples: ['Workplace safety', 'Employee wellbeing', 'Community investment', 'Supply chain labor'],
     },
     {
       title: 'Governance',
-      icon: Shield,
       description: 'Board structure, ethics, transparency, and risk management.',
       examples: ['Board diversity', 'Executive compensation', 'Anti-corruption', 'Data privacy'],
     },
@@ -142,7 +149,7 @@ const NewToESGPage = () => {
       <SEOHead
         title={pageMetadata.newToEsg.title}
         description={pageMetadata.newToEsg.description}
-        canonicalPath="/new-to-esg-reporting"
+        canonicalPath="/new-to-esg-reporting/"
       />
       <SchemaMarkup schemas={[newToESGFaqSchema, newToESGPageSchema]} />
 
@@ -150,42 +157,45 @@ const NewToESGPage = () => {
       <HeroSection
         variant="inner"
         title="New to ESG Reporting?"
-        subtitle="Understanding ESG doesn't have to be complicated. We'll guide you through the fundamentals."
+        subtitle="A plain-language introduction: what ESG covers, why it matters to your business and where to start."
         breadcrumb={[{ label: 'New to ESG?' }]}
-        backgroundClass="bg-gradient-to-br from-forest-deep via-forest to-sage"
       />
 
       {/* What is ESG Section */}
       <section className="py-20 md:py-28 bg-cream">
-        <Container size="narrow">
+        <Container>
           <motion.div
             variants={variants.fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             transition={transitions.default}
-            className="prose prose-lg max-w-none"
+            className="grid lg:grid-cols-12 gap-10 lg:gap-16"
           >
             <SectionHeading
               title="What is ESG?"
-              subtitle={ 
+              subtitle={
               <>
-              Environmental, Social, and Governance
-              <br />
-              A strategic framework for tracking non-financial metrics to evaluate an organization's ethical and sustainability impact, while ensuring long-term resilience against systemic and environmental shocks."
+              Environmental, Social and Governance: a way of measuring and reporting how an organisation
+              affects people and the planet, and how exposed it is to environmental and social risks.
               </>
               }
-              className="mb-12"
+              align="left"
+              animate={false}
+              className="lg:col-span-5"
             />
-            <p className="text-charcoal-light text-lg leading-relaxed text-center">
-              Regulatory nets are widening globally and alignment with financial reporting is becoming the baseline through frameworks like the ISSB standards.
-              Identifying sustainability risks and opportunities is now a core part of strategic planning and is an essential financial shield for your balance sheet.
-              <br />
-              <br />
-              By quantifying physical and transition risks, you proactively harden your assets, unlocking alternative financing, attractive insurance premiums as well as lower interest rates
-              and avoiding emergency capital outlays or stranded assets down the line. 
-              ESG is no longer just about doing good — it’s about doing well by doing good. 
-            </p>
+            <div className="lg:col-span-6 lg:col-start-7 lg:pt-14 space-y-6 text-lg text-charcoal leading-relaxed">
+              <p>
+                More organisations are now required to report on sustainability, and standards such as the ISSB's
+                tie it directly to financial reporting. Knowing your sustainability risks and opportunities has become
+                part of ordinary strategic planning.
+              </p>
+              <p className="text-charcoal-light">
+                When you put numbers on physical and transition risks, you can protect your assets in good time. That
+                can open up green financing, better insurance terms and lower interest rates, and help you avoid
+                emergency spending or stranded assets later. Good ESG performance is increasingly good business.
+              </p>
+            </div>
           </motion.div>
         </Container>
       </section>
@@ -194,39 +204,12 @@ const NewToESGPage = () => {
       <section className="py-20 md:py-28 bg-sand-light">
         <Container>
           <SectionHeading
-            label="The Pillars"
-            title="Understanding E, S, and G"
-            className="mb-16"
+            title="Understanding E, S and G"
+            subtitle="The three areas ESG reporting covers, with examples of what is measured in each."
+            layout="split"
+            className="mb-12 md:mb-16"
           />
-          <div className="grid md:grid-cols-3 gap-8">
-            {esgPillars.map((pillar, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15, duration: 0.5 }}
-              >
-                <Card variant="default" padding="large" hover className="h-full">
-                  <div className="w-14 h-14 rounded-xl bg-forest/10 flex items-center justify-center mb-6">
-                    <pillar.icon className="w-7 h-7 text-forest" />
-                  </div>
-                  <h3 className="font-display text-2xl text-forest-deep mb-3">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-charcoal-light mb-4">{pillar.description}</p>
-                  <ul className="space-y-2">
-                    {pillar.examples.map((example, i) => (
-                      <li key={i} className="text-sm text-charcoal-light flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                        {example}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+          <EsgPanels pillars={esgPillars} />
         </Container>
       </section>
 
@@ -234,55 +217,40 @@ const NewToESGPage = () => {
       <section className="py-20 md:py-28 bg-cream">
         <Container>
           <SectionHeading
-            label="The Value"
             title="Why ESG Matters for Your Business"
-            subtitle="ESG isn't just about compliance — it's about creating long-term value."
-            className="mb-16"
+            subtitle="Compliance is only part of it. Done well, ESG work pays off for the business too."
+            layout="split"
+            className="mb-12 md:mb-16"
           />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {benefits.map((benefit, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.4 }}
-              >
-                <Card variant="outlined" padding="default" className="h-full">
-                  <TrendingUp className="w-6 h-6 text-accent mb-4" />
-                  <h3 className="font-sans font-bold text-lg text-forest-deep mb-2">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-charcoal-light text-sm leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+          <IndexList items={benefits} columns={2} />
         </Container>
       </section>
 
       {/* FAQ Section */}
       <section className="py-20 md:py-28 bg-sand-light">
-        <Container size="narrow">
-          <SectionHeading
-            label="Common Questions"
-            title="ESG FAQ"
-            subtitle="Answers to questions we hear most often from organizations starting their ESG journey."
-            className="mb-12"
-          />
-          <Accordion items={faqItems} />
+        <Container>
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
+            <SectionHeading
+              title="Common Questions"
+              subtitle="What organisations starting out with ESG ask us most."
+              align="left"
+              size="medium"
+              className="lg:col-span-4"
+            />
+            <div className="lg:col-span-8">
+              <Accordion items={faqItems} />
+            </div>
+          </div>
         </Container>
       </section>
 
       {/* Next Steps CTA */}
       <CTABanner
-        title="Ready to take the first step?"
-        subtitle="Let us help you understand what ESG means for your specific business."
+        title="Not sure where to start?"
+        subtitle="We'll help you work out what ESG means for your business and which frameworks apply."
         ctaText="Talk to an Expert"
-        ctaHref="/#contact-and-quote"
-        variant="gradient"
+        ctaHref="/sustainability/#contact-and-quote"
+        variant="cream"
       />
     </PageWrapper>
   );

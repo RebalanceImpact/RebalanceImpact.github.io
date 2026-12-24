@@ -3,6 +3,8 @@
 @import '@fontsource/dm-serif-display/400.css';
 
 /* Plus Jakarta Sans - Modern geometric sans-serif */
+/* 300 (light) is for accent paragraphs (AccentStatement) */
+@import '@fontsource/plus-jakarta-sans/300.css';
 @import '@fontsource/plus-jakarta-sans/400.css';
 @import '@fontsource/plus-jakarta-sans/500.css';
 @import '@fontsource/plus-jakarta-sans/600.css';
