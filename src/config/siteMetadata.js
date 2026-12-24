@@ -4,6 +4,7 @@ export const siteMetadata = {
   defaultTitle: 'Rebalance Impact | Sustainability Consulting & Integrated Solutions',
   defaultDescription: 'Expert sustainability consulting services combining climate research, financial expertise, and environmental data to deliver practical integrated solutions for businesses.',
   defaultOgImage: '/og-image.jpg',
+  defaultOgImageAlt: 'The Rebalance Impact logo across two halves, Sustainability and Tax & Accounting',
   twitterHandle: '@rebalanceimpact',
 };
 

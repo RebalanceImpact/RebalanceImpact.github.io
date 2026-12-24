@@ -36,6 +36,10 @@ const SEOHead = ({
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDescription} />
       <meta property="og:image" content={`${siteMetadata.siteUrl}${pageOgImage}`} />
+      {/* Every share picture is 1200x630. Stating the size lets it show the first time a link is shared. */}
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={ogImage ? pageTitle : siteMetadata.defaultOgImageAlt} />
       <meta property="og:site_name" content={siteMetadata.siteName} />
 
       {/* Twitter */}
